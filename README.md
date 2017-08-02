@@ -44,6 +44,7 @@ Please note a passing build status indicates all listed APIs are available since
 * [Sports & Fitness](#sports--fitness)
 * [Tracking](#tracking)
 * [Transportation](#transportation)
+* [Travel](#travel)
 * [University](#university)
 * [Vehicle](#vehicle)
 * [Video](#video)
@@ -506,6 +507,9 @@ API | Description | Auth | HTTPS | Link |
 | Transport for Washington, US | Washington Metro transport API | `OAuth` | Yes | [Go!](https://developer.wmata.com/) |
 | Uber | Request Uber rides, reach riders, transport things, and reward drivers | `OAuth` | Yes | [Go!](https://developer.uber.com/) |
 | WhereIsMyTransport | Platform for public transport data in emerging cities | `OAuth` | Yes | [Go!](https://developer.whereismytransport.com/) |
+
+### Travel
+API | Description | Auth | HTTPS | Link |
 
 ### University
 API | Description | Auth | HTTPS | Link |
