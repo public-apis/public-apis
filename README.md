@@ -281,6 +281,7 @@ API | Description | Auth | HTTPS | Link |
 | Yummly | Find food recipes | No | Yes | [Go!](https://developer.yummly.com/) |
 | Zomato | Discover restaurants | `apiKey` | Yes | [Go!](https://developers.zomato.com/api) |
 
+
 ### Fraud Prevention
 API | Description | Auth | HTTPS | Link |
 |---|---|---|---|---|
@@ -416,12 +417,12 @@ API | Description | Auth | HTTPS | Link |
 API | Description | Auth | HTTPS | Link |
 |---|---|---|---|---|
 | Bandsintown | Music Events | No | Yes | [Go!](https://app.swaggerhub.com/apis/Bandsintown/PublicAPI/3.0.0) |
-| Deezer | Music | `OAuth` | No | [Go!] |
+| Deezer | Music | `OAuth` | Yes | [Go!](https://developers.deezer.com/api) |
 | Discogs | Music | `OAuth` | Yes | [Go!](https://www.discogs.com/developers/) |
 | Genius | Crowdsourced lyrics and music knowledge | `OAuth` | Yes | [Go!](https://docs.genius.com/) |
 | iTunes Search | Software products | No | Yes | [Go!](https://affiliate.itunes.apple.com/resources/documentation/itunes-store-web-service-search-api/) |
 | Jamendo | Music | `OAuth` | Yes | [Go!](https://developer.jamendo.com/v3.0) |
-| LastFm | Music | `apiKey` | No | [Go!](http://www.last.fm/api) |
+| LastFm | Music | `apiKey` | Yes | [Go!](https://www.last.fm/api) |
 | Lyrics.ovh | Simple API to retrieve the lyrics of a song | No | Yes | [Go!](http://docs.lyricsovh.apiary.io/) |
 | Mixcloud | Music | `OAuth` | Yes | [Go!](https://www.mixcloud.com/developers/) |
 | MusicBrainz | Music | No | Yes | [Go!](https://musicbrainz.org/doc/Development/XML_Web_Service/Version_2) |
@@ -541,6 +542,8 @@ API | Description | Auth | HTTPS | Link |
 
 ### Shopping
 API | Description | Auth | HTTPS | Link |
+|---|---|---|---|---|
+| eBay | Sell and Buy on eBay | `OAuth` | Yes | [Go!](https://go.developer.ebay.com/) |
 
 ### Social
 API | Description | Auth | HTTPS | Link |
@@ -657,6 +660,8 @@ API | Description | Auth | HTTPS | Link |
 
 ### University
 API | Description | Auth | HTTPS | Link |
+|---|---|---|---|---|
+| Universities List | University names, countries and domains | No | Yes | [Go!](https://github.com/Hipo/university-domains-list) |
 
 ### URL Shorteners
 API | Description | Auth | HTTPS | Link |
