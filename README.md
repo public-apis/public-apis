@@ -1864,8 +1864,8 @@ API | Description | Auth | HTTPS | CORS |
 | [Mercedes-Benz](https://developer.mercedes-benz.com/apis) | Telematics data, remotely access vehicle functions, car configurator, locate service dealers | `apiKey` | Yes | No |
 | [NHTSA](https://vpic.nhtsa.dot.gov/api/) | NHTSA Product Information Catalog and Vehicle Listing | No | Yes | Unknown |
 | [ProblemsByVin](https://problemsbyvin.com/data/) | Owner complaints,
-  recalls and failure-mileage statistics by vehicle make, model and year |
-  No | Yes | Yes |
+recalls and failure-mileage statistics by vehicle make, model and year |
+No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
