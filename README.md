@@ -139,6 +139,7 @@ Join our [Discord server](https://discord.com/invite/hgjA78638n/?utm_source=Gith
 | [Vuntum](https://github.com/RAAAAAGEEEEE/vuntum-mcp) | Sourced, dated data on consumer robots and physical AI: specs, prices, evidence | No | `HTTP` | [Glama](https://glama.ai/mcp/servers/RAAAAAGEEEEE/vuntum-mcp) |
 | [Waitlyze](https://waitlyze.com/docs/mcp) | Open-source waitlist platform: launch pages, referral fraud checks, analytics and broadcasts | `OAuth` | `HTTP` | [Glama](https://glama.ai/mcp/connectors/com.waitlyze/waitlyze) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=waitlyze) |
 | [XposedOrNot](https://xposedornot.com/mcp) | Check an email against known data breaches, read its breach history and get domain breach counts | No | `HTTP` | [Cursor](https://cursor.directory/plugins/xposedornot) · [Glama](https://glama.ai/mcp/connectors/com.xposedornot/xposedornot) |
+| [YouTube Comments Downloader](https://youtubecommentsdownloader.com/tools/mcp/install) | Export YouTube comments and transcripts to CSV, Excel or JSON from your AI client | `OAuth` | `HTTP` | [Cursor](https://cursor.directory/plugins/youtube-comments-downloader) · [Glama](https://glama.ai/mcp/connectors/io.github.youtube-comments-downloader/youtube-comments-downloader-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.youtube-comments-downloader/youtube-comments-downloader-mcp) |
 
 Maintain an open-source MCP server? [Add it](CONTRIBUTING.md#mcp-servers).
 
