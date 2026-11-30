@@ -1,37 +1,24 @@
-# APILayer Unified Suite is now Live! 🎉 🥳
+<div align="center">Sponsored by</div>
 
-[APILayer unified suite](https://apilayer.com/products?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo) allows you to integrate production-grade REST APIs using **One Account, One Dashboard, and One API key.** Whether you need to geocode an address, validate an email, fetch a flight, pull stock market data, or scrape a search result.
+<br/>
 
-[Sign up](https://app.apilayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo) and start building today!
+<div>
+    <p align="center"><a href="https://apilayer.com/products?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/cs1586-APILayerLogoUpdate2022-LJ_v2-HighRes.png" width="220px"><source media="(prefers-color-scheme: light)" srcset=".github/cs1586-APILayerLogoUpdate2022-LJ_v2-HighRes.png" width="220px"><img alt="APILayer logo" src=".github/cs1586-APILayerLogoUpdate2022-LJ_v2-HighRes.png" width="220px"></picture></a></p>
+    <p align="center"><a href="https://apilayer.com/products?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">One free API key</a> for IP geolocation, email validation, flight data, stock prices and web search.</p>
+    <p align="center"><a href="https://app.apilayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Get your free API key</a> · <a href="https://www.postman.com/apilayer/apilayer/collection/2uo8qbu/apilayer-suite">Try it in Postman</a> · <a href="https://discord.com/invite/hgjA78638n/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo">Join our Discord</a></p>
+    <p align="center"><b>Featured APIs:</b> <a href="https://ipstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">IPstack</a> · <a href="https://marketstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Marketstack</a> · <a href="https://aviationstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Aviationstack</a> · <a href="https://weatherstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Weatherstack</a> · <a href="https://positionstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Positionstack</a> · <a href="https://mailboxlayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Mailboxlayer</a> · <a href="https://numverify.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Numverify</a> · <a href="https://fixer.io/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Fixer</a> · <a href="https://serpstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo&utm_content=sponsored">Serpstack</a></p>
+</div>
 
-Fork our official [APILayer Postman Collection](https://www.postman.com/apilayer/apilayer/collection/2uo8qbu/apilayer-suite) and get started in under 60 seconds.
-
-![APILayer Banner](https://raw.githubusercontent.com/public-apis/public-apis/refs/heads/master/.github/assets/apilayer-banner.png)
-
-### APIs Covered Under APILayer Suite!
-
-- [IPstack](https://apilayer.com/products/ipstack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Mediastack](https://apilayer.com/products/mediastack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Aviationstack](https://apilayer.com/products/aviationstack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Positionstack](https://apilayer.com/products/positionstack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Mediastack](https://apilayer.com/products/mediastack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Mailboxlayer](https://apilayer.com/products/mailboxlayer?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Countrylayer](https://apilayer.com/products/countrylayer?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Serpstack](https://apilayer.com/products/serpstack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
-- [Scrapestack](https://apilayer.com/products/scrapestack?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
+<br/>
+<br/>
+<hr/>
+<br/>
+<br/>
 
 # Try Public APIs for free
 The Public APIs repository is manually curated by community members like you and folks working at [APILayer](https://apilayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo). It includes an extensive list of public APIs from many domains that you can use for your own products. Consider it a treasure trove of APIs well-managed by the community over the years.
 
 <br >
-
-<p>
-    <a href="https://apilayer.com">
-        <div>
-            <img src=".github/cs1586-APILayerLogoUpdate2022-LJ_v2-HighRes.png" width="100%" alt="APILayer Logo" />
-        </div>
-    </a>
-  </p>
 
 APILayer is the fastest way to integrate APIs into any product. Explore [APILayer APIs](https://apilayer.com/products/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo) here for your next project.
 
