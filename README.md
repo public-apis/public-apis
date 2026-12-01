@@ -90,6 +90,7 @@ Join our [Discord server](https://discord.com/invite/hgjA78638n/?utm_source=Gith
 | [FindIP MCP](https://github.com/findip-net/findip-mcp) | IP lookups and FindIP Shield risky-event checks for agents | `apiKey` | `stdio` | [Glama](https://glama.ai/mcp/servers/findip-net/findip-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.findip-net/findip-mcp) |
 | [FMCSA Carrier Intelligence](https://kmcto.github.io/fmcsa-carrier-intelligence/) | FMCSA carrier authority, insurance and identity data; free MC lookup, paid per-call records | No | `HTTP` | [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.KMCTO/fmcsa-carrier-intelligence) |
 | [Geo Govoy](https://geo.govoy.es) | Spanish address geocoding, departure-time travel matrices, DGT traffic and AEMET weather on routes | `apiKey` | `HTTP` | [Cursor](https://cursor.directory/plugins/geo-govoy) · [Glama](https://glama.ai/mcp/connectors/es.govoy.geo/geo-govoy) |
+| [GetYouTubeText](https://getyoutubetext.com/youtube-transcript-mcp) | YouTube transcripts, video info and channel video lists for Claude, ChatGPT and Cursor | `OAuth` | `HTTP` | [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.getyoutubetext/youtube-transcript) |
 | [Git](https://github.com/modelcontextprotocol/servers/tree/main/src/git) | Read, search, diff, and commit to local Git repositories | No | `stdio` | – |
 | [GitHub](https://github.com/github/github-mcp-server) | Repos, issues, PRs, code search | `OAuth` | `stdio`, `HTTP` | [Glama](https://glama.ai/mcp/servers/@github/github-mcp-server) |
 | [Green Screen Memes](https://api.greenscreenmemes.app/mcp) | Search 2,600+ green screen meme video clips by reaction, see trending memes, get ffmpeg recipes | `OAuth` | `HTTP` | [Glama](https://glama.ai/mcp/connectors/app.greenscreenmemes.api/green-screen-memes) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=app.greenscreenmemes.api/green-screen-memes) |
@@ -3047,6 +3048,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Galaxy Movies](https://galaxymovies.app/api/streaming-changes?provider=netflix) | Daily arrivals and departures per US streaming service | No | Yes | Yes |
 | [Game of Thrones Quotes](https://gameofthronesquotes.xyz/) | Some Game of Thrones quotes | No | Yes | Unknown |
 | [GenMagic](https://genmagic.co/developers) | One key for 90+ image and video models (Veo, Kling, Seedance, FLUX) plus speech, OpenAI-compatible | `apiKey` | Yes | Yes |
+| [GetYouTubeText](https://getyoutubetext.com/docs) | YouTube transcripts with timestamps, video info and every video on a channel as JSON | `apiKey` | Yes | Yes |
 | [Harry Potter Charactes](https://hp-api.herokuapp.com/) | Harry Potter Characters Data with with imagery | No | Yes | Unknown |
 | [Hyperserve](https://hyperserve.io/) | Video backend API: upload any format, transcode to MP4, deliver via CDN | `apiKey` | Yes | Yes |
 | [IMDb-API](https://imdb-api.com/) | API for receiving movie, serial and cast information | `apiKey` | Yes | Unknown |
