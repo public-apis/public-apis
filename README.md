@@ -1326,6 +1326,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Duceus](https://duceusapi.com/docs) | Insider (PDMR) trades and major shareholdings from EU, EEA and UK registers, in one schema | `apiKey` | Yes | No |
 | [Econdb](https://www.econdb.com/api/) | Global macroeconomic data | No | Yes | Yes | |
 | [EconPulse](https://econpulse.io) | Live economic data — CPI, PPI, energy, treasury rates, BTC premium | `apiKey` | Yes | Yes |
+| [EdgarKit](https://edgarkit.com/docs) | SEC Form 4 data as JSON, including a keyless public feed of executive open-market buys | `apiKey` | Yes | Yes | |
 | [EOD Historical Data](https://eodhd.com/) | Real-time and historical stock market data with 150+ exchanges | `apiKey` | Yes | Yes |
 | [EstimateTax](https://estimatetax.net/api/) | US federal, state and local income tax calculation for 2026, with the source of every figure | No | Yes | Yes |
 | [EU ETF Check](https://api.ucitsfinder.com/) | EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs | No | Yes | Yes | [Run in Postman](https://www.postman.com/lagt-82-1642194/eu-etf-check/collection/1zkmpm6/eu-etf-check-api) |
