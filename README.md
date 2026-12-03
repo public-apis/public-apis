@@ -2626,6 +2626,7 @@ API | Description | Auth | HTTPS | CORS |
 | [uglyHD](https://uglyhd.com/api-docs) | Cost per TB of new, used and refurbished drives and per GB of server RAM, from eBay and retailers | No | Yes | Yes |
 | [VantaSpec](https://vantaspec.com/api-docs) | UK PC hardware prices, price history and specs across UK retailers | No | Yes | Yes |
 | [WooCommerce](https://woocommerce.github.io/woocommerce-rest-api-docs/) | WooCommerce REST APIS to create, read, update, and delete data on wordpress website in JSON format | `apiKey` | Yes | Yes |
+| [ZalTrack](https://www.zaltrack.dev/docs) | Zalando product search and price history by article reference, with stock and coupons | `apiKey` | Yes | No |
 
 **[⬆ Back to Index](#index)**
 <br >
