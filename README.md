@@ -1484,6 +1484,8 @@ API | Description | Auth | HTTPS | CORS |
 <br >
 <br >
 ### Games & Comics
+
+| [REG-Vault](https://regvault.org/docs/api) | Retro-gaming metadata: 91k games across 99 systems, box art, manuals, screenshots, MCP server | No | Yes | Yes |
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
 | [ActivityForge](https://rapidapi.com/aerolyf-global-holdings-llc-aerolyf-global-holdings-llc-default/api/activityforge) | Generate kids' activity puzzles (word searches, mazes, dot-to-dots) with verified answer keys | `apiKey` | Yes | Unknown |
