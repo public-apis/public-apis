@@ -380,7 +380,7 @@ API | Description | Auth | HTTPS | CORS |
 <br >
 ### Blockchain
 | API | Description | Auth | HTTPS | CORS |
-|---|:---|:---|:---|:---|
+|:---|:---|:---|:---|:---|
 | [Bitquery](https://graphql.bitquery.io/ide) | Onchain GraphQL APIs & DEX APIs | `apiKey` | Yes | Yes |
 | [Blockscout](https://dev.blockscout.com/) | Multichain block explorer REST API (with Etherscan-compatible JSON-RPC) | `apiKey` | Yes | No |
 | [Carbium](https://carbium.sh/docs) | Solana JSON-RPC, DAS, WebSocket and a quote API, with a free plan and a no-key endpoint | `apiKey` | Yes | Yes |
