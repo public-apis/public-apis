@@ -2125,6 +2125,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Phishin](https://phish.in/api-docs) | A web-based archive of legal live audio recordings of the improvisational rock band Phish | `apiKey` | Yes | No |
 | [PlayScan](https://developer.playscan.app/docs) | Sheet music photos, scans and PDFs to MusicXML, MXL and MIDI (OMR) | `apiKey` | Yes | No |
 | [Radio Browser](https://api.radio-browser.info/) | List of internet radio stations | No | Yes | Yes |
+| Shazam / ShazamKit | Music recognition framework for identifying songs from audio input and matching them with Apple’s Shazam database | Apple Developer Authentication | Yes | Unknown | https://developer.apple.com/shazamkit/ |
 | [Songkick](https://www.songkick.com/developer/) | Music Events | `apiKey` | Yes | Unknown |
 | [Songlink / Odesli](https://www.notion.so/API-d0ebe08a5e304a55928405eb682f6741) | Get all the services on which a song is available | `apiKey` | Yes | Yes |
 | [Songsterr](https://www.songsterr.com/) | Provides guitar, bass and drums tabs and chords | No | Yes | Unknown |
