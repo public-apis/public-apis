@@ -2281,6 +2281,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Wikidata](https://www.wikidata.org/w/api.php?action=help) | Collaboratively edited knowledge base operated by the Wikimedia Foundation | `OAuth` | Yes | Unknown |
 | [Wikipedia](https://www.mediawiki.org/wiki/API:Main_page) | Mediawiki Encyclopedia | No | Yes | Unknown |
 | [Yelp](https://www.yelp.com/developers/documentation/v3) | Find Local Business | `OAuth` | Yes | Unknown |
+| [ZilloData](https://zillodata.com/api/properties/) | Zillow property data: U.S. home records by address or zpid, Zestimates and listing search | `apiKey` | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
