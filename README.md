@@ -1,4 +1,4 @@
-# Public APIs
+<h1 align="center">Public APIs</h1>
 
 <div align="center">Sponsored by</div>
 
