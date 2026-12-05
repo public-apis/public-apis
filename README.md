@@ -1344,6 +1344,7 @@ API | Description | Auth | HTTPS | CORS |
 | [FundBiz](https://fundbiz.co.uk/data/api/) | UK specialty business finance lender terms, typical rates and decision times | No | Yes | Yes | |
 | [Futures Clock](https://futuresclock.com/en/data-methodology/#open-data) | Trading hours and session windows for 65 futures products on 16 global exchanges | No | Yes | Yes | |
 | [FXNewsBias](https://fxnewsbias.com/developers) | AI-scored news sentiment for the 8 major forex currencies, refreshed every 3 hours | `apiKey` | Yes | Yes | |
+| [Global Property Radar](https://github.com/zoftechnology/global-property-radar) | Real estate rental yields, tax, and Golden Visa market rankings across 62 countries | No | Yes | Unknown |
 | [Goldprice.dev](https://goldprice.dev/docs) | Cross-validated gold, silver & copper spot, futures & 30-year history in 13 currencies | No | Yes | Unknown | |
 | [Grizzly Bulls](https://grizzlybulls.com/economic-data-api) | U.S. GDP, CPI, unemployment, and payroll history | No | Yes | Yes |
 | [HAI Composite](https://happyai.today/developers/) | Daily history for an equal-weighted index of 53 AI stocks and its constituents | No | Yes | Yes | |
