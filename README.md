@@ -2499,6 +2499,7 @@ API | Description | Auth | HTTPS | CORS |
 | [World Bank](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589) | World Data | No | Yes | No |
 | [WoRMS](https://www.marinespecies.org/rest/) | Marine species taxonomy, synonyms and distributions | No | Yes | No |
 | [xMath](https://x-math.herokuapp.com/) | Random mathematical expressions | No | Yes | Yes |
+| [Zenodo](https://developers.zenodo.org/) | Research data and publications repository with a free REST API | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
