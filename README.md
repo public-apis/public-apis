@@ -1249,7 +1249,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EIA Open Data](https://www.eia.gov/opendata/) | US energy statistics: electricity, petroleum, gas | `apiKey` | Yes | Unknown |
 | [GridHub](https://grid-hub.app/developers) | Live wholesale electricity prices and demand across 25 grid zones | `apiKey` | Yes | Yes |
 | [GridVigil](https://gridvigil.com/developers) | Pressure scores, demand, generation mix and alerts for the 10 major U.S. power grids | No | Yes | Yes |
-| [Guardian](https://meditation-idol-classical-dosage.trycloudflare.com/) | Real-time global risk monitoring: earthquakes, volcanoes, space weather, asteroids, tsunami (USGS, NOAA, NASA) | No | Yes | Yes |
+| [Guardian](https://man-legislation-pressing-phil.trycloudflare.com/) | Real-time global risk monitoring: earthquakes, volcanoes, space weather, asteroids, tsunami (USGS, NOAA, NASA) | No | Yes | Yes |
 | [GrünstromIndex](https://gruenstromindex.de/) | Green Power Index for Germany (Grünstromindex/GSI) | No | No | Yes |
 | [IQAir](https://www.iqair.com/air-pollution-data-api) | Air quality and weather data | `apiKey` | Yes | Unknown |
 | [kanari](https://kanari.io/en/api) | Real-time worldwide wildfire detections, water bomber tracking and open fire archive | No | Yes | Yes |
@@ -2473,7 +2473,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Toolalize](https://toolalize.com/openapi.json) | Unit and live currency conversion with NIST SI factors, no key needed | No | Yes | Yes |
 | [Unpaywall](https://unpaywall.org/products/api) | Open-access status and legal full-text links for scholarly articles | No | Yes | Yes |
 | [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/fdsnws/event/1/) | Earthquakes data real-time | No | Yes | No |
-| [Guardian](https://revenue-terminals-plates-dont.trycloudflare.com) | Real-time global risk monitoring: earthquakes, volcanoes, space weather, asteroids, tsunami. No key needed. | No | Yes | Yes |
+| [Guardian](https://man-legislation-pressing-phil.trycloudflare.com) | Real-time global risk monitoring: earthquakes, volcanoes, space weather, asteroids, tsunami. No key needed. | No | Yes | Yes |
 | [USGS Water Services](https://waterservices.usgs.gov/) | Water quality and level info for rivers and lakes | No | Yes | No |
 | [VPS Scouter](https://vpsscouter.com/data) | Weekly VPS prices and specs from 34 providers in CSV and JSON, CC BY 4.0 | No | Yes | Yes |
 | [World Bank](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589) | World Data | No | Yes | No |
