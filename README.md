@@ -2097,6 +2097,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Unplugg](https://unplu.gg/test_api.html) | Forecasting API for timeseries data | `apiKey` | Yes | Unknown |
 | [Voxell Forge](https://voxell.ai/docs/#forge) | OpenAI-compatible text embeddings API, free-forever model with no credit card required | `apiKey` | Yes | No |
 | [WolframAlpha](https://products.wolframalpha.com/api/) | Provides specific answers to questions using data and algorithms | `apiKey` | Yes | Unknown |
+| [WorldRouter](https://www.worldrouter.ai/docs/quickstart) | OpenAI-compatible gateway to GPT, Claude, Gemini, DeepSeek and GLM models with one API key | `apiKey` | Yes | No |
 
 **[⬆ Back to Index](#index)**
 <br >
