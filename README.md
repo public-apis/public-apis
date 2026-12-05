@@ -1406,6 +1406,7 @@ API | Description | Auth | HTTPS | CORS |
 | [SLDX](https://api.sldx.com.br/docs/) | Brazilian B3 stock quotes, dividends, fundamentals, FIIs, investment funds and exchange rates | `apiKey` | Yes | Yes |
 | [SmartAPI](https://smartapi.angelbroking.com/) | Gain access to set of <SmartAPI> and create end-to-end broking services | `apiKey` | Yes | Unknown | |
 | [Stanza VAT Validator](https://stanzaapi.com/tools/vat-validator) | Validate EU and UK VAT numbers with country formats, checksums, and VIES status | `apiKey` | Yes | No | |
+| [Stock Hiring Trends](https://apify.com/glitchbound/stock-hiring-trends/api) | Open job postings by stock ticker for 1,100+ US companies, against 7, 30 and 90 days ago | `apiKey` | Yes | Yes | |
 | [StockData](https://www.StockData.org) | Real-Time, Intraday & Historical Market Data, News and Sentiment API | `apiKey` | Yes | Yes | |
 | [StockFit](https://api.stockfit.io/docs) | SEC filings, financial statements, earnings, ETF holdings and ownership data | `apiKey` | Yes | Yes | |
 | [Styvio](https://www.Styvio.com) | Realtime and historical stock data and current stock sentiment | `apiKey` | Yes | Unknown | |
