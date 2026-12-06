@@ -1930,6 +1930,7 @@ API | Description | Auth | HTTPS | CORS |
 | [DailyMed](https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm) | FDA drug labeling and package insert information | No | Yes | Unknown |
 | [Dataflow Kit COVID-19](https://covid-19.dataflowkit.com) | COVID-19 live statistics into sites per hour | No | Yes | Unknown |
 | [DeepDNA](https://deepdna.ai/docs/) | Cited gene, variant and CPIC drug-gene lookups for developers and AI agents | No | Yes | Yes |
+| [Drug & Device Recall Monitor](https://api.wryborg.com/med/v1/docs) | FDA drug and medical-device recalls with NDC lookup, state filters and reason categories | `apiKey` | Yes | No |
 | [Edamam](https://developer.edamam.com/) | Food and nutrition data API with recipe search | `apiKey` | Yes | Unknown |
 | [ERstat](https://erstat.ca/developers) | Live Canadian emergency room closures and service disruptions, by province | `apiKey` | Yes | Yes |
 | [FDA Recalls](https://rapidapi.com/crisp-point-studio-crisp-point-studio-default/api/live-fda-product-food-recalls) | Latest FDA food, drug and product recall notices as JSON with keyword search | `apiKey` | Yes | Unknown |
