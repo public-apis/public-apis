@@ -2213,7 +2213,7 @@ API | Description | Auth | HTTPS | CORS |
 | [CoworkingView](https://coworkingview.com/en/api) | Coworking spaces and offices in 63 European and Gulf cities with operator-published prices | No | Yes | No |
 | [cropauth](https://cropauth-api.axolo6.workers.dev/) | German and French plant protection product authorisations, with a dated daily change feed | No | Yes | Yes |
 | [CuttingToolsAI](https://cuttingtoolsai.eu/api) | Cross-brand carbide insert grade equivalents by ISO application class | No | Yes | Yes |
-| [DEPLOY](https://registry.deploy.report/docs/v1) | Sourced records on robots, robotaxis and drones: makers, deployments, incidents, funding, prices | No | Yes | No |
+| [DEPLOY](https://registry.deploy.report/docs/v1) | Sourced records on robots, robotaxis and drones: makers, deployments, incidents, funding, prices | No | Yes | Yes |
 | [DevLifeCheck](https://devlifecheck.com/developers) | Security-update end dates, recalls and evidence for 1,300+ phones, tablets, Chromebooks and routers | No | Yes | No |
 | [Edgepedia](https://www.edgechat.ai/developers) | Search and read Edgepedia, a free and growing encyclopedia with citations | No | Yes | Yes |
 | [ek litre](https://eklitre.pk/data/) | Pakistan's petrol, diesel and kerosene prices since 2006, with OGRA's line-by-line price build-up | No | Yes | Yes |
