@@ -2050,6 +2050,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Fish Audio](https://docs.fish.audio/api-reference/introduction) | Text-to-speech and voice cloning with REST and WebSocket endpoints; free tier | `apiKey` | Yes | Unknown |
 | [fixRAgent](https://fixragent.com/docs) | Triage a building maintenance photo: asset, urgency, trade to call and a line for the resident | `apiKey` | Yes | Yes |
 | [GEN](https://gen.pro/docs#ai-agents) | Creative AI video engineer for ads, AI UGC and microdramas; free editor and social publishing | `apiKey` | Yes | Yes |
+| [Giky Model Catalog](https://gikyapi.com/docs/#section-3) | Read-only image and video model availability, input parameters, and published USD prices | No | Yes | No |
 | [GoldBean](https://goldbean-api.xyz/docs) | OCR, Translation, NLP & ERNIE LLM via Baidu AI (free tier available) | `apiKey` | Yes | Unknown |
 | [Google Gemini](https://ai.google.dev/gemini-api/docs) | Multimodal generative AI for text, vision, and code generation | `apiKey` | Yes | Unknown |
 | [Groq](https://console.groq.com/docs/quickstart) | Fast AI inference API with free tier, supports Llama, Mixtral, Gemma models | `apiKey` | Yes | Yes |
