@@ -371,6 +371,22 @@ class TestValidadeFormat(unittest.TestCase):
         self.assertEqual(len(err_msgs), 0)
         self.assertEqual(err_msgs, [])
 
+    def test_check_file_format_reports_empty_description_and_later_errors(self):
+        lines = [
+            '* [Weather](#weather)',
+            '### Weather',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [A](https://example.org/a) | | No | Yes | Yes |',
+            '| [B](https://example.org/b) | Forecasts | No | Unknown | Yes |',
+            '| [C](https://example.org/c) | Rainfall | No | Yes | Yes |',
+        ]
+
+        self.assertEqual(check_file_format(lines), [
+            '(L005) description is required',
+            '(L006) Unknown is not a valid HTTPS option',
+        ])
+
     def test_check_file_format_with_category_header_not_added_to_index(self):
         incorrect_format = [
             '## Index',
