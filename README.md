@@ -2496,6 +2496,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Semantic Scholar](https://api.semanticscholar.org/) | Academic search engine for papers, authors, and citations | No | Yes | Unknown |
 | [SHARE](https://share.osf.io/api/v2/) | A free, open, dataset about research and scholarly activities | No | Yes | No |
 | [Solar System OpenData](https://api.le-systeme-solaire.net) | Data and facts on solar system bodies and planets | No | Yes | Yes |
+| [SON-DEPREM](https://son-deprem.com/api-dokumantasyonu) | Earthquakes in Turkey merged from AFAD and Kandilli, updated every minute | `apiKey` | Yes | No |
 | [SpaceX](https://github.com/r-spacex/SpaceX-API) | Company, vehicle, launchpad and launch data | No | Yes | No |
 | [SpaceX](https://api.spacex.land/graphql/) | GraphQL, Company, Ships, launchpad and launch data | No | Yes | Unknown |
 | [Starport](https://starport.im/data/api) | Visible satellite passes, launch schedule with viewing spots, satellite coverage, GPS jamming | No | Yes | No |
