@@ -79,6 +79,7 @@ Join our [Discord server](https://discord.com/invite/hgjA78638n/?utm_source=Gith
 | [European Financial Data](https://eurofindata.com/docs/mcp) | European listed-company financials from ESEF filings, short positions, insider trades and holdings | `apiKey` | `HTTP` | – |
 | [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) | Read/write local files | No | `stdio` | – |
 | [FindIP MCP](https://github.com/findip-net/findip-mcp) | IP lookups and FindIP Shield risky-event checks for agents | `apiKey` | `stdio` | [Glama](https://glama.ai/mcp/servers/findip-net/findip-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.findip-net/findip-mcp) |
+| [Flipzi](https://github.com/flipzitcg/flipzi-mcp) | Trading card search, current prices, eBay sold comps and history for Pokémon, Magic, One Piece and more | `apiKey` | `stdio` | [Glama](https://glama.ai/mcp/servers/flipzitcg/flipzi-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.flipzi) |
 | [FMCSA Carrier Intelligence](https://kmcto.github.io/fmcsa-carrier-intelligence/) | FMCSA carrier authority, insurance and identity data; free MC lookup, paid per-call records | No | `HTTP` | [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.KMCTO/fmcsa-carrier-intelligence) |
 | [Geo Govoy](https://geo.govoy.es) | Spanish address geocoding, departure-time travel matrices, DGT traffic and AEMET weather on routes | `apiKey` | `HTTP` | [Cursor](https://cursor.directory/plugins/geo-govoy) · [Glama](https://glama.ai/mcp/connectors/es.govoy.geo/geo-govoy) |
 | [Git](https://github.com/modelcontextprotocol/servers/tree/main/src/git) | Read, search, diff, and commit to local Git repositories | No | `stdio` | – |
@@ -1524,6 +1525,7 @@ API | Description | Auth | HTTPS | CORS |
 | [FFXIV Collect](https://ffxivcollect.com/) | Final Fantasy XIV data on collectables | No | Yes | Yes |
 | [FIFA Ultimate Team](https://www.easports.com/fifa/ultimate-team/api/fut/item) | FIFA Ultimate Team items API | No | Yes | Unknown |
 | [Final Fantasy XIV](https://xivapi.com/) | Final Fantasy XIV Game data API | No | Yes | Yes |
+| [Flipzi](https://flipzi.io/api/) | Trading card prices for Pokémon, Magic, Yu-Gi-Oh!, One Piece, Lorcana and more, with eBay sold prices by grade | `apiKey` | Yes | Yes |
 | [Fortnite](https://fortnitetracker.com/site-api) | Fortnite Stats | `apiKey` | Yes | Unknown |
 | [Forza](https://docs.forza-api.tk) | Show random image of car from Forza | No | Yes | Unknown |
 | [FreeToGame](https://www.freetogame.com/api-doc) | Free-To-Play Games Database | No | Yes | Yes |
