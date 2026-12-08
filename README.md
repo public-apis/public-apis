@@ -2128,6 +2128,7 @@ API | Description | Auth | HTTPS | CORS |
 | [LyricsFeast Charts](https://lyricsfeast.com/charts-api.html) | Trending songs and Apple Music charts with links to lyrics in 8 languages | No | Yes | Yes |
 | [Mixcloud](https://www.mixcloud.com/developers/) | Music | `OAuth` | Yes | Yes |
 | [MusicBrainz](https://musicbrainz.org/doc/Development/XML_Web_Service/Version_2) | Music | No | Yes | Unknown |
+| [Lyrics.ovh](https://lyricsovh.docs.apiary.io/) | Simple API to get song lyrics | No | Yes | Unknown |
 | [Musixmatch](https://developer.musixmatch.com/) | Music | `apiKey` | Yes | Unknown |
 | [Napster](https://developer.napster.com/api/v2.2) | Music | `apiKey` | Yes | Yes |
 | [Open Guitar Chords](https://openguitarchords.com/data) | Free JSON data for guitar chords, scales and fretboard positions | No | Yes | Yes |
