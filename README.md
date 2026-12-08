@@ -1048,6 +1048,7 @@ API | Description | Auth | HTTPS | CORS |
 | [WhatsDownNow](https://whatsdownnow.com/developers) | Live status for 280 apps, AI APIs and cloud services from official status pages plus HTTP checks | No | Yes | Yes |
 | [XLSX Inspector](https://api.lifestep.io) | Inspect XLSX/XLSM structure: sheets, formulas, macros and external links | No | Yes | Yes |
 | [Yumi Wheel Evidence](https://noqt.no-qt.chatgpt.site/yumi/wheel-evidence) | Intersect wheel tags for explicit PyPI releases with caller-supplied tags | No | Yes | Yes |
+| [ZeeProxy](https://zeeproxy.com/api-docs) | Free live-tested HTTP/HTTPS/SOCKS4/SOCKS5 proxy list with country, anonymity and speed filters | No | Yes | Yes |
 | [ZenRows](https://www.zenrows.com/) | Web Scraping API that bypasses anti-bot solutions while offering JS rendering, and rotating proxies | `apiKey` | Yes | Unknown |
 
 
