@@ -1990,6 +1990,7 @@ API | Description | Auth | HTTPS | CORS |
 | [HeroHunt People Search](https://www.herohunt.ai/people-search-api) | Search 1 billion people profiles across LinkedIn and GitHub for talent sourcing | `apiKey` | Yes | Yes |
 | [HireLayer](https://hirelayer.co/api-docs) | Parse resumes and job descriptions, normalize skills, match and rank candidates | `apiKey` | Yes | Yes |
 | [Job Opportunities](https://jobopportunitiesapi.org/docs) | Live jobs from employers' own career sites and ATSs, closed jobs re-checked daily | `apiKey` | Yes | Yes |
+| [Jobs Every Hour](https://jobseveryhour.com/api/) | Open jobs read hourly from employers' own career pages, by skill, category, place and company | No | Yes | Yes |
 | [Jobs2Careers](https://docs.talroo.com/api/search) | Job aggregator | `apiKey` | Yes | Unknown |
 | [JobsGlitch](https://jobsglitch.com/developer) | Over a million live jobs from employers' own hiring systems, filterable by skills, pay and seniority | `apiKey` | Yes | Yes |
 | [JobsPipe](https://docs.jobspipe.dev) | Live job postings from 30+ ATS feeds and job boards in one normalized JSON schema | `apiKey` | Yes | Yes |
