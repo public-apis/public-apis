@@ -444,6 +444,7 @@ API | Description | Auth | HTTPS | CORS |
 ### Business
 API | Description | Auth | HTTPS | CORS |
 |---|:---|:---|:---|:---|
+| [AI Receptionists](https://aireceptionists.cc/data) | Published pricing, 300-call bills, integrations and 2am call rules for 65 AI receptionists | No | Yes | Yes |
 | [Apache Superset](https://superset.apache.org/docs/api) | API to manage your BI dashboards and data sources on Superset | `apiKey` | Yes | Yes |
 | [Belfirm](https://belfirm.be/en/docs/) | Belgian company register (KBO/BCE) with webhooks and email alerts on bankruptcy, moves and renames | `apiKey` | Yes | Yes |
 | [CEA Digital](https://ceadigital.io/tools) | Real estate LLC skip trace, video hook transcripts, eBay sold comps and building permits | `apiKey` | Yes | Yes |
