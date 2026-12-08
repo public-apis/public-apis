@@ -1907,7 +1907,7 @@ API | Description | Auth | HTTPS | CORS |
 <br >
 <br >
 ### Health
-API | Description | Auth | HTTPS | CORS |
+| API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
 | [BabyData](https://babydata.co.uk/api/) | UK pregnancy due date, ovulation and Statutory Maternity Pay calculators | No | Yes | Yes |
 | [CheckWaitingTimes](https://checkwaitingtimes.co.uk/developers) | NHS England waiting times by hospital and area: planned care, A&E with live waits, scans, ambulances | No | Yes | Yes |
@@ -1964,6 +1964,7 @@ API | Description | Auth | HTTPS | CORS |
 | [THC Open Mindfulness Resources](https://api.theholisticcare.com/docs) | Free mindfulness resources and research metadata | No | Yes | Yes | [Postman](https://www.postman.com/mohanthc-793029/thc-open-mindfulness-api/collection/oz842bb/thc-open-mindfulness-resources-api) |
 | [TRTcompare](https://trtcompare.co/data) | US online testosterone (TRT) clinic cash prices, first-year costs and public records | No | Yes | Yes |
 | [Urgences Québec](https://sante.handled.tools/api) | Hourly emergency room occupancy, stretcher counts and wait times for every hospital in Quebec, Canada | No | Yes | Yes |
+| [WHO GHO OData](https://www.who.int/data/gho/info/gho-odata-api) | Public, unauthenticated query interface for WHO healthcare statistics | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
