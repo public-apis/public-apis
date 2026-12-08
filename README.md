@@ -3071,6 +3071,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TransparentCars](https://transparent.pt/en/api) | Fair-price valuation and yearly road tax (IUC) for used cars in Portugal | No | Yes | Yes |
 | [Wheelwise](https://cars.limoja.ai/api/search?q=BMW&limit=1) | UK used-car listings with fair-price grade, 36-month resale forecast and monthly cost per advert | No | Yes | No |
 | [WhichTrim](https://whichtrim.com/developers/) | US vehicle recalls, complaints, fuel economy, crash ratings, service bulletins and VIN decoding | `apiKey` | Yes | Yes |
+| [WindowSticker](https://windowsticker.org/api-docs) | Original factory window sticker (Monroney label) PDFs and VIN decoding for 21 car makes | `apiKey` | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
