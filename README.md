@@ -2663,6 +2663,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Disqus](https://disqus.com/api/docs/auth/) | Communicate with Disqus data | `OAuth` | Yes | Unknown |
 | [Doge-Meme](https://api.doge-meme.lol/docs) | Top meme posts from r/dogecoin which include 'Meme' flair | No | Yes | Yes |
 | [EGC Tracker](https://egctracker.com/docs) | Winning posts, hooks and team playbooks from tech company founders and employees on X | No | Yes | Yes |
+| [EmbedEZ](https://embedez.com/docs) | Turn TikTok, X, Reddit, Bluesky, Twitch and other post links into JSON with media URLs and stats | `apiKey` | Yes | No |
 | [Facebook](https://developers.facebook.com/) | Facebook Login, Share on FB, Social Plugins, Analytics and more | `OAuth` | Yes | Unknown |
 | [FastSocial Instagram Data](https://fastsocial.co/instagram-api/docs) | Public Instagram data: profiles, posts, reels, stories, comments and a daily top-accounts ranking | `apiKey` | Yes | Yes |
 | [Foursquare](https://developer.foursquare.com/) | Interact with Foursquare users and places (geolocation-based checkins, photos, tips, events, etc) | `OAuth` | Yes | Unknown |
