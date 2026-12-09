@@ -542,6 +542,7 @@ API | Description | Auth | HTTPS | CORS |
 | [The Calendar](https://the-calendar.net/api/) | Public holidays for US states and 30 countries plus sports and finance calendars as static JSON | No | Yes | Yes |
 | [TradingCalendars](https://tradingcalendars.com/documentation) | Market holidays and business days for FX, banks, payment systems and exchanges, with early closes | `apiKey` | Yes | No |
 | [UK Bank Holidays](https://www.gov.uk/bank-holidays.json) | Bank holidays in England and Wales, Scotland and Northern Ireland | No | Yes | Unknown |
+| [US Holiday Reference](https://api.usefulgoodsco.com/) | US federal holidays, observances, and daylight saving dates as free JSON | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
