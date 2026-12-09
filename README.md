@@ -2720,6 +2720,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Weir](https://docs.weirapp.io) | Public Reddit and X (Twitter) data: search, posts, comment threads, profiles and followers | `apiKey` | Yes | No |
 | [xfetch](https://xfetch.io) | Read API for X/Twitter search, profiles, tweets, and social graph | `apiKey` | Yes | Yes |
 | [XFlux](https://www.xfluxapi.com/docs/api) | Read X/Twitter profiles, search, timelines; account monitors with signed webhooks | `apiKey` | Yes | No |
+| [Zernio](https://docs.zernio.com) | Post to 11 social networks, answer DMs and comments, run ads on 12 networks and read analytics | `apiKey` | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
