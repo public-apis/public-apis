@@ -2400,6 +2400,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Gfycat](https://developers.gfycat.com/api/) | Jiffier GIFs | `OAuth` | Yes | Unknown |
 | [Giphy](https://developers.giphy.com/docs/) | Get all your gifs | `apiKey` | Yes | Unknown |
 | [Google Photos](https://developers.google.com/photos) | Integrate Google Photos with your apps or devices | `OAuth` | Yes | Unknown |
+| [HRES](https://api.hresyurii.com/v2/docs) | Background removal, white backgrounds and product scenes; remove.bg-compatible | `apiKey` | Yes | Yes |
 | [Image Upload](https://apilayer.com/developers/suite) | Image Optimization | `apiKey` | Yes | Unknown |
 | [Imgur](https://apidocs.imgur.com/) | Images | `OAuth` | Yes | Unknown |
 | [Imsea](https://imsea.herokuapp.com/) | Free image search | No | Yes | Unknown |
