@@ -1983,6 +1983,7 @@ API | Description | Auth | HTTPS | CORS |
 | [THC Open Mindfulness Resources](https://api.theholisticcare.com/docs) | Free mindfulness resources and research metadata | No | Yes | Yes | [Postman](https://www.postman.com/mohanthc-793029/thc-open-mindfulness-api/collection/oz842bb/thc-open-mindfulness-resources-api) |
 | [TRTcompare](https://trtcompare.co/data) | US online testosterone (TRT) clinic cash prices, first-year costs and public records | No | Yes | Yes |
 | [Urgences Québec](https://sante.handled.tools/api) | Hourly emergency room occupancy, stretcher counts and wait times for every hospital in Quebec, Canada | No | Yes | Yes |
+| [WIMSTA Formula Registry](https://wimsta.com/registry/) | Source-verified body-composition and energy formulas (BMI, body fat, BMR) as JSON | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
