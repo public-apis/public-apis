@@ -464,3 +464,23 @@ class TestValidadeFormat(unittest.TestCase):
         self.assertEqual(len(err_msgs), 1)
         err_msg = err_msgs[0]
         self.assertEqual(err_msg, expected_err_msg)
+
+    def test_check_file_format_with_last_category_without_min_entries(self):
+        incorrect_format = [
+            '## Index',
+            '* [A](#a)',
+            '',
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        err_msgs = check_file_format(lines=incorrect_format)
+
+        expected_err_msg = (
+            f'(L004) A category does not have the minimum '
+            f'{min_entries_per_category} entries (only has 1)'
+        )
+
+        self.assertEqual(err_msgs, [expected_err_msg])
