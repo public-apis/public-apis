@@ -107,6 +107,10 @@ def check_title(line_num: int, raw_title: str) -> List[str]:
 def check_description(line_num: int, description: str) -> List[str]:
 
     err_msgs = []
+    if not description:
+        err_msg = error_message(line_num, 'description should not be empty')
+        err_msgs.append(err_msg)
+        return err_msgs
 
     first_char = description[0]
     if first_char.upper() != first_char:
@@ -247,7 +251,14 @@ def check_file_format(lines: List[str]) -> List[str]:
         segments = [segment.strip() for segment in segments]
         entry_err_msgs = check_entry(line_num, segments)
         err_msgs.extend(entry_err_msgs)
-    
+
+    if num_in_category < min_entries_per_category:
+        err_msg = error_message(
+            category_line,
+            f'{category} category does not have the minimum {min_entries_per_category} entries (only has {num_in_category})'
+        )
+        err_msgs.append(err_msg)
+
     return err_msgs
 
 
