@@ -1360,6 +1360,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Econdb](https://www.econdb.com/api/) | Global macroeconomic data | No | Yes | Yes | |
 | [EconPulse](https://econpulse.io) | Live economic data — CPI, PPI, energy, treasury rates, BTC premium | `apiKey` | Yes | Yes |
 | [EOD Historical Data](https://eodhd.com/) | Real-time and historical stock market data with 150+ exchanges | `apiKey` | Yes | Yes |
+| [Equibles](https://equibles.com/docs/api) | US stock data, SEC filings, ownership, short data and earnings calls | `apiKey` | Yes | Yes |
 | [EstimateTax](https://estimatetax.net/api/) | US federal, state and local income tax calculation for 2026, with the source of every figure | No | Yes | Yes |
 | [EU ETF Check](https://api.ucitsfinder.com/) | EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs | No | Yes | Yes | [Run in Postman](https://www.postman.com/lagt-82-1642194/eu-etf-check/collection/1zkmpm6/eu-etf-check-api) |
 | [FarmDash](https://www.farmdash.one/agents) | DeFi intelligence, protocol risk, yield simulation plus 84 MCP agent tools, free Scout tier | `apiKey` | Yes | Yes | |
