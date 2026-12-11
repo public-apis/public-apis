@@ -2235,6 +2235,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Cloudflare Radar](https://developers.cloudflare.com/radar/) | Internet traffic, attack, outage and domain ranking trends from Cloudflare's network | `apiKey` | Yes | No |
 | [CollegeCalcAI](https://collegecalcai.com/developers) | US college admission chance estimates and admissions data for 1,100+ colleges | No | Yes | Yes |
 | [CollegeScoreCard.ed.gov](https://collegescorecard.ed.gov/data/) | Data on higher education institutions in the United States | No | Yes | Unknown |
+| [CompBond](https://compbond.com/open-data) | US 50-state workers' compensation rates, surety bond limits, BLS wage/injury and statutory caps | No | Yes | Yes |
 | [ConsumerSun Recalls](https://consumersun.com/data/recalls.json) | US product, food, drug, device and vehicle recalls from CPSC, FDA and NHTSA | No | Yes | Yes |
 | [CoworkingView](https://coworkingview.com/en/api) | Coworking spaces and offices in 63 European and Gulf cities with operator-published prices | No | Yes | No |
 | [cropauth](https://cropauth-api.axolo6.workers.dev/) | German and French plant protection product authorisations, with a dated daily change feed | No | Yes | Yes |
