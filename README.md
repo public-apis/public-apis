@@ -1166,6 +1166,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Smart Image Enhancement](https://apilayer.com/developers/suite) | Performs image upscaling by adding detail to images through multiple super-resolution algorithms | `apiKey` | Yes | Unknown |
 | [staffSign](https://staffsign.de/docs) | Digital employment contract API with QES/eIDAS support for HR and staffing | `apiKey` | Yes | Yes |
 | [Thirds](https://thirds.ai/docs/api) | Create branded PDFs and images from HTML or reusable templates | `apiKey` | Yes | No |
+| [Unraster](https://unraster.ai/docs/api) | Convert slide images and PDFs to editable PowerPoint PPTX and SVG with a 5-call free trial | `apiKey` | Yes | No |
 | [Vector Express v2.0](https://vector.express) | Free vector file converting API | No | Yes | No |
 | [VendID MRZ](https://vend-id.com/sdk/docs) | Read passport and ID card MRZ from a photo, ICAO 9303 check digits verified | `apiKey` | Yes | Yes |
 | [WakaTime](https://wakatime.com/developers) | Automated time tracking leaderboards for programmers | No | Yes | Unknown |
