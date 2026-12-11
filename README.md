@@ -2472,6 +2472,7 @@ API | Description | Auth | HTTPS | CORS |
 ### Science & Math
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
+| [Arcosmos](https://arcosmos.space/docs/guides) | Stars and exoplanets from Gaia, SIMBAD, NASA and VizieR in one API, with uncertainties and sources | `apiKey` | Yes | Yes |
 | [arcsecond.io](https://api.arcsecond.io/) | Multiple astronomy data sources | No | Yes | Unknown |
 | [arXiv](https://info.arxiv.org/help/api/user-manual.html) | Curated research-sharing platform: physics, mathematics, quantitative finance, and economics | No | Yes | Unknown |
 | [Astroletra](https://astroletra.com/datos/api/) | Moon phase and sign, aspects, retrogrades and next lunation by time zone | No | Yes | Yes |
