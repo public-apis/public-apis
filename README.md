@@ -52,6 +52,7 @@ Join our [Discord server](https://discord.com/invite/hgjA78638n/?utm_source=Gith
 
 | Name | Description | Auth | Transport | Install |
 |:---|:---|:---|:---|:---|
+| [PegaRex](https://pegarex.com.br/mcp) | Search 1.8M+ live Brazilian used-car and motorcycle listings, with FIPE reference prices | `OAuth` | `HTTP` | [Glama](https://glama.ai/mcp/connectors/br.com.pegarex/pega-rex) |
 | [IPstack MCP](https://ipstack.com/mcp) | IP geolocation, threat and timezone lookups for agents | `apiKey` | `stdio`, `HTTP` | [Cursor](https://cursor.directory/plugins/apilayer-mcp-adapter) · [Glama](https://glama.ai/mcp/connectors/com.apilayer.mcp/apilayer-mcp-adapter) |
 | [Filestack MCP](https://github.com/filestack/filestack-claude-plugin) | Upload, transform, OCR, convert and sign files for agents; 19 tools | `apiKey` | `stdio` | [Claude Code / Cursor](https://go.filestack.com/docs/plugins/filestack-claude-plugin/) |
 | [12happy](https://github.com/12happyhq/12happy-mcp) | Create uptime monitors and read incidents, uptime and response times from an AI client | `apiKey` | `stdio` | [Glama](https://glama.ai/mcp/servers/12happyhq/12happy-mcp) |
