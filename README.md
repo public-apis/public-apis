@@ -869,6 +869,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EndOfLife.date](https://endoflife.date/docs/api) | Software end-of-life dates and support lifecycles | No | Yes | Yes |
 | [EnrichedNow](https://docs.enrichednow.com) | Structured JSON records from 450+ ready-made scrapers across 200+ sites | `apiKey` | Yes | No |
 | [Enterno](https://enterno.io/en/api-docs) | HTTP headers, DNS, SSL, WHOIS and redirect checks as plain text, JSON or CSV | No | Yes | Yes |
+| [EventPics QR](https://event.pics/qr) | Generate QR codes as PNG or SVG from a URL, heart shape included | No | Yes | Yes |
 | [ExtendsClass JSON Storage](https://extendsclass.com/json-storage.html) | A simple JSON store API | No | Yes | Yes |
 | [Fair Draw](https://bettip.co.za/fair-draw/api/) | Verifiable random draws bound to the drand public randomness beacon | No | Yes | Yes |
 | [Framejet](https://framejet.dev/docs) | Website screenshot API with cookie banners and chat widgets removed; free tier | `apiKey` | Yes | No |
