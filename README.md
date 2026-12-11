@@ -2264,6 +2264,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EOSL](https://eosl.ai/api/) | Hardware end-of-sale and end-of-service-life dates by part number, source-linked | No | Yes | Yes |
 | [Errata Air Alerts](https://api.errata.page/docs/) | Air-danger alerts (UAV, missile) by Russian region from official and relay channels, with history | No | Yes | Yes |
 | [Everyversion](https://everyversion.net/api/) | Every version of popular Windows, macOS and Linux apps, with official download links and SHA-256 | No | Yes | No |
+| [FirmwareIndex](https://firmwareindex.com/open-data/) | Samsung Galaxy firmware builds per model and region (CSC), checked daily, CC BY 4.0 | No | Yes | Yes |
 | [French Address Search](https://geo.api.gouv.fr/adresse) | Address search via the French Government | No | Yes | Unknown |
 | [GENESIS](https://www.destatis.de/EN/Service/OpenData/api-webservice.html) | Federal Statistical Office Germany | `OAuth` | Yes | Unknown |
 | [GPU Price Index](https://bestneoclouds.com/gpu-price-index/) | On-demand GPU cloud prices per GPU-hour from 21 providers, plus a weekly median index (CSV, JSON) | No | Yes | Yes |
