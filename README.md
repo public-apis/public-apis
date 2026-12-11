@@ -1928,6 +1928,7 @@ API | Description | Auth | HTTPS | CORS |
 | [SAM Gov](https://samgovapi.io/docs) | SAM.gov entities, contract opportunities, exclusions and USAspending awards as JSON, free tier | `apiKey` | Yes | Yes |
 | [SchoolAPI](https://schoolapi.org/docs) | Every US public, charter and private school and district, with search and enrollment history | `apiKey` | Yes | No |
 | [ShelfWatch CPSC Recalls](https://stxai.app/developers) | US CPSC product recall notices, filterable by product category; no key required | No | Yes | Yes |
+| [SovSales Radar](https://api.sovereignsalesswarm.de/api/v1/public/openapi.json) | German public procurement tenders: 3 open matches without sign-in (/mcp/public) and OAuth MCP | No | Yes | Yes |
 | [Spatial India](https://api.spatialindia.com) | District-level data for India: Census, NFHS-5, NCRB, RBI and more, reconciled onto one map | No | Yes | Yes |
 | [SukuuData](https://sukuudata.com/quickstart) | Ghana's schools, 2026 SHS placement register and CSSPS choice validation | `apiKey` | Yes | Yes |
 | [Tollmint](https://api.tollmint.com) | Advertising, subscription, AI-disclosure and accessibility rules across the US, EU and UK | No | Yes | Yes |
