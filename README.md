@@ -2399,6 +2399,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Phone Specification](https://github.com/azharimm/phone-specs-api) | Rest Api for Phone specifications | No | Yes | Yes |
 | [Phone Validation](https://www.abstractapi.com/phone-validation-api) | Validate phone numbers globally | `apiKey` | Yes | Yes |
 | [PlaceCall](https://api.voygr.tech/docs) | AI agent places phone calls to US businesses and returns the outcome, transcript and recording | `apiKey` | Yes | No |
+| [prefixkit Phone Lookup](https://prefixkit.com/api-docs/) | Country, number type, operator and region for any phone number from world numbering plans | No | Yes | Yes |
 | [ProWebLook](https://docs.proweblook.com/api-reference/phone-validation) | Phone, WhatsApp, email, caller ID & IP verification APIs with free starter tier | `apiKey` | Yes | Yes |
 | [TextKit](https://jointextkit.com/docs) | Send and receive SMS, verify phones and buy US and Canada numbers; free sandbox | `apiKey` | Yes | No |
 | [Veriphone](https://veriphone.io) | Phone number validation & carrier lookup | `apiKey` | Yes | Yes |
