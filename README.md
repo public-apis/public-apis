@@ -1212,6 +1212,7 @@ API | Description | Auth | HTTPS | CORS |
 | [MailMint](https://mailmint.app.mintapis.com/docs) | Parse inbound emails into JSON fields you define, each with a confidence score and evidence | `apiKey` | Yes | No |
 | [MailRambo](https://www.mailrambo.com/developers) | Verify email deliverability with a strict yes/no, disposable and catch-all detection | `apiKey` | Yes | No |
 | [MailSenpai DNS Check](https://en.mailsenpai.com/dns-check-api/) | Check a domain's SPF, DKIM, DMARC and MX records and get what to fix, with the values to publish | No | Yes | Yes |
+| [Mailsfit](https://mails.fit/docs/api) | Verify email deliverability and detect catch-all, disposable and role addresses | `apiKey` | Yes | Yes |
 | [MailTester Ninja](https://mailtester.ninja/api/) | Verify email addresses live with the mail server, catch-all and disposable detection, free tier | `apiKey` | Yes | Yes |
 | [Mailtrap](https://mailtrap.io) | Email API and SMTP for sending transactional and bulk emails, with email testing sandbox for safe development | `apiKey` | Yes | Unknown |
 | [MyTempMail](https://mytempmail.cc/developers/) | Disposable receive-only inboxes for testing signup and verification emails | No | Yes | No |
