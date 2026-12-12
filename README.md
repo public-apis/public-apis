@@ -2470,6 +2470,7 @@ API | Description | Auth | HTTPS | CORS |
 | [snapWONDERS](https://snapwonders.com/developers) | Photo and video forensic analysis, steganography and media format conversion | `apiKey` | Yes | Yes |
 | [Tinify.dev](https://tinify.dev/developers) | Image compression, resize and crop API with usage metadata | `apiKey` | Yes | No |
 | [Unsplash](https://unsplash.com/developers) | Photography | `OAuth` | Yes | Unknown |
+| [VisaPhotos](https://visaphotos.fly.dev/api-docs/) | Visa & passport photo specifications for 112 countries: dimensions, DPI, head-position ratios, background colors, glasses/headwear rules. Free JSON API, no key | No | Yes | Yes |
 | [Wallhaven](https://wallhaven.cc/help/api) | Wallpapers | `apiKey` | Yes | Unknown |
 | [Webdam](https://www.damsuccess.com/hc/en-us/articles/202134055-REST-API) | Images | `OAuth` | Yes | Unknown |
 
