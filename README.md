@@ -2733,6 +2733,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EGC Tracker](https://egctracker.com/docs) | Winning posts, hooks and team playbooks from tech company founders and employees on X | No | Yes | Yes |
 | [Facebook](https://developers.facebook.com/) | Facebook Login, Share on FB, Social Plugins, Analytics and more | `OAuth` | Yes | Unknown |
 | [FastSocial Instagram Data](https://fastsocial.co/instagram-api/docs) | Public Instagram data: profiles, posts, reels, stories, comments and a daily top-accounts ranking | `apiKey` | Yes | Yes |
+| [Feedkeeping](https://feedkeeping.com/docs) | Publish and schedule posts to 18 social networks from one REST API, with a free tier | `apiKey` | Yes | No |
 | [Foursquare](https://developer.foursquare.com/) | Interact with Foursquare users and places (geolocation-based checkins, photos, tips, events, etc) | `OAuth` | Yes | Unknown |
 | [Fuck Off as a Service](https://www.foaas.com) | Asks someone to fuck off | No | Yes | Unknown |
 | [Full Contact](https://docs.fullcontact.com/) | Get Social Media profiles and contact Information | `OAuth` | Yes | Unknown |
