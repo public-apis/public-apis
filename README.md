@@ -1760,6 +1760,7 @@ API | Description | Auth | HTTPS | CORS |
 | [MyPincode](https://mypincode.live) | Indian PIN code and postal office lookup | No | Yes | Unknown |
 | [Network Data Labs](https://www.networkdatalabs.com/docs) | IP geolocation with accuracy radius, ASN, and flags for Tor exits, known VPN networks and hosting | `apiKey` | Yes | No |
 | [Nominatim](https://nominatim.org/release-docs/latest/api/Overview/) | Provides worldwide forward / reverse geocoding | No | Yes | Yes |
+| [Onde](https://onde.earth/docs) | City and country search and reverse geocoding, 10k free/mo, permanent storage, EU-hosted | `apiKey` | Yes | Yes |
 | [One Map, Singapore](https://www.onemap.gov.sg/docs/) | Singapore Land Authority REST API services for Singapore addresses | `apiKey` | Yes | Unknown |
 | [OnWater](https://onwater.io/) | Determine if a lat/lon is on water or land | No | Yes | Unknown |
 | [Open Topo Data](https://www.opentopodata.org) | Elevation and ocean depth for a latitude and longitude | No | Yes | No |
