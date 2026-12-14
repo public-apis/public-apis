@@ -387,6 +387,7 @@ API | Description | Auth | HTTPS | CORS |
 ### Blockchain
 | API | Description | Auth | HTTPS | CORS |
 |---|:---|:---|:---|:---|
+| [Billy Muse Pre-Flight Oracle API](https://billy-callback.hirebillymuse.workers.dev/preflight) | Pre-Flight Oracle + Shield trap screen for AI agents: funded-status, decidable-criteria, counterparty payout history, and trap-pattern checks with a wallet-signed verdict, before an agent pays, bids, or releases escrow. Free layer + x402 USDC on Base. | `x402` | Yes | Yes |
 | [Bitquery](https://graphql.bitquery.io/ide) | Onchain GraphQL APIs & DEX APIs | `apiKey` | Yes | Yes |
 | [Blockscout](https://dev.blockscout.com/) | Multichain block explorer REST API (with Etherscan-compatible JSON-RPC) | `apiKey` | Yes | No |
 | [Carbium](https://carbium.sh/docs) | Solana JSON-RPC, DAS, WebSocket and a quote API, with a free plan and a no-key endpoint | `apiKey` | Yes | Yes |
