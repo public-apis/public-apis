@@ -2388,7 +2388,7 @@ API | Description | Auth | HTTPS | CORS |
 ### Patent
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
-| [Drug Patent Cliffs](https://cliffs.ghostreports.com/api) | US drug patent and exclusivity expiry dates, Paragraph IV filings and cliff dates from FDA files | No | Yes | Yes |
+| [Drug Patent Cliffs](https://cliffs.ghostreports.com/api?utm_source=public-apis) | US drug patent and exclusivity expiry dates, Paragraph IV filings and cliff dates from FDA files | No | Yes | Yes |
 | [EPO](https://developers.epo.org/) | European patent search system api | `OAuth` | Yes | Unknown |
 | [NameCheck](https://getnamecheck.xyz/api/) | Free US trademark search and YouTube handle check, no key required | No | Yes | No |
 | [PatentRef](https://patentref.io/docs/?utm_source=publicapis) | PatentsView-compatible API for US patent grants since 1976: claims, citations, CPC, fee status | `apiKey` | Yes | Yes |
