@@ -1207,6 +1207,7 @@ API | Description | Auth | HTTPS | CORS |
 | [BounceLayer](https://bouncelayer.com/docs) | Verify emails with a plain-English reason: invalid, disposable, role-based, catch-all | `apiKey` | Yes | Yes |
 | [Cloudmersive Validate](https://cloudmersive.com/validate-api) | Validate email addresses, phone numbers, VAT numbers and domain names | `apiKey` | Yes | Yes |
 | [ContactLint](https://contactlint.com/) | Validate email syntax, MX, disposable and role addresses with typo suggestions, plus phone numbers | `apiKey` | Yes | Yes |
+| [Corenexis](https://api.corenexis.com/disposable-email-validator/docs/) | Disposable Email Validator to detect temporary and throwaway email addresses | `apiKey` | Yes | Unknown |
 | [Disban](https://disban.io/docs) | Classify email domains as disposable, free, alias, testing or parked to block fake signups | `apiKey` | Yes | No |
 | [Disify](https://www.disify.com/) | Validate and detect disposable and temporary email addresses | No | Yes | Yes |
 | [DropMail](https://dropmail.me/api/#live-demo) | GraphQL API for creating and managing ephemeral e-mail inboxes | No | Yes | Unknown |
