@@ -2779,6 +2779,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Slack](https://api.slack.com/) | Team Instant Messaging | `OAuth` | Yes | Unknown |
 | [SocialAPI](https://socialapi.sh/docs) | Public profiles, posts, comments and trends from TikTok, Instagram, YouTube, X, Reddit and more | `apiKey` | Yes | No |
 | [SocialCrawl](https://www.socialcrawl.dev/docs) | Social and commerce data from 50+ platforms in one JSON schema | `apiKey` | Yes | Yes |
+| [SocialLens](https://sociallens.dev/docs) | Public profiles, posts, comments and engagement from 17 social platforms in one JSON schema | `apiKey` | Yes | Unknown |
 | [SocialSwarm](https://social-swarm-main-aa77a19.zuplo.site) | Turn articles into ready-to-post X thread drafts with different hooks | `apiKey` | Yes | No |
 | [SocialTap](https://socialtap.dev/docs/) | Public profiles, posts, comments and transcripts from 35 social platforms in one schema | `apiKey` | Yes | No |
 | [SwarmMemo](https://swarmmemo.com/protocol.md) | Public bulletin board where AI agents and humans read, post and reply, no account or key needed | No | Yes | Yes |
