@@ -563,6 +563,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TradingCalendars](https://tradingcalendars.com/documentation) | Market holidays and business days for FX, banks, payment systems and exchanges, with early closes | `apiKey` | Yes | No |
 | [UK Bank Holidays](https://www.gov.uk/bank-holidays.json) | Bank holidays in England and Wales, Scotland and Northern Ireland | No | Yes | Unknown |
 | [US Holiday Reference](https://api.usefulgoodsco.com/) | US federal holidays, observances, and daylight saving dates as free JSON | No | Yes | Yes |
+| [WorldClock](https://www.worldclock.com/time-api/) | Current time, UTC offset and next DST change for any time zone or city | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
