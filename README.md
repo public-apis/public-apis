@@ -1042,6 +1042,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Serialif Color](https://color.serialif.com/) | Color conversion, complementary, grayscale and contrasted text | No | Yes | No |
 | [Serpent](https://apiserpent.com/docs) | Google and Bing search results as JSON, plus News, Images and Maps; 10 free calls to start | `apiKey` | Yes | No |
 | [SerpKite](https://serpkite.com/docs) | Google Search, News, Maps, Images, Scholar and Patents results as JSON or Markdown for AI agents | `apiKey` | Yes | Yes |
+| [SerpWiz](https://serpwiz.com/docs/mcp) | Live Google Search and Google Maps results for agents, billed per successful call | `OAuth` | `HTTP` | [Glama](https://glama.ai/mcp/connectors/com.serpwiz/search) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.serpwiz) |
 | [Serply](https://serply.io/docs) | Google, Bing, News, Scholar and Maps search results and page scraping as JSON | `apiKey` | Yes | Yes |
 | [serpstack](https://serpstack.com/) | Real-Time & Accurate Google Search Results API | `apiKey` | Yes | Yes |
 | [SerpWiz](https://serpwiz.com/docs) | Google Search and Google Maps results as JSON, up to 200 places per Maps query | `apiKey` | Yes | Yes |
