@@ -2143,6 +2143,7 @@ API | Description | Auth | HTTPS | CORS |
 | [ParalonCloud GPU Prices](https://paraloncloud.com/resources/free-gpu-price-api) | Live GPU rental prices per machine and per GPU, on-demand or spot, in stock or not, every 30 s | No | Yes | Yes |
 | [Perspective](https://perspectiveapi.com) | NLP API to return probability that if text is toxic, obscene, insulting or threatening | `apiKey` | Yes | Unknown |
 | [Pictograph](https://pictograph.io/docs/api-reference) | Train custom vision models and run them as real-time detection endpoints, with a free tier | `apiKey` | Yes | No |
+| [PromptSpend](https://promptspend.com/api/) | LLM API prices with vendor page and last-confirmed date, plus price history | No | Yes | Yes |
 | [QuelLLM](https://quelllm.fr/api/) | Open-weight language model catalogue with memory requirements and installation metadata | No | Yes | Yes |
 | [Requesty](https://docs.requesty.ai) | OpenAI compatible LLM router for 600+ models, with a free tier for free models | `apiKey` | Yes | Yes |
 | [Replicate](https://replicate.com/docs/reference/http) | Run open-source AI models in the cloud including image generation, LLMs and audio models | `apiKey` | Yes | Yes |
