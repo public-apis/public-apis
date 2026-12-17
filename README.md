@@ -2292,6 +2292,7 @@ API | Description | Auth | HTTPS | CORS |
 | [GENESIS](https://www.destatis.de/EN/Service/OpenData/api-webservice.html) | Federal Statistical Office Germany | `OAuth` | Yes | Unknown |
 | [GPU Price Index](https://bestneoclouds.com/gpu-price-index/) | On-demand GPU cloud prices per GPU-hour from 21 providers, plus a weekly median index (CSV, JSON) | No | Yes | Yes |
 | [hexplace](https://hexplace.org/developers/) | Climate by month, rents, home prices, amenities and rankings for 800 towns in Portugal | No | Yes | Yes |
+| [Homechecker Guides](https://mcp.homechecker.com.au/openapi.json) | Search Australian homebuyer guides and build due diligence checklists by state and property type | No | Yes | Unknown | [Run in Postman](https://www.postman.com/steven-9a116cb3-4060978/homechecker-guides-australian-homebuyer-checks/collection/l6c5a5k/homechecker-guides-australian-homebuyer-checks) |
 | [HousingFeed](https://housingfeed.com/docs) | US rental listings from property managers' own websites, verified weekly | No | Yes | Yes |
 | [ImmoAnalyse](https://immoanalyse.pro/api-docs) | German property valuations (ImmoWertV), address geocoding and asking rents for all municipalities | `apiKey` | Yes | No |
 | [InfraNode](https://infranode.dev) | Unified German city open data: weather, air quality, EV chargers, transit, demographics | `apiKey` | Yes | Unknown |
