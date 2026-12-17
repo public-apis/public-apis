@@ -448,6 +448,7 @@ API | Description | Auth | HTTPS | CORS |
 | [QuranEnc](https://quranenc.com/en/home/api) | Multilingual Quran verse translations, explanations, and audio | No | Yes | Yes |
 | [Ramayana](https://bitwisebro.github.io/ramayana-api/) | Verses of Valmiki's Ramayana with Sanskrit text, transliteration and translations | No | Yes | Yes |
 | [Readark](https://readark.app/developers/) | Dark romance books with spice and darkness ratings, subgenres, tropes and authors | No | Yes | Yes |
+| [Rigveda](https://vedicscriptures.github.io/docs/rigveda/) | Accented Sanskrit hymns by mandala, sukta and mantra | No | Yes | Yes |
 | [Runyankole Bible](https://runyankole-bible-api.vercel.app) | Free REST API for the Runyankore-Rukiga Bible — 66 books, 31106 verses | No | Yes | Yes |
 | [Samaveda](https://vedicscriptures.github.io/docs/samaveda/) | Kauthuma Samhita in Sanskrit with Sama accents and continuous mantra numbering | No | Yes | Yes |
 | [Sovereign Logos](https://sovereignlogos.com/developers) | Septuagint, KJV with Apocrypha, Geneva and WEB Bible text with citation links | No | Yes | Yes |
