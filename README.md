@@ -712,6 +712,7 @@ API | Description | Auth | HTTPS | CORS |
 | [PerpGuard](https://perpguard.com/partners#free-feed) | Hyperliquid open interest near its liquidation price, by asset, with sample coverage | No | Yes | Yes |
 | [Poloniex](https://docs.poloniex.com) | US based digital asset exchange | `apiKey` | Yes | Unknown |
 | [PumpFunData](https://pumpfundata.com/docs) | Historical Pump.fun and PumpSwap AMM swap data as hourly Parquet files | `apiKey` | Yes | Unknown |
+| [SentEdge](https://www.sentedge.com/documentation) | Current and historical cryptocurrency sentiment data from publicly sourced content | `apiKey` | Yes | Yes |
 | [Shumi](https://docs.shumi.ai/api-reference/introduction) | Crypto market data: prices, trends, funding rates, sentiment, narratives and market regime | `apiKey` | Yes | Yes |
 | [SoChain](https://sochain.com/docs) | Bitcoin, Litecoin, Dogecoin and Zcash addresses, transactions, blocks and fees | No | Yes | Yes |
 | [SODAX](https://docs.sodax.com/developers/http-api) | Cross-network swap quotes and intents across 20+ networks, plus token, price and intent data | `apiKey` | Yes | Yes |
