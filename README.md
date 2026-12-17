@@ -1801,6 +1801,7 @@ API | Description | Auth | HTTPS | CORS |
 | [WhatIsMyIPer](https://whatismyiper.com/api) | IP geolocation, ASN, Tor/VPN/iCloud Private Relay checks, each field with its source and date | No | Yes | Yes |
 | [Which District India](https://which-district-india.at01.io/api/) | Indian PIN codes to post offices, district and state; towns and villages to districts | No | Yes | Yes |
 | [Yandex.Maps Geocoder](https://yandex.com/dev/maps/geocoder) | Use geocoding to get an object's coordinates from its address | `apiKey` | Yes | Unknown |
+| [Zip-Codes](https://api.zip-codes.com/docs) | US ZIP, ZIP+4 and Canadian postal codes: address validation, radius search, Census demographics | `apiKey` | Yes | Yes |
 | [ZipCodeAPI](https://www.zipcodeapi.com) | US zip code distance, radius and location API | `apiKey` | Yes | Unknown |
 | [Zippopotam.us](http://www.zippopotam.us) | Get information about place such as country, city, state, etc | No | No | Unknown |
 | [Ziptastic](https://ziptasticapi.com/) | Get the country, state, and city of any US zip-code | No | Yes | Unknown |
