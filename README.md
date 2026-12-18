@@ -1440,6 +1440,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Mono](https://mono.co/) | Connect with users’ bank accounts and access transaction data in Africa | `apiKey` | Yes | Unknown | |
 | [Moov](https://docs.moov.io/api/) | The Moov API makes it simple for platforms to send, receive, and store money | `apiKey` | Yes | Unknown | |
 | [MortgageCalculator](https://mortgagecalculator.me/developers) | 16 mortgage calculators: payment, refinance, APR, rent vs. buy, points and amortization schedules | No | Yes | Yes | |
+| [Moyne Ross](https://mcp.moyneross.com/openapi.json) | Search commercial property capital planning research and compare building elements | No | Yes | Unknown | [Run in Postman](https://www.postman.com/steven-9a116cb3-4060978/moyne-ross-commercial-real-estate-capital-planning/collection/un6xhxu/moyne-ross-commercial-real-estate-capital-planning) |
 | [Narwhal](https://narwhalapi.com/docs) | Sourced figures across economics, markets, companies and calendars, over REST and MCP | `apiKey` | Yes | Unknown |
 | [Nigeria PAYE](https://www.orionsoftlimited.com/developers) | Nigerian income tax (PAYE) and take-home pay under the Nigeria Tax Act 2025 | No | Yes | Yes |
 | [NORTH7 Agent](https://north7.ai/v1/docs) | Trading signals, market analysis and geopolitical intelligence | `apiKey` | Yes | Yes |
