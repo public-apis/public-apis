@@ -84,10 +84,10 @@ def get_host_from_link(link: str) -> str:
     if '/' in host:
         host = host.split('/', 1)[0]
 
-    elif '?' in host:
+    if '?' in host:
         host = host.split('?', 1)[0]
 
-    elif '#' in host:
+    if '#' in host:
         host = host.split('#', 1)[0]
 
     return host
@@ -180,13 +180,13 @@ def check_if_link_is_working(link: str) -> Tuple[bool, str]:
         has_error = True
         error_message = f'ERR:SSL: {error} : {link}'
 
+    except (TimeoutError, requests.exceptions.Timeout) as error:
+        has_error = True
+        error_message = f'ERR:TMO: {link}'
+
     except requests.exceptions.ConnectionError as error:
         has_error = True
         error_message = f'ERR:CNT: {error} : {link}'
-
-    except (TimeoutError, requests.exceptions.ConnectTimeout):
-        has_error = True
-        error_message = f'ERR:TMO: {link}'
 
     except requests.exceptions.TooManyRedirects as error:
         has_error = True
