@@ -186,7 +186,7 @@ def check_if_link_is_working(link: str) -> Tuple[bool, str]:
 
     except requests.exceptions.ConnectionError as error:
         has_error = True
-        error_message = f'ERR:TMO: {link}'
+        error_message = f'ERR:CNT: {error} : {link}'
 
     except requests.exceptions.TooManyRedirects as error:
         has_error = True
