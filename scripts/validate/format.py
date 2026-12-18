@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+
 import re
 import sys
 from string import punctuation
@@ -42,7 +43,7 @@ def error_message(line_number: int, message: str) -> str:
 def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesLineNumber]:
 
     categories = {}
-    category_line_num = {}
+    category_line_num, category = {}, None
 
     for line_num, line_content in enumerate(contents):
 
@@ -60,7 +61,7 @@ def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesL
         ][0]
 
         title_match = link_re.match(raw_title)
-        if title_match:
+        if title_match and category is not None:
                 title = title_match.group(1).upper()
                 categories[category].append(title)
 
@@ -222,7 +223,7 @@ def check_file_format(lines: List[str]) -> List[str]:
                 err_msg = error_message(category_line, f'{category} category does not have the minimum {min_entries_per_category} entries (only has {num_in_category})')
                 err_msgs.append(err_msg)
 
-            category = line_content.split(' ')[1]
+            category = line_content[len(anchor):].strip()
             category_line = line_num
             num_in_category = 0
             continue
