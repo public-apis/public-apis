@@ -2272,6 +2272,7 @@ API | Description | Auth | HTTPS | CORS |
 **[⬆ Back to Index](#index)**
 <br >
 <br >
+| [VsNews](https://www.vsnews.ai) | Real-time AI, tech and finance news flashes (JSON + RSS + MCP) | No | Yes | Yes |
 ### Open Data
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
