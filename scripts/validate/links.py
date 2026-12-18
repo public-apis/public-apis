@@ -180,11 +180,11 @@ def check_if_link_is_working(link: str) -> Tuple[bool, str]:
         has_error = True
         error_message = f'ERR:SSL: {error} : {link}'
 
-    except requests.exceptions.ConnectionError as error:
+    except (TimeoutError, requests.exceptions.Timeout) as error:
         has_error = True
-        error_message = f'ERR:CNT: {error} : {link}'
+        error_message = f'ERR:TMO: {link}'
 
-    except (TimeoutError, requests.exceptions.ConnectTimeout):
+    except requests.exceptions.ConnectionError as error:
         has_error = True
         error_message = f'ERR:TMO: {link}'
 
