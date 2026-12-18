@@ -2800,6 +2800,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Redlisten](https://redlisten.com) | Public Reddit posts and comments: search, live feeds, keyword alerts and trends | `apiKey` | Yes | Yes |
 | [Revolt](https://developers.revolt.chat/) | Revolt open source Discord alternative | `apiKey` | Yes | Unknown |
 | [Saidit](https://www.saidit.net/dev/api) | Open Source Reddit Clone | `OAuth` | Yes | Unknown |
+| [ScraperSocial](https://scrapersocial.com/quickstart/) | Public profiles, posts, comments and transcripts from TikTok, Instagram, LinkedIn and 30+ platforms | `apiKey` | Yes | Yes |
 | [ShortsIntel](https://www.shortsintel.com/docs) | TikTok, Instagram Reels, YouTube Shorts and Meta ad data, plus AI video analysis | `apiKey` | Yes | No |
 | [ShortSync](https://www.shortsync.app/docs/api) | Publish and schedule videos, images and posts to TikTok, YouTube, Instagram, Snapchat and more | `apiKey` | Yes | Unknown |
 | [Slack](https://api.slack.com/) | Team Instant Messaging | `OAuth` | Yes | Unknown |
