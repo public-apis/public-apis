@@ -258,6 +258,7 @@ API | Description | Auth | HTTPS | CORS
 | [IUCN](https://www.iucnredlist.org/en) | IUCN Red List of Threatened Species | `apiKey` | Yes | No |
 | [MeowFacts](https://github.com/wh-iterabb-it/meowfacts) | Get random cat facts | No | Yes | No |
 | [Movebank](https://github.com/movebank/movebank-api-doc) | Movement and Migration data of animals | No | Yes | Yes |
+| [Pawsitive](https://pawsitive.ca/api/) | 4,479 sourced pet answers: food safety, toxic plants, breeds, recalls, CC BY 4.0 | No | Yes | Yes | |
 | [Pet Import Guide](https://petimportguide.com/api/) | Pet import rules for 350 routes, checked against official sources | No | Yes | Yes |
 | [PlaceBear](https://placebear.com/) | Placeholder bear pictures | No | Yes | Yes |
 | [PlaceDog](https://place.dog) | Placeholder Dog pictures | No | Yes | Yes |
@@ -2356,6 +2357,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Meridian by Mountain Wave](https://meridian.mountainwave.ai/docs) | 574.8M+ US and global public records across FDA, USPTO, SEC, ERISA, permits, and EPA | `apiKey` | Yes | Yes |
 | [Microburbs](https://www.microburbs.com.au/developers/api-docs) | Australian property and suburb data: valuations, sales, rents, schools, demographics, risk, zoning | `apiKey` | Yes | No |
 | [Microlink.io](https://microlink.io) | Extract structured data from any website | No | Yes | Yes |
+| [Mivaroo](https://mivaroo.com/api/) | 13,639 sourced everyday answers across 238 topics, CC BY 4.0 | No | Yes | Yes | |
 | [Monitly](https://monit.ly/api-docs) | Official statistics from Eurostat, World Bank, OECD, IMF and WHO for 150+ countries | `apiKey` | Yes | Yes |
 | [MostExpensiveWatches](https://mostexpensivewatches.net/api) | Documented luxury watch auction records, live listings, valuations and price indices | No | Yes | Yes |
 | [ModelPartFinder Error Codes](https://modelpartfinder.com/docs/api) | Lookup appliance and equipment error codes by brand and code, with recommended replacement parts | No | Yes | Yes |
