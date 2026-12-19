@@ -48,8 +48,8 @@ def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesL
 
         if line_content.startswith(anchor):
             category = line_content.split(anchor)[1].strip()
-            categories[category] = []
-            category_line_num[category] = line_num
+            categories.setdefault(category, [])
+            category_line_num.setdefault(category, line_num)
             continue
 
         if not line_content.startswith('|') or line_content.startswith('|---'):

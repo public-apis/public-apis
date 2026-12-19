@@ -117,6 +117,34 @@ class TestValidadeFormat(unittest.TestCase):
             with self.subTest():
                 self.assertEqual(err_msg, ex_err_msg)
     
+    def test_duplicate_category_heading_keeps_earlier_entries(self):
+        lines = [
+            '### Animals',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [Zebra](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [Apple](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [Mango](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '',
+            '### Animals',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [Apple](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [Mango](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [Zebra](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        categories, category_line_num = get_categories_content(lines)
+        self.assertEqual(
+            categories,
+            {'Animals': ['ZEBRA', 'APPLE', 'MANGO', 'APPLE', 'MANGO', 'ZEBRA']}
+        )
+        self.assertEqual(category_line_num, {'Animals': 0})
+        self.assertEqual(
+            check_alphabetical_order(lines),
+            ['(L001) Animals category is not alphabetical order']
+        )
+
     def test_check_title_with_correct_title(self):
         raw_title = '[A](https://www.ex.com)'
 
