@@ -1,6 +1,6 @@
-# Public APIs Scripts
+# Скрипты Public APIs
 
-This directory contains all validation and testing scripts used by Public APIs.
+В этом каталоге содержатся все скрипты проверки и тестирования, используемые в Public APIs.
 
 ```bash
 scripts
@@ -16,59 +16,59 @@ scripts
         links.py
 ```
 
-## Install dependencies
+## Установка зависимостей
 
-You must have [python](https://www.python.org/) installed to use these scripts.
+Для использования этих скриптов необходимо установить [python](https://www.python.org/).
 
-it is also necessary to install the validation package dependencies, use [pip package manager](https://pypi.org/project/pip/) for this:
+Также необходимо установить зависимости пакета проверки; для этого используйте [менеджер пакетов pip](https://pypi.org/project/pip/):
 
 ```bash
 $ python -m pip install -r scripts/requirements.txt
 ```
 
-## Run validations
+## Запуск проверок
 
-To run format validation on the `README.md` file, being in the root directory of public-apis, run:
+Чтобы запустить проверку формата файла `README.md`, находясь в корневом каталоге public-apis, выполните:
 
 ```bash
 $ python scripts/validate/format.py README.md
 ```
 
-To run link validation on the `README.md` file, being in the root directory of public-apis, run:
+Чтобы запустить проверку ссылок файла `README.md`, находясь в корневом каталоге public-apis, выполните:
 
 ```bash
 $ python scripts/validate/links.py README.md
 ```
 
-As there are many links to check, this process can take some time. If your goal is not to check if the links are working, you can only check for duplicate links. Run:
+Поскольку ссылок для проверки много, этот процесс может занять некоторое время. Если ваша цель — не проверить работоспособность ссылок, а только проверить их на дубликаты, выполните:
 
 ```bash
 $ python scripts/validate/links.py README.md -odlc
 ```
 
-*`-odlc` is an abbreviation of `--only_duplicate_links_checker`*
+*`-odlc` — сокращение от `--only_duplicate_links_checker`*
 
-## Running Tests
+## Запуск тестов
 
-To run all tests it is necessary to change to the scripts directory:
+Чтобы запустить все тесты, необходимо перейти в каталог scripts:
 
 ```bash
 $ cd scripts
 ```
 
-then run:
+затем выполните:
 
 ```bash
 $ python -m unittest discover tests/ --verbose
 ```
 
-To run only the format tests, run:
+Чтобы запустить только тесты формата, выполните:
 
 ```bash
 $ python -m unittest discover tests/ --verbose --pattern "test_validate_format.py"
 ```
 
-To run only the links tests, run:
+Чтобы запустить только тесты ссылок, выполните:
 
 ```bash
 $ python -m unittest discover tests/ --verbose --pattern "test_validate_links.py"

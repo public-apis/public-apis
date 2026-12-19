@@ -1,132 +1,130 @@
-# Contributing to public-apis
+# Участие в public-apis
 
-> While the masses of pull requests and community involvement are appreciated, some pull requests have been specifically
-opened to market company APIs that offer paid solutions. This API list is not a marketing tool, but a tool to help the
-community build applications and use free, public APIs quickly and easily. Pull requests that are identified as marketing attempts will not be accepted.
+> Хотя мы ценим массу Pull Request и вовлечённость сообщества, некоторые Pull Request открываются специально для продвижения коммерческих API, предлагающих платные решения. Этот список API — не инструмент маркетинга, а средство, помогающее сообществу быстро и просто создавать приложения и использовать бесплатные публичные API. Pull Request, распознанные как попытки маркетинга, не будут приняты.
 >
-> Please make sure the API you want to add has full, free access or at least a free tier and does not depend on the purchase of a device/service before submitting.  An example that would be rejected is an API that is used to control a smart outlet - the API is free, but you must purchase the smart device.
+> Пожалуйста, убедитесь, что API, который вы хотите добавить, предоставляет полный бесплатный доступ или хотя бы бесплатный тариф и не требует покупки устройства или сервиса перед отправкой. Примером, который будет отклонён, является API для управления умной розеткой: сам API бесплатен, но вам нужно купить умное устройство.
 >
-> Thanks for understanding! :)
+> Спасибо за понимание! :)
 
-## Formatting
+## Форматирование
 
-Current API entry format:
+Текущий формат записи API:
 
-| API | Description | Auth | HTTPS | CORS | Call this API |
+| API | Описание | Auth | HTTPS | CORS | Вызов этого API |
 | --- | --- | --- | --- | --- | --- |
-| API Title(Link to API documentation) | Description of API | Does this API require authentication? * | Does the API support HTTPS? | Does the API support [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)? * | [Does this API have a public Postman Collection?](https://learning.postman.com/docs/publishing-your-api/run-in-postman/creating-run-button/) | 
+| Заголовок API (ссылка на документацию API) | Описание API | Требует ли этот API аутентификации? * | Поддерживает ли API HTTPS? | Поддерживает ли API [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)? * | [Есть ли у этого API публичная коллекция Postman?](https://learning.postman.com/docs/publishing-your-api/run-in-postman/creating-run-button/) |
 
-Example entry:
+Пример записи:
 
 ```
 | [NASA](https://api.nasa.gov) | NASA data, including imagery | No | Yes | Yes | [Run in Postman Button]
 ```
 
-\* Currently, the only accepted inputs for the `Auth` field are as follows:
+\* На данный момент для поля `Auth` принимаются только следующие значения:
 
-* `OAuth` - _the API supports OAuth_
-* `apiKey` - _the API uses a private key string/token for authentication - try and use the correct parameter_
-* `X-Mashape-Key` - _the name of the header which may need to be sent_
-* `No` - _the API requires no authentication to run_
-* `User-Agent` - _the name of the header to be sent with requests to the API_
+* `OAuth` - _API поддерживает OAuth_
+* `apiKey` - _API использует приватную строку-ключ или токен для аутентификации — старайтесь использовать правильный параметр_
+* `X-Mashape-Key` - _имя заголовка, который может потребоваться отправить_
+* `No` - _API не требует аутентификации для работы_
+* `User-Agent` - _имя заголовка, который нужно отправлять в запросах к API_
 
-\* Currently, the only accepted inputs for the `CORS` field are as follows:
+\* На данный момент для поля `CORS` принимаются только следующие значения:
 
-* `Yes` - _the API supports CORS_
-* `No` - _the API does not support CORS_
-* `Unknown` - _it is unknown if the API supports CORS_
+* `Yes` - _API поддерживает CORS_
+* `No` - _API не поддерживает CORS_
+* `Unknown` - _неизвестно, поддерживает ли API CORS_
 
-\* For the Call this API column, add a link to a Postman collection. You may need to [create a collection](https://learning.postman.com/docs/getting-started/first-steps/creating-the-first-collection/) to create a Run in Postman Button. 
-
-
-_Without proper [CORS configuration](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) an API will only be usable server side._
-
-After you've created a branch on your fork with your changes, it's time to [make a pull request][pr-link]. 
+\* Для столбца «Вызов этого API» добавьте ссылку на коллекцию Postman. Возможно, вам потребуется [создать коллекцию](https://learning.postman.com/docs/getting-started/first-steps/creating-the-first-collection/), чтобы создать кнопку Run in Postman Button.
 
 
-*Please follow the guidelines given below while making a Pull Request to the Public APIs*
+_Без правильной [настройки CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) API можно будет использовать только на стороне сервера._
 
-## MCP Servers
+После того как вы создали ветку в своём форке с изменениями, пора [создать Pull Request][pr-link].
 
-[Model Context Protocol](https://modelcontextprotocol.io) servers are listed separately from
-REST APIs, in the [MCP Servers](README.md#mcp-servers) section. They use a different entry
-format: an MCP server is installed into a client rather than called over HTTP, so `HTTPS` and
-`CORS` do not apply to it.
 
-Current MCP entry format:
+*Пожалуйста, следуйте рекомендациям ниже при создании Pull Request в Public APIs*
 
-| Name | Description | Auth | Transport | Install |
+## MCP-серверы
+
+Серверы [Model Context Protocol](https://modelcontextprotocol.io) перечисляются отдельно от
+REST API, в разделе [MCP-серверы](README.md#mcp-серверы). Они используют другой формат
+записи: MCP-сервер устанавливается в клиент, а не вызывается по HTTP, поэтому `HTTPS` и
+`CORS` к нему неприменимы.
+
+Текущий формат записи MCP:
+
+| Название | Описание | Auth | Транспорт | Установка |
 | --- | --- | --- | --- | --- |
-| Server name(link to repo or docs) | Description of the server | Does it require authentication? * | Which transports does it support? * | Which marketplaces list it? * |
+| Имя сервера (ссылка на репозиторий или документацию) | Описание сервера | Требует ли он аутентификации? * | Какие транспорты он поддерживает? * | В каких каталогах он указан? * |
 
-Example entry:
+Пример записи:
 
 ````
 | [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) | Read/write local files | No | `stdio` | – |
 ````
 
-\* The `Auth` field uses the same accepted inputs as the API table above: `OAuth`, `apiKey`,
+\* Поле `Auth` использует те же допустимые значения, что и таблица API выше: `OAuth`, `apiKey`,
 `X-Mashape-Key`, `No`, `User-Agent`.
 
-\* Currently, the only accepted inputs for the `Transport` field are as follows:
+\* На данный момент для поля `Transport` принимаются только следующие значения:
 
-* `stdio` - _the server runs as a local subprocess over standard input/output_
-* `HTTP` - _the server is reachable over streamable HTTP_
-* `SSE` - _the server uses the legacy server-sent events transport_
+* `stdio` - _сервер работает как локальный подпроцесс через стандартный ввод/вывод_
+* `HTTP` - _сервер доступен через streamable HTTP_
+* `SSE` - _сервер использует устаревший транспорт server-sent events_
 
-Comma-separate them if your server supports more than one, for example `` `stdio`, `HTTP` ``.
+Если ваш сервер поддерживает несколько транспортов, перечислите их через запятую, например `` `stdio`, `HTTP` ``.
 
-\* For the `Install` field, link to the marketplace listings your server is actually
-published on, separated by ` · `. We currently track
-[Cursor](https://cursor.directory), [Anthropic](https://claude.ai/directory) and
-[Glama](https://glama.ai/mcp/servers). Use `–` if it is not listed anywhere yet — that is a
-normal state and counts against nothing.
+\* Для поля `Install` укажите ссылки на каталоги, в которых ваш сервер действительно
+опубликован, разделив их ` · `. Сейчас мы отслеживаем
+[Cursor](https://cursor.directory), [Anthropic](https://claude.ai/directory) и
+[Glama](https://glama.ai/mcp/servers). Используйте `–`, если сервер ещё нигде не указан — это
+нормальное состояние и ни на что не влияет.
 
-**Only link to listings that exist.** A link to a marketplace page that 404s will get the
-pull request closed.
+**Ссылайтесь только на существующие страницы.** Ссылка на страницу каталога, возвращающую 404,
+приведёт к закрытию Pull Request.
 
-## Pull Request Guidelines
+## Рекомендации по Pull Request
 
-* Never put an update/new version of an API that is already listed, the old version of the API gets deprecated.
-* Continue to follow the alphabetical ordering that is in place per section.
-* Each table column should be padded with one space on either side.
-* The Description should not exceed 100 characters.
-* If an API seems to fall into multiple categories, please place the listing within the section most in line with the services offered through the API. For example, the Instagram API is listed under `Social` since it is mainly a social network, even though it could also apply to `Photography`.
-* Add one link per Pull Request.
-* Make sure the PR title is in the format of `Add Api-name API` *for e.g.*: `Add Blockchain API`
-* Use a short descriptive commit message. *for e.g.*: ❌`Update Readme.md`  ✔ `Add Blockchain API to Cryptocurrency`
-* Search previous Pull Requests or Issues before making a new one, as yours may be a duplicate.
-* Don't mention the TLD(Top Level Domain) in the name of the API. *for e.g.*: ❌Gmail.com ✔Gmail
-* Please make sure the API name does not end with `API`. *for e.g.*: ❌Gmail API ✔Gmail 
-* Please make sure the API has proper documentation.
-* Please make sure you squash all commits together before opening a pull request. If your pull request requires changes upon review, please be sure to squash all additional commits as well. [This wiki page][squash-link] outlines the squash process.
-* Target your Pull Request to the `master` branch of the `public-apis`
+* Никогда не добавляйте обновление или новую версию API, который уже есть в списке, — старая версия API устаревает.
+* Соблюдайте алфавитный порядок, установленный в каждом разделе.
+* Каждый столбец таблицы должен быть отделён одним пробелом с каждой стороны.
+* Описание не должно превышать 100 символов.
+* Если API, по-видимому, относится к нескольким категориям, пожалуйста, размещайте запись в разделе, наиболее соответствующем предлагаемым API сервисам. Например, API Instagram указан в разделе `Social`, поскольку в основном это социальная сеть, хотя он также мог бы относиться к `Photography`.
+* Добавляйте одну ссылку на Pull Request.
+* Заголовок PR должен быть в формате `Add Api-name API`, *например*: `Add Blockchain API`
+* Используйте короткое описательное сообщение коммита. *например*: ❌`Update Readme.md`  ✔ `Add Blockchain API to Cryptocurrency`
+* Перед созданием нового Pull Request поищите предыдущие Pull Request или Issues, так как ваш может быть дубликатом.
+* Не указывайте TLD (домен верхнего уровня) в названии API. *например*: ❌Gmail.com ✔Gmail
+* Пожалуйста, убедитесь, что название API не заканчивается на `API`. *например*: ❌Gmail API ✔Gmail
+* Пожалуйста, убедитесь, что у API есть надлежащая документация.
+* Пожалуйста, перед открытием Pull Request объедините все коммиты в один (squash). Если ваш Pull Request требует изменений после проверки, обязательно объедините и все дополнительные коммиты. [На этой странице вики][squash-link] описан процесс объединения коммитов.
+* Направляйте Pull Request в ветку `master` репозитория `public-apis`
 
-Once you’ve submitted a pull request, the collaborators can review your proposed changes and decide whether or not to incorporate (pull in) your changes.
+После того как вы отправили Pull Request, участники проекта могут проверить предлагаемые изменения и решить, стоит ли включать (принимать) их.
 
-### Pull Request Pro Tips
+### Советы по Pull Request
 
-* [Fork][fork-link] the repository and [clone][clone-link] it locally.
-Connect your local repository to the original `upstream` repository by adding it as a [remote][remote-link].
-Pull in changes from `upstream` often so that you stay up to date and so when you submit your pull request,
-merge conflicts will be less likely. See more detailed instructions [here][syncing-link].
-* Create a [branch][branch-link] for your edits.
-* Contribute in the style of the project as outlined above. This makes it easier for the collaborators to merge
-and for others to understand and maintain in the future.
+* [Сделайте форк][fork-link] репозитория и [клонируйте][clone-link] его локально.
+Подключите локальный репозиторий к исходному репозиторию `upstream`, добавив его как [remote][remote-link].
+Часто подтягивайте изменения из `upstream`, чтобы оставаться в актуальном состоянии и
+при отправке Pull Request конфликты слияния были менее вероятны. Более подробные инструкции см. [здесь][syncing-link].
+* Создайте [ветку][branch-link] для своих изменений.
+* Вносите вклад в стиле проекта, описанном выше. Это облегчает участникам слияние
+изменений и помогает другим понимать проект и поддерживать его в будущем.
 
-### Open Pull Requests
+### Открытые Pull Request
 
-Once you’ve opened a pull request, a discussion will start around your proposed changes.
+После того как вы открыли Pull Request, начнётся обсуждение ваших предлагаемых изменений.
 
-Other contributors and users may chime in, but ultimately the decision is made by the collaborators.
+Другие участники и пользователи могут присоединиться, но окончательное решение принимают участники проекта.
 
-During the discussion, you may be asked to make some changes to your pull request.
+В ходе обсуждения вас могут попросить внести некоторые изменения в Pull Request.
 
-If so, add more commits to your branch and push them – they will automatically go into the existing pull request. But don't forget to squash them.
+Если да, добавьте новые коммиты в свою ветку и отправьте их — они автоматически попадут в существующий Pull Request. Но не забудьте объединить их (squash).
 
-Opening a pull request will trigger a build to check the validity of all links in the project. After the build completes, **please ensure that the build has passed**. If the build did not pass, please view the build logs and correct any errors that were found in your contribution. 
+Открытие Pull Request запускает сборку для проверки действительности всех ссылок в проекте. После завершения сборки **пожалуйста, убедитесь, что сборка прошла успешно**. Если сборка не прошла, просмотрите журналы сборки и исправьте все найденные ошибки в вашем вкладе.
 
-*Thanks for being a part of this project, and we look forward to hearing from you soon!*
+*Спасибо, что участвуете в этом проекте, и мы будем рады услышать вас снова!*
 
 [branch-link]: <http://guides.github.com/introduction/flow/>
 [clone-link]: <https://help.github.com/articles/cloning-a-repository/>
@@ -136,4 +134,3 @@ Opening a pull request will trigger a build to check the validity of all links i
 [remote-link]: <https://help.github.com/articles/configuring-a-remote-for-a-fork/>
 [syncing-link]: <https://help.github.com/articles/syncing-a-fork>
 [squash-link]: <https://github.com/todotxt/todo.txt-android/wiki/Squash-All-Commits-Related-to-a-Single-Issue-into-a-Single-Commit>
-
