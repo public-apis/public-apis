@@ -3351,6 +3351,7 @@ API | Description | Auth | HTTPS | CORS |
 | [US Weather](https://www.weather.gov/documentation/services-web-api) | US National Weather Service | No | Yes | Yes |
 | [Veabird](https://veabird.com/api/v1) | Beach (sargassum, waves, hurricanes) and ski snow forecasts for 1,900+ resorts, no key | No | Yes | Yes |
 | [Visual Crossing](https://www.visualcrossing.com/weather-api) | Global historical and weather forecast data | `apiKey` | Yes | Yes |
+| [Weather Forecast and Alerts](https://rapidapi.com/social-scrapers-social-scrapers-default/api/weather-forecast-and-alerts-api) | Current weather, hourly and 10-day forecasts, US and Norway alerts, sun and moon times worldwide | `apiKey` | Yes | Unknown |
 | [weather-api](https://github.com/robertoduessmann/weather-api) | A RESTful free API to check the weather | No | Yes | No |
 | [WeatherAPI](https://www.weatherapi.com/) | Weather API with other stuff like Astronomy and Geolocation API | `apiKey` | Yes | Yes |
 | [Weatherbit](https://www.weatherbit.io/api) | Weather | `apiKey` | Yes | Unknown |
