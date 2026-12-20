@@ -1663,7 +1663,8 @@ API | Description | Auth | HTTPS | CORS |
 | [Marvel](https://developer.marvel.com) | Marvel Comics | `apiKey` | Yes | Unknown |
 | [Master Setter](https://api.master-setter.com) | Pokémon TCG cards and sets in 14 languages, with every printing and variant | `apiKey` | Yes | Yes |
 | [MC-Status](https://www.mc-status.com/en/api-docs) | Live Minecraft Java & Bedrock server status, players, MOTD, latency and 30-day uptime | No | Yes | Yes |
-| [Minecraft Server Status](https://api.mcsrvstat.us) | API to get Information about a Minecraft Server | No | Yes | No |    
+| [Minecraft Server Status](https://api.mcsrvstat.us) | API to get Information about a Minecraft Server | No | Yes | No |
+| [Minecraft Servers List](https://minecraftserverslist.org/developers) | Status of any Java or Bedrock address, listed or not, plus a ranked list of 2,700+ servers | No | Yes | Yes |
 | [MMO Games](https://www.mmobomb.com/api) | MMO Games Database, News and Giveaways | No | Yes | No |
 | [mod.io](https://docs.mod.io) | Cross Platform Mod API | `apiKey` | Yes | Unknown |
 | [Mojang](https://wiki.vg/Mojang_API) | Mojang / Minecraft API | `apiKey` | Yes | Unknown |
