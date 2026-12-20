@@ -2205,7 +2205,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Unplugg](https://unplu.gg/test_api.html) | Forecasting API for timeseries data | `apiKey` | Yes | Unknown |
 | [Voicedex](https://voicedex.dev/docs) | Speech-to-text and text-to-speech models from 120+ providers: prices, languages and shutdown dates | No | Yes | Yes |
 | [Voxell Forge](https://voxell.ai/docs/#forge) | OpenAI-compatible text embeddings API, free-forever model with no credit card required | `apiKey` | Yes | No |
-| [WantPrompt](https://wantprompt.com) | 110 free AI prompts, 13 AI tools, 16 dev utilities via agent API and MCP | `apiKey` | Yes | Yes |
+| [WantPrompt](https://wantprompt.com) | 119 free AI prompts + 52 MCP tools (44 free) via agent API and MCP | `apiKey` | Yes | Yes |
 | [WolframAlpha](https://products.wolframalpha.com/api/) | Provides specific answers to questions using data and algorithms | `apiKey` | Yes | Unknown |
 
 **[⬆ Back to Index](#index)**
