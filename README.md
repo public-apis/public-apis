@@ -744,6 +744,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Technical Analysis](https://technical-analysis-api.com) | Cryptocurrency prices and technical analysis | `apiKey` | Yes | No |
 | [The Coin Analysis](https://www.thecoinanalysis.com/developers) | Live and historical cryptocurrency prices, market caps, volatility and drawdown | `apiKey` | Yes | Yes |
 | [The River](https://app.theriver.markets/docs?s=public-apis) | Tokenized US stock prices across issuers on Base and Robinhood Chain, plus unsigned trade builds | No | Yes | Yes |
+| [TraderMarketCap](https://tradermarketcap.com/api) | Prices, market caps and volume for 600+ coins, each market with its public source URL | No | Yes | Yes |
 | [TronEnergyFrog](https://api.tronenergyfrog.com/v1/docs) | TRON Energy rental prices with 7-day history and the TRX burn they replace | No | Yes | No |
 | [TronOrb](https://tronorb.com/developers/api) | TRON data: USDT TRC-20 fees, address checks, Tether freezes, dApp and exchange rankings | No | Yes | Yes |
 | [VALR](https://docs.valr.com/) | Cryptocurrency Exchange based in South Africa | `apiKey` | Yes | Unknown |
