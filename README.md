@@ -2417,6 +2417,7 @@ API | Description | Auth | HTTPS | CORS |
 | [PublicDataHub](https://publicdatahub.org/api) | US public schools, hospitals and federal agency budgets as JSON/CSV, with provenance | No | Yes | Yes |
 | [RateDeed City Home Facts](https://www.ratedeed.com/developers/city-data) | Housing age, heating, climate, trade wages, licensing and permit offices for 724 US cities | No | Yes | Yes |
 | [RebateHub](https://rebatehub.ca/data) | Canadian home energy rebate, grant and loan programs with status, deadlines and official sources | No | Yes | Yes |
+| [RecallSeek](https://recallseek.com/docs/recalls) | Product recalls from 31 government sources in 15 regions, by product, brand, UPC or model | `apiKey` | Yes | Unknown |
 | [Recreation Information Database](https://ridb.recreation.gov/) | Recreational areas, federal lands, historic sites, museums, and other attractions/resources(US) | `apiKey` | Yes | Unknown |
 | [Reference Source](https://referencesource.org/api/) | Regulatory thresholds, deadlines and end-of-support dates, each with its source URL and quote | No | Yes | Yes |
 | [Registrum](https://api.registrum.co.uk/docs) | UK company data: profiles, directors, PSC, iXBRL-parsed financials, ECCTA status | `apiKey` | Yes | No |
