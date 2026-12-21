@@ -73,3 +73,8 @@ To run only the links tests, run:
 ```bash
 $ python -m unittest discover tests/ --verbose --pattern "test_validate_links.py"
 ```
+## Format validation rules
+
+The format validator checks the structure and content of the API list, including category headers, entry formatting, alphabetical order, and the required number of entries in each category.
+
+Each category must contain at least 3 API entries. This rule is checked for every category, including the final category at the end of the README file.
