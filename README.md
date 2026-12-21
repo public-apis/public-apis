@@ -295,6 +295,7 @@ API | Description | Auth | HTTPS | CORS |
 | [MangaUpdates](https://api.mangaupdates.com/) | Manga database: series, releases, groups and reading lists | No | Yes | Unknown |
 | [MyAnimeList](https://myanimelist.net/clubs.php?cid=13727) | Anime and Manga Database and Community | `OAuth` | Yes | Unknown |
 | [NekosBest](https://docs.nekos.best) | Neko Images & Anime roleplaying GIFs | No | Yes | Yes |
+| [NerdsFandom](https://nerdsfandom.vercel.app/api-docs) | Spoiler-aware fan answers with sources and watch orders | No | Yes | Yes |
 | [One Piece](https://www.onepieceapi.com/documentation) | One Piece characters, devil fruits, bounties, ships, islands and crews, with an OpenAPI spec | No | Yes | Yes |
 | [Shikimori](https://shikimori.one/api/doc) | Anime discovery, tracking, forum, rates | `OAuth` | Yes | Unknown |
 | [Studio Ghibli](https://ghibliapi.vercel.app) | Resources from Studio Ghibli films | No | Yes | Yes |
