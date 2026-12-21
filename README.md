@@ -379,7 +379,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Word Cloud](https://wordcloudapi.com/) | Easily create word clouds | `apiKey` | Yes | Unknown |
 
 **[⬆ Back to Index](#index)**
-<br >
+
 <br >
 ### Authentication & Authorization
 API | Description | Auth | HTTPS | CORS |
