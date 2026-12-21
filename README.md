@@ -2626,6 +2626,7 @@ API | Description | Auth | HTTPS | CORS |
 | [CosmoDex](https://cosmodex.nuttakul-sv.workers.dev/) | Galaxies, star systems, planets and moons with sizes, distances, atmospheres and sources | No | Yes | Yes |
 | [CycleCalcs](https://www.cyclecalcs.com/api.html) | Interpreted astronomy: sun and moon times, moon phases, planets, eclipses, seasons | No | Yes | Yes |
 | [DataCite](https://support.datacite.org/docs/rest-api) | Search and retrieve DOI metadata for research datasets and publications | No | Yes | Yes |
+| [DinoBook](https://api.dinob.uk/docs/) | Dinosaur encyclopedia data in 5 languages: periods, diets, sizes, fossil sites and media | No | Yes | Yes | |
 | [ENA](https://www.ebi.ac.uk/ena/browser/api/swagger-ui/index.html) | Nucleotide sequences, genomes and raw reads archive | No | Yes | Yes |
 | [Europe PMC](https://europepmc.org/RestfulWebService) | Life-science literature search with abstracts, citations and full-text links | No | Yes | Yes |
 | [GBIF](https://www.gbif.org/developer/summary) | Global Biodiversity Information Facility | No | Yes | Yes |
