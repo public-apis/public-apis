@@ -1299,6 +1299,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Sequenzy](https://docs.sequenzy.com) | Email campaigns, subscribers and transactional email with 2,500 free emails/month | `apiKey` | Yes | Unknown |
 | [SMTPfast](https://smtpfa.st/docs) | Send transactional email, manage contacts and broadcasts, free 3,000 emails/month | `apiKey` | Yes | Yes |
 | [StopMailing](https://stopmailing.net/developer-guide) | Disposable email addresses with a free, no-signup REST API | No | Yes | Yes |
+| [Tempmailkey](https://tempmailkey.com/developers) | Free temporary inboxes: create an address, wait for mail, read verification codes | No | Yes | Yes |
 | [TempMailGrab](https://tempmailgrab.com/api-docs) | Disposable inboxes for email testing with OTP extraction and webhooks | `apiKey` | Yes | No |
 | [Transmitly](https://transmitly.io/docs/api-reference) | Transactional email API and SMTP relay with inbound inboxes and delivery states | `apiKey` | Yes | Unknown |
 | [TrustLookup](https://trustlookup.io/docs) | Verify email syntax, MX and live mailbox; detect disposable, role and catch-all addresses | `apiKey` | Yes | No |
