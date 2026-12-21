@@ -568,6 +568,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Czech Namedays Calendar](https://svatky.adresa.info) | Lookup for a name and returns nameday date | No | No | Unknown |
 | [DateClear](https://dateclear.nuttakul-sv.workers.dev/) | Detect ambiguous numeric dates, list every reading and rewrite them unambiguously in any locale | No | Yes | Yes |
 | [EventCompletion](https://eventcompletion.com/agents) | Source-verified dates for sports events, festivals and French school holidays | No | Yes | No |
+| [Feriados Municipais BR](https://github.com/phsa7/feriados-municipais-br#dados-puros) | Brazilian municipal holidays by IBGE code, each citing the law that creates it | No | Yes | Yes |
 | [Festivo Public Holidays](https://docs.getfestivo.com/docs/products/public-holidays-api/intro) | Fastest and most advanced public holiday and observance service on the market | `apiKey` | Yes | Yes |
 | [Google Calendar](https://developers.google.com/google-apps/calendar/) | Display, create and modify Google calendar events | `OAuth` | Yes | Unknown |
 | [Hàbil](https://habil-api.mute-bush-e248.workers.dev/docs) | Holidays, business days and SLA due dates for 250 countries, plus Spanish legal deadlines | `apiKey` | Yes | Yes |
