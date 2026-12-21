@@ -350,6 +350,7 @@ API | Description | Auth | HTTPS | CORS |
 | [DummyImg](https://www.dummyimg.in/) | Generate placeholder images of any size with custom text, colors, fonts and formats | No | Yes | Yes |
 | [EmojiHub](https://github.com/cheatsnake/emojihub) | Get emojis by categories and groups | No | Yes | Yes |
 | [Europeana](https://pro.europeana.eu/resources/apis/search) | European Museum and Galleries content | `apiKey` | Yes | Unknown |
+| [Everyone's Design Tokens](https://everyonesdesign.pages.dev/api/) | Design tokens for 76 brand design systems as JSON and CSS | No | Yes | Yes |
 | [Face Shape Guide Lookup](https://myfaceshapechart.com/openapi.json) | Read-only lookup for published face-shape guide records | No | Yes | Yes |
 | [Favicondl](https://favicondl.com/documentation.html) | Get any website's favicon by URL (SVG/PNG/ICO), with JSON metadata and fallbacks | No | Yes | Yes |
 | [favicons](https://github.com/peleda-app/favicons/blob/main/docs/API.md) | Any website's icon as a sandboxed 128x128 SVG with light/dark theme colors, plus 17 icon packs | No | Yes | Yes |
