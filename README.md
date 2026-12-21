@@ -2429,6 +2429,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Statistics of the World](https://statisticsoftheworld.com/api-docs) | Economic data for 218 countries — GDP, population, inflation, and 440+ indicators from IMF and World Bank | No | Yes | Yes |
 | [StatOrigin](https://statorigin.org/docs/api) | Industry statistics, each traced to its primary source with a verbatim quote, CC BY 4.0 | No | Yes | Yes |
 | [STK](https://stk-evidence.com/docs#rules) | Which laws give each customer-service action to a person, per jurisdiction; signed, CC BY 4.0 | No | Yes | No |
+| [Symlink Data](https://symlink.online/api) | 20+ US public-data endpoints: weather, alerts, earthquakes, tides, ZIP lookup, geocoding, holidays | `apiKey` | Yes | Yes |
 | [Technize](https://www.technize.com/api/v1/openapi.json) | Laptop RAM, SSD and battery upgrade facts per model, from linuxhw hardware reports, CC BY 4.0 | No | Yes | Yes |
 | [Teleport](https://developers.teleport.org/) | Quality of Life Data | No | Yes | Unknown |
 | [TerraScoutX](https://terrascoutx.com/developers/) | US property records by address: parcel, owner, appraised value, tax, flood zone and nearby schools | `apiKey` | Yes | Yes |
