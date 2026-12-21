@@ -2154,6 +2154,7 @@ API | Description | Auth | HTTPS | CORS |
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
 | [AdapterSpot](https://adapterspot.com/en/api/) | Read power adapter labels from a photo: voltage, current, wattage, plug and polarity as JSON | `apiKey` | Yes | No |
+| [Agnost AI](https://docs.agnost.ai/developer-resources) | Capture AI agent conversations and traces, then query evals, datasets, experiments and tool errors | `apiKey` | Yes | Yes |
 | [AI Economics Tools](https://piszczek.pl/tools/api) | Token cost, LLM energy, agent-hour and Proof-Adjusted Autonomy calculators by Michał Piszczek | No | Yes | Yes |
 | [AI For Thai](https://aiforthai.in.th/index.php) | Free Various Thai AI API | `apiKey` | Yes | Yes |
 | [AI Rate Card](https://airatecard.com/docs) | Daily-checked AI model API prices from 120+ providers, price history and cost estimates | No | Yes | Yes |
