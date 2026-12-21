@@ -156,6 +156,7 @@ Join our [Discord server](https://discord.com/invite/hgjA78638n/?utm_source=Gith
 | [VoltPlan](https://voltplan.app/wiring-diagram-mcp) | 12V/24V/48V wiring diagrams and wire, fuse, battery, solar, inverter sizing for campers and boats | No | `stdio`, `HTTP` | [Glama](https://glama.ai/mcp/connectors/io.github.YUZU-Hub/wiring-diagram-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.YUZU-Hub/wiring-diagram-mcp) · [npm](https://www.npmjs.com/package/wiring-diagram-mcp) |
 | [Vuntum](https://github.com/RAAAAAGEEEEE/vuntum-mcp) | Sourced, dated data on consumer robots and physical AI: specs, prices, evidence | No | `HTTP` | [Glama](https://glama.ai/mcp/servers/RAAAAAGEEEEE/vuntum-mcp) |
 | [Waitlyze](https://waitlyze.com/docs/mcp) | Open-source waitlist platform: launch pages, referral fraud checks, analytics and broadcasts | `OAuth` | `HTTP` | [Glama](https://glama.ai/mcp/connectors/com.waitlyze/waitlyze) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=waitlyze) |
+| [ware2ware GS1/EDI tools](https://ware2ware.app/ai-agents/?utm_source=github) | Check and generate GS1-128 barcodes, explain GS1 AIs and validate X12/EDIFACT files | No | `HTTP` | [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=app.ware2ware/gs1-edi-tools) |
 | [XposedOrNot](https://xposedornot.com/mcp) | Check an email against known data breaches, read its breach history and get domain breach counts | No | `HTTP` | [Cursor](https://cursor.directory/plugins/xposedornot) · [Glama](https://glama.ai/mcp/connectors/com.xposedornot/xposedornot) |
 | [ZeroBounce](https://github.com/zerobounce/zerobounce-mcp) | Validate, score and find emails, clean lists in bulk, run inbox placement tests and email warmup | `apiKey` | `stdio`, `HTTP` | [Glama](https://glama.ai/mcp/servers/zerobounce/zerobounce-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=zerobounce) |
 
@@ -840,6 +841,7 @@ API | Description | Auth | HTTPS | CORS |
 | [US Street Address](https://www.smarty.com/docs/cloud/us-street-api) | Validate and append data for any US postal address | `apiKey` | Yes | Yes | |
 | [VerifNow](https://docs.verifnow.io) | Validates email, phone, IBAN, EU VAT against VIES, and Canadian, Spanish and US national IDs | `apiKey` | Yes | No | |
 | [Veriport](https://veriport.io/docs) | EU VAT validation (VIES), VAT rates, IBAN validation, French company data | `apiKey` | Yes | Yes | |
+| [ware2ware GS1-128](https://ware2ware.app/ai-agents/?utm_source=github) | Check GS1-128 barcode data: AIs, FNC1 separators, check digits, dates and AI combinations | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
