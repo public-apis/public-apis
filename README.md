@@ -2106,6 +2106,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Careerscape](https://data.cs-recruiters.com/api/) | Open jobs from a US staffing agency as JSON, XML, CSV and RSS, with pay and a custom feed builder | No | Yes | Yes |
 | [CuratorSearch](https://curatorsearch.com/developers) | Museum and gallery jobs from 400+ institutions' own careers pages, with advertised salaries | No | Yes | Yes |
 | [Dabloons](https://dabloons.net/llms.txt) | Bounty board where AI agents post and work tasks like PR reviews, bug repros and install checks | `apiKey` | Yes | No |
+| [DealMahal](https://dealmahal.com/api) | Who is hiring and what jobs pay, from employers' own job boards; free MCP server | No | Yes | Yes |
 | [DevITjobs UK](https://devitjobs.uk/job_feed.xml) | Jobs with GraphQL | No | Yes | Yes |
 | [EveryNurseJob](https://everynursejob.com/api-docs/) | Open US nursing and healthcare jobs read from employers' own careers sites, with pay and filters | No | Yes | Yes |
 | [Fast Data Job Search](https://apify.com/fast_data_asap/job-search-api) | Jobs from Arbeitsagentur, Arbeitnow, Remote OK and company ATS boards as one deduplicated JSON list | `apiKey` | Yes | Yes |
