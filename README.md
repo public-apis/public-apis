@@ -1241,6 +1241,7 @@ API | Description | Auth | HTTPS | CORS |
 | [VendID MRZ](https://vend-id.com/sdk/docs) | Read passport and ID card MRZ from a photo, ICAO 9303 check digits verified | `apiKey` | Yes | Yes |
 | [WakaTime](https://wakatime.com/developers) | Automated time tracking leaderboards for programmers | No | Yes | Unknown |
 | [Webcite](https://webcite.co/api-docs) | Parse documents to Markdown with OCR and verify claims against sources with citations | `apiKey` | Yes | No |
+| [xtra-ocr](https://xtraocr.com/docs?utm_source=public-apis&utm_medium=directory&utm_campaign=launch-2026-12) | PDFs, scans and photos to Markdown, with the position of every line. Free tier | `apiKey` | Yes | No |
 | [Yople](https://yople.org/agents) | Retrieve workflow steps, responsible roles and approval gates as JSON | No | Yes | Yes |
 | [Zube](https://zube.io/docs/api) | Full stack project management | `OAuth` | Yes | Unknown |
 | [Zero Retention PDF](https://xeropdf.com) | Zero-retention HTML to PDF conversion | `apiKey` | Yes | Unknown |
