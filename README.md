@@ -1510,6 +1510,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TickerInside](https://tickerinside.com/api/) | Holdings of every US ETF, which ETFs hold a stock, and overlap between funds, each dated | No | Yes | Yes | |
 | [TickerLayer](https://tickerlayer.com) | Real-time and historical market data for stocks, forex, crypto and more | `apiKey` | Yes | Unknown | |
 | [tickstream](https://tick-stream.xyz/docs) | CME futures ticks, order book, OPRA options chains with Greeks and dealer gamma (GEX) | `apiKey` | Yes | Yes | |
+| [Tickwire](https://tickwire.io/docs/) | Hosted MetaTrader 4 and 5 trading API, REST and WebSocket, free sandbox | `apiKey` | Yes | No | |
 | [TILLA](https://tillacrypto.com/docs) | Crypto, US stocks, FX, macro and spot ETF flows on one UTC clock, with 280,675 derived indicators | `apiKey` | Yes | Yes | [Postman](https://www.postman.com/tillacrypto/tilla) |
 | [Top 5 Stocks](https://top5stocks.netlify.app/developers) | Daily AI-ranked stock and crypto watchlists | No | Yes | Unknown | |
 | [Tradier](https://developer.tradier.com) | US equity/option market data (delayed, intraday, historical) | `OAuth` | Yes | Yes | |
