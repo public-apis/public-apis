@@ -3168,8 +3168,8 @@ API | Description | Auth | HTTPS | CORS |
 ### Vehicle
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
-| [Auto Body Shop Directory](https://autobodyshopnear.com/developers/body-shop-api) | Find auto body shops by ZIP code, city, location, or profile | No | Yes | No |
 | [ALPARTA](https://alparta.com/api) | Auto parts search, OEM and aftermarket crosses, vehicle fitment and VIN decoding | `apiKey` | Yes | Unknown |
+| [Auto Body Shop Directory](https://autobodyshopnear.com/developers/body-shop-api) | Find auto body shops by ZIP code, city, location, or profile | No | Yes | No |
 | [Bike Reliability](https://bikereliability.co.uk/developers) | UK motorcycle reliability ranked by first-time MOT pass rates | No | Yes | Yes |
 | [BoltPatternHQ](https://boltpatternhq.com/mcp/) | Vehicle wheel fitment, bolt pattern (PCD), offset, and center bore specifications | No | Yes | Yes |
 | [Brazilian License Plate Reader](https://placas.caldeiralab.dev.br/docs) | Read Brazilian license plates, old and Mercosul, from a car photo, with the likeliest readings | No | Yes | No |
