@@ -2414,6 +2414,7 @@ API | Description | Auth | HTTPS | CORS |
 | [ProductGuru](https://myproduct.guru/lookup/) | Consumer product-safety recall notices from 11 government registers, looked up by barcode (EAN/GTIN) | No | Yes | Yes |
 | [PropRaven](https://propraven.com/developers) | US parcel, owner and permit records for all 50 states, with an OpenAPI 3.1 spec | `apiKey` | Yes | No |
 | [Prosto Tools](https://tools.prostoi.net/en/api) | Live internet and service outage status in Russia | No | Yes | Yes |
+| [Proxmint Blocked Sites](https://proxmint.com/free-proxies/blocked-sites) | Which of the top 1,000 sites refuse datacenter IPs but open for residential ones, as JSON or CSV | No | Yes | Yes |
 | [PublicDataHub](https://publicdatahub.org/api) | US public schools, hospitals and federal agency budgets as JSON/CSV, with provenance | No | Yes | Yes |
 | [RateDeed City Home Facts](https://www.ratedeed.com/developers/city-data) | Housing age, heating, climate, trade wages, licensing and permit offices for 724 US cities | No | Yes | Yes |
 | [RebateHub](https://rebatehub.ca/data) | Canadian home energy rebate, grant and loan programs with status, deadlines and official sources | No | Yes | Yes |
