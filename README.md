@@ -2412,7 +2412,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Forismatic](http://forismatic.com/en/api/) | Inspirational Quotes | No | No | Unknown |
 | [icanhazdadjoke](https://icanhazdadjoke.com/api) | The largest selection of dad jokes on the internet | No | Yes | Unknown |
 | [Inspiration](https://inspiration.goprogram.ai/docs/) | Motivational and Inspirational quotes | No | Yes | Yes |
-| [JYOTISH](https://api.jyotish.info/docs) | Vedic astrology: kundali, 23 vargas, dashas, panchang, kundali milan; 10,000 free calls a month | `apiKey` | Yes | No |
+| [JYOTISH](https://api.jyotish.info/docs) | Vedic astrology: kundali, 23 vargas, dashas, panchang, kundali milan; 10,000 free calls a month | `apiKey` | Yes | Yes |
 | [kanye.rest](https://kanye.rest) | REST API for random Kanye West quotes | No | Yes | Yes |
 | [kimiquotes](https://kimiquotes.herokuapp.com/doc) | Team radio and interview quotes by Finnish F1 legend Kimi Räikkönen | No | Yes | Yes |
 | [Medium](https://github.com/Medium/medium-api-docs) | Community of readers and writers offering unique perspectives on ideas | `OAuth` | Yes | Unknown |
