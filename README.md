@@ -505,6 +505,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Govseer](https://govseer.com/docs/api) | EU CLP hazard label elements from a safety data sheet PDF, in the 24 official EU languages | `apiKey` | Yes | No |
 | [gstinapi](https://www.gstinapi.in/docs) | Verify Indian GST numbers (GSTIN): legal name, status, address and return filing history; free tier | `apiKey` | Yes | No |
 | [Hailtrades](https://hailtrades.com/for-agents) | Emergency plumbers and electricians in Toronto/GTA: hours, call-out fees, licences | No | Yes | Yes |
+| [Installgraph](https://installgraph.com/docs) | Which apps Shopify stores run, with installs and removals | `apiKey` | Yes | Unknown |
 | [Instatus](https://instatus.com/help/api) | Post to and update maintenance and incidents on your status page through an HTTP REST API | `apiKey` | Yes | Unknown |
 | [InvoiceIn](https://invoicein.peculiar.systems/) | Parse and validate received e-invoices: XRechnung, ZUGFeRD, Peppol, FatturaPA, KSeF | `apiKey` | Yes | Yes |
 | [Invovate](https://invovate.com/api) | Generate PDF, JSON & UBL invoices in 11 languages from one JSON POST | `apiKey` | Yes | No |
