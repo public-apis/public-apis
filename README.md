@@ -2373,6 +2373,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Everyversion](https://everyversion.net/api/) | Every version of popular Windows, macOS and Linux apps, with official download links and SHA-256 | No | Yes | No |
 | [French Address Search](https://geo.api.gouv.fr/adresse) | Address search via the French Government | No | Yes | Unknown |
 | [GENESIS](https://www.destatis.de/EN/Service/OpenData/api-webservice.html) | Federal Statistical Office Germany | `OAuth` | Yes | Unknown |
+| [GeoRutter](https://georutter.org/docs/api/) | Guides to public energy, infrastructure and geospatial data sources by country and topic | No | Yes | Yes |
 | [GPU Price Index](https://bestneoclouds.com/gpu-price-index/) | On-demand GPU cloud prices per GPU-hour from 21 providers, plus a weekly median index (CSV, JSON) | No | Yes | Yes |
 | [hexplace](https://hexplace.org/developers/) | Climate by month, rents, home prices, amenities and rankings for 800 towns in Portugal | No | Yes | Yes |
 | [HousingFeed](https://housingfeed.com/docs) | US rental listings from property managers' own websites, verified weekly | No | Yes | Yes |
