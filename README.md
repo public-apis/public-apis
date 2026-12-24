@@ -3211,6 +3211,7 @@ API | Description | Auth | HTTPS | CORS |
 | [VesselAPI](https://vesselapi.com/docs) | Vessel positions, vessel search, port events, port lookup and EU MRV emissions by IMO or MMSI | `apiKey` | Yes | No |
 | [WayMatrix](https://docs.waymatrix.io/api) | Driving time and distance matrices, directions and isochrones for North America; ORS-compatible | `apiKey` | Yes | Yes |
 | [Windsock](https://windsock.ai/app/docs) | Aircraft valuations, FAA registry lookups, cost of ownership and aviation market data | `apiKey` | Yes | Unknown |
+| [Yond](https://www.yond.com/developers/) | Private jet charter price estimates by aircraft class for any airport pair | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
