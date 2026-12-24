@@ -2996,6 +2996,7 @@ API | Description | Auth | HTTPS | CORS |
 | [UFCalendar Fight Data](https://api.ufcalendar.com/docs) | UFC, PFL, OKTAGON, BKFC and RIZIN events, results, round stats, rankings history | `apiKey` | Yes | Yes |
 | [WhensTheRace](https://whenstherace.com/f1-schedule-json/) | F1 season schedule with UTC session start times as JSON, RSS and iCal | No | Yes | Yes |
 | [Wger](https://wger.de/en/software/api) | Workout manager data as exercises, muscles or equipment | `apiKey` | Yes | Unknown |
+| [yardage-hub](https://loopdiaries.com/developers/docs) | Free golf course data for 16,000+ US courses: scorecards, tees, ratings, slopes and yardages | `apiKey` | Yes | No |
 
 **[⬆ Back to Index](#index)**
 <br >
