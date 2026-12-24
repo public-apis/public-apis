@@ -3316,6 +3316,7 @@ API | Description | Auth | HTTPS | CORS |
 | [ScaleReach](https://docs.scalereach.ai) | Turn long videos into short vertical clips with AI captions and face-tracking crop | `apiKey` | Yes | No |
 | [Shotstack](https://shotstack.io/) | Cloud video editing API to create and render videos programmatically | `apiKey` | Yes | Unknown |
 | [Simkl](https://simkl.docs.apiary.io) | Movie, TV and Anime data | `apiKey` | Yes | Unknown |
+| [Snipri](https://www.snipri.com/docs/get-started-with-the-api) | Turn long videos into captioned vertical clips, each with five scores and the reason it was picked | `apiKey` | Yes | No |
 | [STAPI](http://stapi.co) | Information on all things Star Trek | No | No | No |
 | [Star Wars Images](https://starwarsgallery.netlify.app/swapi-image-api/) | Images for SWAPI people, planets, species, starships and vehicles by ID | No | Yes | Yes |
 | [Stranger Things Quotes](https://github.com/shadowoff09/strangerthings-quotes) | Returns Stranger Things quotes | No | Yes | Unknown |
