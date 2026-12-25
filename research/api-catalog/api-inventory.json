@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T14:01:47.254507+00:00",
+  "generated_at": "2026-12-25T15:10:32.849181+00:00",
   "source": "README.md",
   "source_url": "https://github.com/public-apis/public-apis",
   "counts": {
@@ -792,14 +792,12 @@
       ],
       "https_values": [
         "No",
-        "Yes",
-        "`Yes`"
+        "Yes"
       ],
       "cors_values": [
         "No",
         "Unknown",
-        "Yes",
-        "`Unknown`"
+        "Yes"
       ]
     },
     {
@@ -37463,8 +37461,8 @@
       "url": "https://www.qiuxiaoce.com/data-docs/",
       "description": "Football teams, leagues, standings, scorers and match intelligence data",
       "auth": "No",
-      "https": "`Yes`",
-      "cors": "`Unknown`",
+      "https": "Yes",
+      "cors": "Unknown",
       "section": "Sports & Fitness",
       "category": "Sports & Fitness",
       "line": 2973,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T14:01:47.309759+00:00",
+  "generated_at": "2026-12-25T15:10:32.904814+00:00",
   "source": "README.md",
   "methodology": {
     "verification_date": "2026-12-25",
@@ -15,11 +15,11 @@
     "api_layer_featured_entries": 11,
     "entries_with_auth": 1418,
     "entries_anonymous": 1395,
-    "https_yes": 2713,
+    "https_yes": 2714,
     "https_no": 88,
     "cors_yes": 1311,
     "cors_no": 409,
-    "cors_unknown": 1081
+    "cors_unknown": 1082
   },
   "mcp": {
     "total_listed_entries": 106,

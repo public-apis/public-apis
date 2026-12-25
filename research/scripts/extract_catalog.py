@@ -59,6 +59,18 @@ def split_row(line):
     return segments
 
 
+
+def clean_field(value):
+    """Normalize a README cell value: trim whitespace and strip surrounding
+    backticks. The raw source value is preserved separately in the *_raw fields.
+    Returns ``None`` for empty/missing values (never fabricates data)."""
+    if value is None:
+        return None
+    v = str(value).strip()
+    if v == '':
+        return None
+    return re.sub(r'`', '', v).strip()
+
 def parse_api_row(line, line_number, category, section_kind):
     segments = split_row(line)
     if segments is None:
@@ -98,9 +110,9 @@ def parse_api_row(line, line_number, category, section_kind):
         'name': title_match.group(1).strip(),
         'url': title_match.group(2).strip(),
         'description': description.strip(),
-        'auth': auth.strip().strip('`') if auth.strip() != 'No' else 'No',
-        'https': https.strip(),
-        'cors': cors.strip(),
+        'auth': clean_field(auth),
+        'https': clean_field(https),
+        'cors': clean_field(cors),
         'section': category,
         'category': category,
         'line': line_number,
@@ -127,8 +139,8 @@ def parse_mcp_row(line, line_number):
         'name': title_match.group(1).strip(),
         'url': title_match.group(2).strip(),
         'description': description.strip(),
-        'auth': auth.strip().strip('`') if auth.strip() != 'No' else 'No',
-        'transport': transport.strip().replace('`', ''),
+        'auth': clean_field(auth),
+        'transport': clean_field(transport),
         'install': install.strip(),
         'install_urls': install_urls,
         'line': line_number,
@@ -294,7 +306,7 @@ def main():
         writer = csv.DictWriter(fh, fieldnames=[
             'id', 'name', 'url', 'description', 'section', 'category',
             'auth', 'https', 'cors', 'line',
-        ], quoting=csv.QUOTE_MINIMAL)
+        ], quoting=csv.QUOTE_MINIMAL, lineterminator='\n')
         writer.writeheader()
         for e in api_entries:
             writer.writerow({
@@ -328,7 +340,7 @@ def main():
     with out_mcp_csv.open('w', newline='', encoding='utf-8') as fh:
         writer = csv.DictWriter(fh, fieldnames=[
             'id', 'name', 'url', 'description', 'auth', 'transport', 'install', 'install_urls', 'line',
-        ], quoting=csv.QUOTE_MINIMAL)
+        ], quoting=csv.QUOTE_MINIMAL, lineterminator='\n')
         writer.writeheader()
         for e in mcp_entries:
             writer.writerow({

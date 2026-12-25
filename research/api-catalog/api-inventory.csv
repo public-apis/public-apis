@@ -2432,7 +2432,7 @@ api-2430-pinnwire,PinnWire,https://pinnwire.com/docs.html,"Real-time Pinnacle od
 api-2431-playerelo,PlayerElo,https://playerelo.football/api-access,"Player-level Elo ratings, predictions and history for 176 football leagues",Sports & Fitness,Sports & Fitness,apiKey,Yes,Unknown,2970
 api-2432-premier-league-standings,Premier League Standings,https://rapidapi.com/heisenbug/api/premier-league-live-scores/,All Current Premier League Standings and Statistics,Sports & Fitness,Sports & Fitness,apiKey,Yes,Unknown,2971
 api-2433-propline,PropLine,https://prop-line.com,Real-time player-props betting odds with graded prop resolution across 13 books,Sports & Fitness,Sports & Fitness,apiKey,Yes,Unknown,2972
-api-2434-qiuxiaoce-football,QiuXiaoCe Football,https://www.qiuxiaoce.com/data-docs/,"Football teams, leagues, standings, scorers and match intelligence data",Sports & Fitness,Sports & Fitness,No,`Yes`,`Unknown`,2973
+api-2434-qiuxiaoce-football,QiuXiaoCe Football,https://www.qiuxiaoce.com/data-docs/,"Football teams, leagues, standings, scorers and match intelligence data",Sports & Fitness,Sports & Fitness,No,Yes,Unknown,2973
 api-2435-racehooks,RaceHooks,https://racehooks.io/docs,Motorsport analytics platform and ML analytics API: live F1 timing data and race intelligence,Sports & Fitness,Sports & Fitness,apiKey,Yes,No,2974
 api-2436-racinghub,RacingHub,https://racinghub.net/api/v1/docs#/,Formula 1 historical data and statistics,Sports & Fitness,Sports & Fitness,No,Yes,Unknown,2975
 api-2437-realtime-sports,Realtime Sports,https://www.realtimesportsapi.com/docs,"Live scores, play-by-play, schedules and odds for NFL, NBA, MLB, NHL, NCAA and soccer",Sports & Fitness,Sports & Fitness,apiKey,Yes,Yes,2976
