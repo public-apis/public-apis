@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research.arena-glass-ai.local/public-apis-runtime-bundle.schema.json",
+  "title": "Arena Glass AI Public APIs Runtime Catalog Bundle",
+  "description": "Proposed versioned, read-only catalog asset generated from the Public APIs research inventories. This schema does not authorize API execution, credential handling, or MCP runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source",
+    "api_catalog",
+    "mcp_catalog",
+    "statistics"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "ref",
+        "commit",
+        "source_url",
+        "snapshot_date"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "const": "MrSalimzadeh/public-apis"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "snapshot_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "api_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "entries"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/apiEntry"
+          }
+        }
+      }
+    },
+    "mcp_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "entries"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mcpEntry"
+          }
+        }
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "api_authentication_required",
+        "api_explicitly_anonymous",
+        "api_unknown_auth",
+        "mcp_authentication_required",
+        "mcp_explicitly_anonymous",
+        "mcp_unknown_auth"
+      ],
+      "properties": {
+        "api_authentication_required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api_explicitly_anonymous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api_unknown_auth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mcp_authentication_required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mcp_explicitly_anonymous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mcp_unknown_auth": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "auth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "No",
+        "apiKey",
+        "OAuth",
+        "X-Mashape-Key",
+        "User-Agent",
+        null
+      ]
+    },
+    "apiEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "url",
+        "description",
+        "section",
+        "category",
+        "auth",
+        "https",
+        "cors",
+        "line",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^api-[a-zA-Z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "auth": {
+          "$ref": "#/$defs/auth"
+        },
+        "https": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Yes",
+            "No",
+            null
+          ]
+        },
+        "cors": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Yes",
+            "No",
+            "Unknown",
+            null
+          ]
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verification": {
+          "type": "string",
+          "const": "source-listed-unverified"
+        },
+        "section_kind": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "apilayer"
+          ]
+        },
+        "auth_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "https_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cors_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "mcpEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "url",
+        "description",
+        "auth",
+        "transport",
+        "install_urls",
+        "line",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mcp-[a-zA-Z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "auth": {
+          "$ref": "#/$defs/auth"
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 1
+        },
+        "install_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verification": {
+          "type": "string",
+          "const": "source-listed-unverified"
+        }
+      }
+    }
+  }
+}
