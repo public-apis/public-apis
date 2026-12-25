@@ -594,6 +594,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TradingCalendars](https://tradingcalendars.com/documentation) | Market holidays and business days for FX, banks, payment systems and exchanges, with early closes | `apiKey` | Yes | No |
 | [UK Bank Holidays](https://www.gov.uk/bank-holidays.json) | Bank holidays in England and Wales, Scotland and Northern Ireland | No | Yes | Unknown |
 | [US Holiday Reference](https://api.usefulgoodsco.com/) | US federal holidays, observances, and daylight saving dates as free JSON | No | Yes | Yes |
+| [Vardgo Deprecation Calendar](https://www.vardgo.com/deprecations/2027) | Verified 2027 SaaS, cloud and AI API deprecation dates as static JSON | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
