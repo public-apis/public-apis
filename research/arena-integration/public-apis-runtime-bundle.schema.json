@@ -2,25 +2,46 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://research.arena-glass-ai.local/public-apis-runtime-bundle.schema.json",
   "title": "Arena Glass AI Public APIs Runtime Catalog Bundle",
-  "description": "Proposed versioned, read-only catalog asset generated from the Public APIs research inventories. This schema does not authorize API execution, credential handling, or MCP runtime.",
+  "description": "Authoritative contract for the versioned, read-only runtime catalog bundle generated from the public-apis research inventories. Schema version 2.0.0 (reconciled from the superseded 1.0.0 contract). This schema describes data only — it does not authorize API execution, credential handling, or MCP runtime. All records are source-listed, unverified observations.",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "schema_version",
+    "bundle_version",
+    "catalog_version",
     "generated_at",
+    "bundle_checksum_sha256",
+    "entry_count",
     "source",
-    "api_catalog",
-    "mcp_catalog",
+    "categories",
+    "apis",
+    "mcp_servers",
     "statistics"
   ],
   "properties": {
-    "schema_version": {
+    "bundle_version": {
       "type": "string",
-      "const": "1.0"
+      "const": "2.0.0",
+      "description": "Contract/schema version of this bundle (authoritative authoring contract; 2.0.0 replaces 1.0.0)."
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Dataset release version of this catalog snapshot."
     },
     "generated_at": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "Generation time (UTC, ISO 8601). Excluded from the integrity checksum by design (changes per generation)."
+    },
+    "bundle_checksum_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 (hex) of the canonical payload: the bundle with generated_at and bundle_checksum_sha256 removed, serialized as JSON with recursively sorted keys, no whitespace, UTF-8, array order preserved (source order)."
+    },
+    "entry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total records = len(apis) + len(mcp_servers). Must match statistics.totals.records."
     },
     "source": {
       "type": "object",
@@ -30,7 +51,9 @@
         "ref",
         "commit",
         "source_url",
-        "snapshot_date"
+        "snapshot_date",
+        "source_schema_version",
+        "artifacts"
       ],
       "properties": {
         "repository": {
@@ -38,7 +61,8 @@
           "const": "MrSalimzadeh/public-apis"
         },
         "ref": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
         "commit": {
           "type": "string",
@@ -51,156 +75,282 @@
         "snapshot_date": {
           "type": "string",
           "format": "date"
-        }
-      }
-    },
-    "api_catalog": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "count",
-        "entries"
-      ],
-      "properties": {
-        "count": {
-          "type": "integer",
-          "minimum": 0
         },
-        "entries": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/apiEntry"
+        "source_schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "api_inventory_sha256",
+            "mcp_inventory_sha256"
+          ],
+          "properties": {
+            "api_inventory_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "mcp_inventory_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
           }
         }
       }
     },
-    "mcp_catalog": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "count",
-        "entries"
-      ],
-      "properties": {
-        "count": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "entries": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/mcpEntry"
-          }
-        }
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "apis": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/apiRecord"
+      }
+    },
+    "mcp_servers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mcpRecord"
       }
     },
     "statistics": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "api_authentication_required",
-        "api_explicitly_anonymous",
-        "api_unknown_auth",
-        "mcp_authentication_required",
-        "mcp_explicitly_anonymous",
-        "mcp_unknown_auth"
+        "api",
+        "mcp",
+        "totals"
       ],
       "properties": {
-        "api_authentication_required": {
-          "type": "integer",
-          "minimum": 0
+        "api": {
+          "$ref": "#/$defs/apiStatistics"
         },
-        "api_explicitly_anonymous": {
-          "type": "integer",
-          "minimum": 0
+        "mcp": {
+          "$ref": "#/$defs/mcpStatistics"
         },
-        "api_unknown_auth": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "mcp_authentication_required": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "mcp_explicitly_anonymous": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "mcp_unknown_auth": {
-          "type": "integer",
-          "minimum": 0
+        "totals": {
+          "$ref": "#/$defs/totalStatistics"
         }
       }
     }
   },
   "$defs": {
-    "auth": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "enum": [
-        "No",
-        "apiKey",
-        "OAuth",
-        "X-Mashape-Key",
-        "User-Agent",
-        null
-      ]
-    },
-    "apiEntry": {
+    "category": {
       "type": "object",
       "additionalProperties": false,
+      "description": "One README API category (flat source; no subcategories exist).",
       "required": [
-        "id",
-        "name",
-        "url",
+        "category_id",
+        "slug",
+        "display_name_en",
+        "display_name_fa",
         "description",
-        "section",
-        "category",
-        "auth",
-        "https",
-        "cors",
-        "line",
-        "verification"
+        "parent_category_id",
+        "sort_order"
       ],
       "properties": {
-        "id": {
+        "category_id": {
+          "type": "string",
+          "pattern": "^cat-[a-z0-9-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "display_name_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display_name_fa": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_category_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^cat-[a-z0-9-]+$"
+        },
+        "sort_order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "apiRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One normalized REST API record. All values are source-derived; nothing is live-verified.",
+      "required": [
+        "catalog_id",
+        "provider_id",
+        "provider_name",
+        "name",
+        "description",
+        "category_id",
+        "docs_url",
+        "api_url",
+        "homepage_url",
+        "auth_class",
+        "auth_mechanism",
+        "auth_template",
+        "execution_readiness",
+        "endpoint_spec_availability",
+        "endpoint_definition",
+        "rate_limit",
+        "license",
+        "pricing_note",
+        "source_url",
+        "supports_https",
+        "cors_note",
+        "provenance",
+        "verification_status",
+        "verified_at",
+        "confidence",
+        "deprecated",
+        "tags"
+      ],
+      "properties": {
+        "catalog_id": {
           "type": "string",
           "pattern": "^api-[a-zA-Z0-9-]+$"
+        },
+        "provider_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider_name": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "name": {
           "type": "string",
           "minLength": 1
         },
-        "url": {
-          "type": "string",
-          "format": "uri"
-        },
         "description": {
           "type": "string"
         },
-        "section": {
-          "type": "string"
+        "category_id": {
+          "type": "string",
+          "pattern": "^cat-[a-z0-9-]+$"
         },
-        "category": {
-          "type": "string"
+        "docs_url": {
+          "type": "string",
+          "format": "uri"
         },
-        "auth": {
-          "$ref": "#/$defs/auth"
+        "api_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
         },
-        "https": {
+        "homepage_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "auth_class": {
+          "type": "string",
+          "enum": [
+            "required",
+            "explicitly_anonymous",
+            "unknown"
+          ]
+        },
+        "auth_mechanism": {
           "type": [
             "string",
             "null"
           ],
           "enum": [
-            "Yes",
             "No",
+            "apiKey",
+            "OAuth",
+            "X-Mashape-Key",
+            "User-Agent",
             null
           ]
         },
-        "cors": {
+        "auth_template": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "execution_readiness": {
+          "type": "string",
+          "enum": [
+            "catalog_only",
+            "anonymous_executable",
+            "api_key_executable",
+            "oauth_executable",
+            "unknown_hold"
+          ]
+        },
+        "endpoint_spec_availability": {
+          "type": "string",
+          "enum": [
+            "none",
+            "link_only",
+            "verified_definition"
+          ]
+        },
+        "endpoint_definition": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rate_limit": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pricing_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "supports_https": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cors_note": {
           "type": [
             "string",
             "null"
@@ -212,13 +362,71 @@
             null
           ]
         },
-        "line": {
+        "provenance": {
+          "$ref": "#/$defs/apiProvenance"
+        },
+        "verification_status": {
+          "type": "string",
+          "const": "source-listed-unverified"
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "deprecated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "apiProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_line",
+        "source_url",
+        "source_section",
+        "section_kind",
+        "raw"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^api-[a-zA-Z0-9-]+$"
+        },
+        "source_line": {
           "type": "integer",
           "minimum": 1
         },
-        "verification": {
+        "source_url": {
           "type": "string",
-          "const": "source-listed-unverified"
+          "format": "uri"
+        },
+        "source_section": {
+          "type": "string",
+          "minLength": 1
         },
         "section_kind": {
           "type": "string",
@@ -227,63 +435,225 @@
             "apilayer"
           ]
         },
-        "auth_raw": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "https_raw": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "cors_raw": {
-          "type": [
-            "string",
-            "null"
-          ]
+        "raw": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "auth_raw",
+            "https_raw",
+            "cors_raw",
+            "call_this_api_url"
+          ],
+          "properties": {
+            "auth_raw": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "https_raw": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cors_raw": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "call_this_api_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       }
     },
-    "mcpEntry": {
+    "mcpRecord": {
       "type": "object",
       "additionalProperties": false,
+      "description": "One normalized MCP server record. Kept separate from ordinary REST APIs.",
       "required": [
-        "id",
+        "catalog_id",
+        "provider_id",
         "name",
-        "url",
         "description",
-        "auth",
-        "transport",
-        "install_urls",
-        "line",
-        "verification"
+        "category_id",
+        "source_url",
+        "homepage_url",
+        "mcp_compatible",
+        "claimed_transports",
+        "verified_transports",
+        "install_metadata",
+        "auth_class",
+        "auth_mechanism",
+        "auth_template",
+        "tools_known",
+        "verification_status",
+        "verified_at",
+        "confidence",
+        "deprecated",
+        "tags",
+        "provenance"
       ],
       "properties": {
-        "id": {
+        "catalog_id": {
           "type": "string",
           "pattern": "^mcp-[a-zA-Z0-9-]+$"
+        },
+        "provider_id": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "name": {
           "type": "string",
           "minLength": 1
         },
-        "url": {
-          "type": "string",
-          "format": "uri"
-        },
         "description": {
           "type": "string"
         },
-        "auth": {
-          "$ref": "#/$defs/auth"
+        "category_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^cat-[a-z0-9-]+$"
         },
-        "transport": {
+        "source_url": {
           "type": "string",
-          "minLength": 1
+          "format": "uri"
         },
+        "homepage_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "mcp_compatible": {
+          "type": "boolean"
+        },
+        "claimed_transports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "streamable_http",
+              "sse_legacy",
+              "stdio",
+              "http_rest",
+              "unknown"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "verified_transports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "streamable_http",
+              "sse_legacy",
+              "stdio",
+              "http_rest",
+              "unknown"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "install_metadata": {
+          "$ref": "#/$defs/installMetadata"
+        },
+        "auth_class": {
+          "type": "string",
+          "enum": [
+            "required",
+            "explicitly_anonymous",
+            "unknown"
+          ]
+        },
+        "auth_mechanism": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "No",
+            "apiKey",
+            "OAuth",
+            "X-Mashape-Key",
+            "User-Agent",
+            null
+          ]
+        },
+        "auth_template": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "tools_known": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "verification_status": {
+          "type": "string",
+          "const": "source-listed-unverified"
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "deprecated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "provenance": {
+          "$ref": "#/$defs/mcpProvenance"
+        }
+      }
+    },
+    "installMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Untrusted, descriptive-only installation metadata. Never execute it.",
+      "required": [
+        "install_urls",
+        "install_hint",
+        "trust_level"
+      ],
+      "properties": {
         "install_urls": {
           "type": "array",
           "items": {
@@ -291,13 +661,354 @@
             "format": "uri"
           }
         },
-        "line": {
+        "install_hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trust_level": {
+          "type": "string",
+          "const": "untrusted-source-metadata"
+        }
+      }
+    },
+    "mcpProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_line",
+        "source_url",
+        "transport_raw",
+        "transport_class_map"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^mcp-[a-zA-Z0-9-]+$"
+        },
+        "source_line": {
           "type": "integer",
           "minimum": 1
         },
-        "verification": {
+        "source_url": {
           "type": "string",
-          "const": "source-listed-unverified"
+          "format": "uri"
+        },
+        "transport_raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transport_class_map": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "apiStatistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "standard",
+        "apilayer_featured",
+        "auth_class",
+        "auth_mechanism",
+        "execution_readiness",
+        "endpoint_spec_availability",
+        "supports_https",
+        "cors",
+        "categories_used"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "standard": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "apilayer_featured": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "auth_class": {
+          "$ref": "#/$defs/authClassCounts"
+        },
+        "auth_mechanism": {
+          "$ref": "#/$defs/authMechanismCounts"
+        },
+        "execution_readiness": {
+          "$ref": "#/$defs/executionReadinessCounts"
+        },
+        "endpoint_spec_availability": {
+          "$ref": "#/$defs/endpointSpecCounts"
+        },
+        "supports_https": {
+          "$ref": "#/$defs/booleanNullCounts"
+        },
+        "cors": {
+          "$ref": "#/$defs/corsCounts"
+        },
+        "categories_used": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "mcpStatistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "auth_class",
+        "auth_mechanism",
+        "claimed_transports"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "auth_class": {
+          "$ref": "#/$defs/authClassCounts"
+        },
+        "auth_mechanism": {
+          "$ref": "#/$defs/authMechanismCounts"
+        },
+        "claimed_transports": {
+          "$ref": "#/$defs/claimedTransportCounts"
+        }
+      }
+    },
+    "totalStatistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records",
+        "categories",
+        "api",
+        "mcp"
+      ],
+      "properties": {
+        "records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "categories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mcp": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "authClassCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "explicitly_anonymous",
+        "unknown"
+      ],
+      "properties": {
+        "required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "explicitly_anonymous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "authMechanismCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "No",
+        "apiKey",
+        "OAuth",
+        "X-Mashape-Key",
+        "User-Agent",
+        "unknown"
+      ],
+      "properties": {
+        "No": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "apiKey": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "OAuth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "X-Mashape-Key": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "User-Agent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "executionReadinessCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_only",
+        "anonymous_executable",
+        "api_key_executable",
+        "oauth_executable",
+        "unknown_hold"
+      ],
+      "properties": {
+        "catalog_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "anonymous_executable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api_key_executable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "oauth_executable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_hold": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "endpointSpecCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "none",
+        "link_only",
+        "verified_definition"
+      ],
+      "properties": {
+        "none": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "link_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_definition": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "booleanNullCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "true",
+        "false",
+        "null"
+      ],
+      "properties": {
+        "true": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "null": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "corsCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Yes",
+        "No",
+        "Unknown",
+        "null"
+      ],
+      "properties": {
+        "Yes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "No": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "null": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "claimedTransportCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stdio",
+        "streamable_http",
+        "sse_legacy",
+        "http_rest",
+        "unknown"
+      ],
+      "properties": {
+        "stdio": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "streamable_http": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sse_legacy": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_rest": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }
