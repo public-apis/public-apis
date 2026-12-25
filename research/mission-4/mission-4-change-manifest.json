@@ -4,26 +4,26 @@
   "branch": "arena/d62caac2-public-apis",
   "baseline_start_sha": "1ec0fd47eb75264cc533a1437fdbfddba521b44c",
   "generated_at": "2026-12-25",
-  "status": "committed-locally, no push",
+  "status": "committed-locally and published (fast-forwarded to arena/d62caac2-public-apis; audit package at 2184eda2f43b86fd6df0f32db6aea4ac4073ae0c)",
   "changes": [
     {
       "path": "research/scripts/mission4_intelligence_analyzer.py",
       "kind": "added",
-      "lines": "600",
+      "lines": "627",
       "summary": "Offline, deterministic intelligence & quality analyzer: readiness classification (8-level, evidence-bound), MCP transport/risk classification, evidence-state distribution (8 states, never collapsed), catalog quality score (v1.0.0, explicit weights), duplicate detection (canonical URLs + names), findings-register builder, JSON + human output, --summary compact mode. No network, no source mutation.",
       "rationale": "Workstream G — automated tooling. Measurable, tested, reproducible."
     },
     {
       "path": "scripts/tests/test_mission4_intelligence_analyzer.py",
       "kind": "added",
-      "lines": "510",
+      "lines": "365",
       "summary": "38 tests: canonicalization, readiness classification (never level 7), quality scoring, MCP transport separation, duplicate detection, malformed-input handling (missing/invalid/non-object/missing-keys/non-array), determinism, committed-bundle totals.",
       "rationale": "Workstream I — testing & regression. Adversarial + negative cases."
     },
     {
       "path": "research/mission-4/intelligence-analysis.json",
       "kind": "added",
-      "lines": "540",
+      "lines": "539",
       "summary": "Machine-readable summary artifact (regenerable via the analyzer): evidence states, readiness distribution, quality score summary (mean 97.51, min 60, max 100), duplicate counts, MCP distribution, findings array (43).",
       "rationale": "Derived intelligence, traceable, never overwriting source."
     },
@@ -136,8 +136,15 @@
     "No MCP server was launched; no third-party code was executed.",
     "No credentials, secrets, or private information are present anywhere in this mission.",
     "No schema v3 was implemented; runtime contract validation remains at v2.0.0.",
-    "No push, PR, merge, or GitHub settings change was performed.",
+    "Mission 4 itself performed no push, PR, merge, or GitHub settings change. (The audit package was published afterwards as a separate authorized fast-forward publish — see `publication` above; no other branch, PR, or settings were touched.)",
     "The analyzer reads the committed bundle; it never writes to it. The committed intelligence-analysis.json is derived from the bundle — reproducible via the documented command."
   ],
-  "final_commit_sha": null
+  "final_commit_sha": "231d32f70b94b95721722b2ed5d93fac79acd4d2",
+  "published_at": "2026-12-25",
+  "publication": {
+    "fast_forward_to": "arena/d62caac2-public-apis",
+    "remote_head": "2184eda2f43b86fd6df0f32db6aea4ac4073ae0c",
+    "audit_package": "research/mission-4/audit-package/ (frozen historical evidence; hashes preserved)"
+  },
+  "remediation_note": "Remediation note 2026-12-25: this manifest documents the historical Mission 4 snapshot ( analyzer 627 lines / tests 365 lines / intelligence-analysis.json 539 lines). Analyzer/test remediation landed via research/scripts/mission4_intelligence_analyzer.py + tests (see research/mission-4-remediation/). The published hashes of the Mission 4 analysis artifacts (e4624b26…, a0961b49…) are historical and unchanged; the corrected reproducible analysis is served by the remediated analyzer."
 }

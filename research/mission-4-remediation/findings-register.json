@@ -1,0 +1,892 @@
+{
+  "schema_version": "2.0.0",
+  "mission": "BQP-PUBLIC-API-MISSION-4-PRODUCTION-READINESS-001",
+  "remediation_id": "BQP-PUBLIC-API-MISSION-4-REMEDIATION-001",
+  "generated_from": "research/arena-integration/public-apis-runtime-bundle.json (remediated analyzer) + research/mission-4/findings-register.json (mission-level findings, preserved)",
+  "methodology": "catalog-quality-methodology-v1.1.0",
+  "summary": {
+    "total_findings": 49,
+    "by_severity": {
+      "medium": 17,
+      "low": 28,
+      "high": 3,
+      "informational": 1
+    },
+    "by_resolution_status": {
+      "documented-not-fixed (source integrity preserved)": 42,
+      "open": 6,
+      "documented-not-fixed": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "M4-API-DUP-URL-01",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://api.nasa.gov",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "NASA",
+        "NASA InSight"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-02",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "5 records share canonical docs_url: https://apilayer.com/developers/suite",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Checkiday - National Holiday",
+        "Smart Image Enhancement",
+        "Bank Data",
+        "Tax Data",
+        "Image Upload"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-03",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://exchangerate.host?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Exchangerate Host",
+        "Exchangerate.host"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-04",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://fixer.io?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Fixer",
+        "Fixer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-05",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://github.com/lukePeavey/quotable",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Quotable",
+        "Quotable Quotes"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-06",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://ipstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "IPstack",
+        "IPstack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-07",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://isitdownstatus.com",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "DownStatus",
+        "isitdownstatus"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-08",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://mailboxlayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Mailboxlayer",
+        "mailboxlayer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-09",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://marketstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Marketstack",
+        "Marketstack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-10",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://numverify.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Numverify",
+        "Numverify"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-11",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://open-meteo.com",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Open-Meteo",
+        "Open-Meteo"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-12",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://screenshotlayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Screenshotlayer",
+        "Screenshotlayer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-13",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://tastedive.com/read/api",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "TasteDive",
+        "TasteDive"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-14",
+      "title": "Duplicate docs url",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://weatherstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Users may see the same landing page in multiple categories; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "names": [
+        "Weatherstack",
+        "Weatherstack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-01",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: AnswerLine",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0526-answerline",
+        "api-1735-answerline"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-02",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Cat Facts",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0014-cat-facts",
+        "api-0015-cat-facts"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-03",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Cloudmersive Validate",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0902-cloudmersive-validate",
+        "api-2047-cloudmersive-validate"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-04",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Covid-19",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-1623-covid-19",
+        "api-1624-covid-19"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-05",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Dog Facts",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0017-dog-facts",
+        "api-0018-dog-facts"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-06",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Filestack",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0008-filestack",
+        "api-0307-filestack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-07",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Fixer",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0005-fixer",
+        "api-0459-fixer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-08",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Helium",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0140-helium",
+        "api-1076-helium"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-09",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: IPstack",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0001-ipstack",
+        "api-1334-ipstack-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-10",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: JSONPlaceholder",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0644-jsonplaceholder",
+        "api-2474-jsonplaceholder"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-11",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: JokeAPI",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0961-jokeapi",
+        "api-1260-jokeapi"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-12",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Mapbox",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-1411-mapbox",
+        "api-2525-mapbox"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-13",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Marketstack",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0002-marketstack",
+        "api-1018-marketstack-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-14",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Non-Working Days",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0291-non-working-days",
+        "api-0292-non-working-days"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-15",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Numverify",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0004-numverify",
+        "api-2046-numverify"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-16",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Open Government, Mexico",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-1561-open-government-mexico",
+        "api-1562-open-government-mexico"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-17",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Open-Meteo",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0991-open-meteo",
+        "api-2791-open-meteo-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-18",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: QR code",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0697-qr-code",
+        "api-0698-qr-code"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-19",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: SWAPI",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-2736-swapi",
+        "api-2737-swapi"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-20",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Screenshotlayer",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0009-screenshotlayer",
+        "api-2057-screenshotlayer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-21",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: SpaceX",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-2159-spacex",
+        "api-2160-spacex"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-22",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Steam",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-1309-steam",
+        "api-1310-steam"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-23",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: TasteDive",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0969-tastedive",
+        "api-1845-tastedive-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-24",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Transport for Switzerland",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-2626-transport-for-switzerland",
+        "api-2627-transport-for-switzerland"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-25",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Transport for The Netherlands",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-2628-transport-for-the-netherlands",
+        "api-2629-transport-for-the-netherlands"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-26",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: URLhaus",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0076-urlhaus",
+        "api-2247-urlhaus"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-27",
+      "title": "Duplicate name",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Weatherstack",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset",
+      "impact": "Category duplication; informational, not a defect",
+      "recommended_action": "Document as informational duplicate; do NOT delete source records",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "api-0003-weatherstack",
+        "api-2763-weatherstack-2"
+      ]
+    },
+    {
+      "id": "M4-MCP-NO-INSTALL",
+      "title": "Install metadata gap",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "install_metadata_gap",
+      "evidence": "14 MCP records have no install URL (expected by the source; not a defect)",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source dataset missing metadata",
+      "impact": "14 MCP records lack install URLs — documented source gap",
+      "recommended_action": "Documented source gap; do not infer install capability",
+      "resolution_status": "documented-not-fixed (source integrity preserved)",
+      "evidence_ref": "intelligence-analysis.json",
+      "catalog_ids": [
+        "mcp-0009-blockvectra",
+        "mcp-0020-coworkingview",
+        "mcp-0023-data-and-apis",
+        "mcp-0030-european-financial-data",
+        "mcp-0031-filesystem",
+        "mcp-0036-git",
+        "mcp-0041-igaming-tools",
+        "mcp-0043-indiainsurances",
+        "mcp-0050-kuro",
+        "mcp-0062-openapps",
+        "mcp-0070-qrlanza",
+        "mcp-0071-realmarket",
+        "mcp-0074-requstory",
+        "mcp-0096-twinbay"
+      ]
+    },
+    {
+      "id": "M4-EVIDENCE-001",
+      "title": "Zero execution verification in the dataset",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "kind": "execution_verification_gap",
+      "evidence": "verified_at: null for all 2,919 records; verification_status: source-listed-unverified (schema-constrained)",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Catalog is source-listed documentation; no verification campaign was performed",
+      "impact": "BQP integration must treat the bundle as documentation, never execution",
+      "recommended_action": "Dedicated safe-verification mission (allowlist, read-only, rate-limited)",
+      "resolution_status": "open",
+      "evidence_ref": "provenance-and-evidence-model.md"
+    },
+    {
+      "id": "M4-EVIDENCE-002",
+      "title": "Zero endpoint definitions in the dataset",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "kind": "endpoint_definition_gap",
+      "evidence": "endpoint_definition: null for all 2,813 records; endpoint_spec_availability: link_only everywhere",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source README documents no endpoint definitions",
+      "impact": "Cannot execute or validate any API call path",
+      "recommended_action": "Upstream source data improvement; not inventable offline",
+      "resolution_status": "open",
+      "evidence_ref": "api-verification-framework.md"
+    },
+    {
+      "id": "M4-EVIDENCE-003",
+      "title": "MCP compatibility claims unverified",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "kind": "mcp_trust_gap",
+      "evidence": "mcp_compatible: true for all 106 records; verified_transports: [] for all; verified_at: null for all",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source MCP listings are claims, not verified",
+      "impact": "MCP records must be treated as untrusted claims",
+      "recommended_action": "Sandboxed MCP verification mission with user approval",
+      "resolution_status": "open",
+      "evidence_ref": "mcp-security-and-trust-assessment.md"
+    },
+    {
+      "id": "M4-EVIDENCE-004",
+      "title": "Provider identity absent everywhere",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "provider_identity_gap",
+      "evidence": "provider_id and provider_name: null for all 2,813 API records; null for all 106 MCP records",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Source README provides no provider identity",
+      "impact": "No per-provider policy possible",
+      "recommended_action": "Upstream source data improvement",
+      "resolution_status": "open",
+      "evidence_ref": "source-intelligence-report.md"
+    },
+    {
+      "id": "M4-EVIDENCE-005",
+      "title": "No lifecycle/deprecation evidence",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "kind": "lifecycle_gap",
+      "evidence": "deprecated: null for all 2,919 records",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "No deprecation/lifecycle evidence in source",
+      "impact": "Cannot distinguish active/stale/abandoned projects",
+      "recommended_action": "External verification mission",
+      "resolution_status": "open",
+      "evidence_ref": "source-intelligence-report.md"
+    },
+    {
+      "id": "M4-EVIDENCE-006",
+      "title": "External reachability not assessable offline",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "kind": "external_reachability_gap",
+      "evidence": "Offline tooling: no network calls; reachability/OAuth-details/parameters unknown by construction",
+      "affected_component": "research/scripts/mission4_intelligence_analyzer.py",
+      "root_cause": "Offline + rate-limiting + allowlist constraints",
+      "impact": "Dead/unreachable links cannot be detected",
+      "recommended_action": "Dedicated throttled allowlisted verification tool (not in this mission)",
+      "resolution_status": "open",
+      "evidence_ref": "api-verification-framework.md"
+    },
+    {
+      "id": "M4-EVIDENCE-007",
+      "title": "Uniform source URL across all records",
+      "severity": "informational",
+      "confidence": "VERIFIED",
+      "kind": "provenance_coarse",
+      "evidence": "source_url = https://github.com/public-apis/public-apis for all 2,919 records",
+      "affected_component": "research/arena-integration/public-apis-runtime-bundle.json",
+      "root_cause": "Single upstream source repository",
+      "impact": "Provenance identifies the source repo, not the provider",
+      "recommended_action": "Upstream source data improvement for per-record provenance",
+      "resolution_status": "documented-not-fixed",
+      "evidence_ref": "provenance-and-evidence-model.md"
+    }
+  ]
+}

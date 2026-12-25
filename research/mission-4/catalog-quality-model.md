@@ -51,8 +51,11 @@ Output is JSON, deterministic (byte-identical across runs), no timestamps, no ne
 | Type | Count | Classification |
 |---|---|---|
 | OpenAPI landing-page sprawl (apilayer.com/developers/suite) | 5 records, 1 group | Intentional (APILayer featured links) |
-| Same project across categories (IPstack, etc.) | 14 groups | Documented data debt — honestly classified, not masked |
+| Same project across categories (IPstack, etc.) | 12 groups | Documented data debt — honestly classified, not masked |
+| Same project, single category (NASA / NASA InSight) | 1 group | Same project — documented |
+| APILayer sponsored landing page (apilayer.com/developers/suite) | 1 group (5 records) | Intentional sponsor-listed links |
 | Duplicate names | 27 groups | Documented data debt |
+| Note (remediation 2026-12-25): canonical URLs now PRESERVE query parameters (see research/mission-4-remediation/analyzer-correctness-report.md). The historical 15-group count assumed query-dropping canonicalization; the corrected count is 14 groups. |
 | True errors | 0 | — |
 
 Duplicates must not be deleted or silently re-written — they are the source's intentional data layout. The quality model flags them as informational, never as defects.

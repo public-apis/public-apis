@@ -1,0 +1,173 @@
+{
+  "mission": "BQP-PUBLIC-API-MISSION-4-REMEDIATION-001",
+  "repository": "MrSalimzadeh/public-apis",
+  "branch": "arena/d62caac2-public-apis",
+  "baseline_start_sha": "2184eda2f43b86fd6df0f32db6aea4ac4073ae0c",
+  "generated_at": "2026-12-25",
+  "status": "committed-locally, no push",
+  "historical_baseline_commit": "231d32f70b94b95721722b2ed5d93fac79acd4d2",
+  "historical_audit_package_commit": "2184eda2f43b86fd6df0f32db6aea4ac4073ae0c",
+  "changes": [
+    {
+      "path": "research/scripts/mission4_intelligence_analyzer.py",
+      "kind": "modified",
+      "lines": "1128",
+      "summary": "Remediated analyzer: query-preserving canonicalization (14 duplicate URL groups), quality score v1.1.0 (missing values earn 0), level-2 reachability/classification, endpoint-definition structure validation, level 7 reachable only via genuine execution evidence, deterministic evidence states present at zero, explicit 0/2/3 exit-code contract, MCP trust model (network/credential exposure, allowlist-validated transports, claim-vs-verified separation).",
+      "rationale": "Workstream 1 (analyzer correctness) + Workstream 2 (MCP trust model)."
+    },
+    {
+      "path": "scripts/tests/test_mission4_intelligence_analyzer.py",
+      "kind": "modified",
+      "lines": "689",
+      "summary": "85 analyzer tests (38 historical, corrected where they encoded the bug + 47 new adversarial tests). Full suite 87 + 85 = 172.",
+      "rationale": "Workstream 5 (regression/adversarial testing)."
+    },
+    {
+      "path": "research/scripts/generate_runtime_bundle.py",
+      "kind": "modified",
+      "lines": "481",
+      "summary": "Honest source-commit resolution: shallow/limited checkouts refuse honestly (exit 3 with clear message; no silent substitution of current HEAD; no fabricated source pin); explicit exit codes 0/2/3.",
+      "rationale": "Workstream 3 (CI reliability)."
+    },
+    {
+      "path": ".github/workflows/research_branch.yml",
+      "kind": "modified",
+      "lines": "133",
+      "summary": "Runtime-bundle job checks out with fetch-depth: 0 (justified inline); other jobs unchanged.",
+      "rationale": "Workstream 3 (CI reliability)."
+    },
+    {
+      "path": "research/scripts/generate_findings_register.py",
+      "kind": "added",
+      "lines": "183",
+      "summary": "Deterministic findings-register generator: merges analyzer-derived findings (live, recomputed) + the seven preserved mission-level evidence findings; fixed ordering/serialization; writes to the remediation deliverable.",
+      "rationale": "Workstream 4 (deterministic evidence chain)."
+    },
+    {
+      "path": "research/mission-4-remediation/reconciled-intelligence-summary.json",
+      "kind": "added",
+      "lines": "558",
+      "summary": "Corrected machine-readable analysis (regenerated; byte-identical across runs): 14 duplicate URL groups (17 extra), 27 name groups, 42 analyzer findings, quality mean 97.51 / min 62 / max 100 (v1.1.0), MCP network exposure 95 claimed_unspecified / 11 none_claimed, 59 no-credentials / 47 requires-credentials.",
+      "rationale": "Workstream 6 (reconciliation)."
+    },
+    {
+      "path": "research/mission-4-remediation/findings-register.json",
+      "kind": "added",
+      "lines": "892",
+      "summary": "Corrected findings register (deterministic): 49 findings = 42 analyzer-derived + 7 mission-level evidence findings preserved verbatim.",
+      "rationale": "Workstream 4 + 6 (deterministic evidence chain)."
+    },
+    {
+      "path": "research/mission-4-remediation/executive-remediation-report.md",
+      "kind": "added",
+      "summary": "Executive remediation report: scope, headline, reconciled numbers, hard boundaries, CI note, recommendation.",
+      "rationale": "Workstream 7 (deliverables)."
+    },
+    {
+      "path": "research/mission-4-remediation/analyzer-correctness-report.md",
+      "kind": "added",
+      "summary": "Seven bugs repaired + recalculated numbers + methodology change log.",
+      "rationale": "Workstream 1."
+    },
+    {
+      "path": "research/mission-4-remediation/mcp-trust-model-remediation.md",
+      "kind": "added",
+      "summary": "Four defects repaired (2.1–2.4) + corrected MCP distributions.",
+      "rationale": "Workstream 2."
+    },
+    {
+      "path": "research/mission-4-remediation/ci-reliability-report.md",
+      "kind": "added",
+      "summary": "Shallow-checkout failure reproduced, fix described, full-history + shallow reproductions documented, remote CI explicitly not claimed.",
+      "rationale": "Workstream 3."
+    },
+    {
+      "path": "research/mission-4-remediation/evidence-chain-remediation.md",
+      "kind": "added",
+      "summary": "Finding-level preservation of M4-EVIDENCE-001…007 + corrected historical claims + corrected reproduction instructions.",
+      "rationale": "Workstream 4."
+    },
+    {
+      "path": "research/mission-4-remediation/test-and-regression-report.md",
+      "kind": "added",
+      "summary": "Test counts, historical corrections, 47 new tests, regression comparison.",
+      "rationale": "Workstream 5."
+    },
+    {
+      "path": "research/mission-4-remediation/remaining-gaps-and-next-roadmap.md",
+      "kind": "added",
+      "summary": "Known gaps (historical + remediation-honest) + Mission 5 direction.",
+      "rationale": "Workstream 7."
+    },
+    {
+      "path": "research/mission-4-remediation/change-manifest.json",
+      "kind": "added",
+      "summary": "This manifest.",
+      "rationale": "Workstream 7."
+    },
+    {
+      "path": "research/mission-4/mission-4-executive-report.md",
+      "kind": "modified",
+      "summary": "Corrected 43 → 50 findings historical count + remediation note. Historical content preserved.",
+      "rationale": "Workstream 4 (targeted, minimal correction)."
+    },
+    {
+      "path": "research/mission-4/testing-and-regression-report.md",
+      "kind": "modified",
+      "summary": "Class subtotals corrected (6→7, 9→10) + stale determinism hash fragment replaced with the verified full hash + remediation note. Historical content preserved.",
+      "rationale": "Workstream 4."
+    },
+    {
+      "path": "research/mission-4/mission-4-change-manifest.json",
+      "kind": "modified",
+      "summary": "Corrected (historical Mission 4 snapshot): line counts 600→627 / 510→365 / 540→539; publication status: committed-locally+published; final_commit_sha set; remediation note added.",
+      "rationale": "Workstream 4."
+    },
+    {
+      "path": "research/mission-4/catalog-quality-model.md",
+      "kind": "modified",
+      "summary": "Corrected duplicate-group classification (1 NASA + 1 APILayer sponsor + 12 cross-category) + remediation note.",
+      "rationale": "Workstream 4."
+    },
+    {
+      "path": "research/mission-4/remaining-gaps-and-next-roadmap.md",
+      "kind": "modified",
+      "summary": "Corrected duplicate-group counts (15→14, 19→17 extra records) + remediation note.",
+      "rationale": "Workstream 4."
+    }
+  ],
+  "not_modified": [
+    "research/mission-4/audit-package/** (frozen historical evidence; hashes preserved)",
+    "README.md",
+    "research/api-catalog/**",
+    "research/mcp-catalog/**",
+    "research/arena-integration/public-apis-runtime-bundle.json",
+    "research/arena-integration/public-apis-runtime-bundle.schema.json",
+    "research/arena-integration/runtime-bundle-*.json",
+    "research/integration-readiness/**",
+    "research/deep-intelligence/**",
+    "research/final-reports/**",
+    "research/progress/**",
+    "research/repository-analysis/**",
+    "research/security/**",
+    "research/mission-4/findings-register.json (historical)",
+    "research/mission-4/intelligence-analysis.json (historical)",
+    ".github/workflows/** (other than the one documented runtime-bundle full-history checkout)",
+    "scripts/validate/**",
+    "scripts/tests/test_validate_format.py",
+    "scripts/tests/test_validate_format_sections.py",
+    "scripts/tests/test_validate_links.py",
+    "scripts/tests/test_validate_links_sections.py",
+    "scripts/tests/test_validate_links_sections_new.py"
+  ],
+  "notes": [
+    "No protected artifact was modified (README, inventories, bundle, schema, examples, verification-status, Mission 1–3 deliverables).",
+    "No MCP server was launched; no outbound network calls from tooling.",
+    "No credentials, secrets, or private information are present anywhere in this remediation.",
+    "No schema v3 was implemented; runtime contract validation remains at v2.0.0.",
+    "No push, PR, merge, or GitHub settings change was performed — local commits on the existing branch only.",
+    "The frozen audit package is unchanged and its hashes are preserved (verified before and after)."
+  ],
+  "final_commit_sha": null,
+  "final_commit_sha_note": "Set by the final report (the manifest is part of the remediation tree; a self-referencing hash would be self-inconsistent — see final report)."
+}

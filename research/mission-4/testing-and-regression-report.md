@@ -21,8 +21,8 @@ File: `scripts/tests/test_mission4_intelligence_analyzer.py`
 
 | Class | Tests | Coverage |
 |---|---|---|
-| CanonicalUrlTests | 6 | www-strip, trailing slash, query drop, default port, non-default port, garbage handling |
-| ReadinessClassificationTests | 9 | anonymous/API-key/OAuth candidates, never-execution-verified, unknown_hold, missing docs, deprecated, missing name, endpoint-definition, documentation-backed |
+| CanonicalUrlTests | 7 | www-strip, trailing slash, **query preservation + utm variants distinct + fragment strip** (remediated 2026-12-25), default port, non-default port, garbage handling |
+| ReadinessClassificationTests | 10 | anonymous/API-key/OAuth candidates, never-execution-verified, unknown_hold, missing docs, deprecated, missing name, endpoint-definition, documentation-backed |
 | QualityScoreTests | 6 | full-evidence 100, missing docs, unknown auth, duplicate docs, missing provenance, CORS Unknown |
 | McpRiskTests | 4 | stdio claim never verified, verified transport trust, install trust preserved, MCP compatibility is claim not verified |
 | AnalysisIntegrationTests | 5 | duplicate detection (docs_url + names), empty arrays, determinism, committed-bundle totals |
@@ -36,7 +36,8 @@ cd scripts && python3 -m unittest tests.test_mission4_intelligence_analyzer -v
 
 ## Determinism verification
 
-- `intelligence-analysis.json` — byte-identical SHA-256 across two runs (`4b0...` / `e462...` — verified twice)
+- `intelligence-analysis.json` — byte-identical SHA-256 across two runs (`e4624b265530adc51edd31e450feca060f5bfea4b50e4645ca4ac530ce9be7d4`, verified twice at Mission 4 time).
+  *(Remediation note 2026-12-25: the historical hash is preserved in the frozen audit package; the re-run determinism and corrected output are documented in research/mission-4-remediation/.)*
 - No timestamps in analyzer output (verified by inspection + test)
 - Bundle itself: `--check` PASS with identical checksum for fresh regeneration
 

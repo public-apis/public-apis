@@ -12,7 +12,8 @@ The Public APIs repository is **structurally valid, reproducibly generated, and 
 Mission 4 added:
 1. A deterministic, offline **intelligence and quality analyzer** (`research/scripts/mission4_intelligence_analyzer.py`) — 38 unit tests, byte-identical output across runs, no network calls, no source mutation.
 2. A versioned **catalog quality scoring model** (methodology v1.0.0) with explicit dimensions/weights/missing-data behavior.
-3. A **findings register** (43 findings) covering real duplicates, provenance gaps, and inventory gaps.
+3. A **findings register** (50 findings: 43 analyzer-derived + 7 mission-level evidence-bound findings) covering real duplicates, provenance gaps, and inventory gaps.
+   *(Remediation note 2026-12-25: the analyzer was corrected and re-run via the Mission 4 remediation — see research/mission-4-remediation/; the corrected register carries 49 findings: 42 analyzer-derived + 7 mission-level. The corrected values here describe the historical Mission 4 snapshot.)*
 4. The full Mission 4 documentation suite in this directory.
 
 ## Baseline integrity (Stage 0 — verified, not assumed)
@@ -71,7 +72,7 @@ Every claim below is tagged:
 9. `validator-and-ci-assessment.md` — validators & CI review
 10. `testing-and-regression-report.md` — tests: baseline + new
 11. `remaining-gaps-and-next-roadmap.md` — gaps and Mission 5 direction
-12. `findings-register.json` — 43 findings, structured
+12. `findings-register.json` — 50 findings, structured (historical snapshot; corrected counts in research/mission-4-remediation/findings-register.json)
 13. `intelligence-analysis.json` — machine-readable, deterministic
 14. `mission-4-change-manifest.json` — this mission's change log
 

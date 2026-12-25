@@ -38,7 +38,8 @@
 **Resolution path**: Dedicated validator-hardening mission (not mixed into Mission 4).
 
 ### 8. Duplicate landing pages / cross-category listings
-**Gap**: 15 duplicate canonical docs_url groups (19 extra records); 27 duplicate-name groups; NASA + NASA InSight share `https://api.nasa.gov`.
+**Gap**: 14 duplicate canonical docs_url groups (17 extra records); 27 duplicate-name groups; NASA + NASA InSight share `https://api.nasa.gov`.
+*(Remediation note 2026-12-25: the historical count of 15 groups was computed with a query-dropping canonicalization policy. The corrected query-preserving policy yields 14 groups — the Aviationstack / apilayer aviationstack pair carries distinct campaign parameters and is now correctly distinct. See research/mission-4-remediation/analyzer-correctness-report.md.)*
 **Impact**: Users see the same project in multiple categories.
 **Resolution path**: Not deleted (source integrity); document as informational debt in reports (done).
 

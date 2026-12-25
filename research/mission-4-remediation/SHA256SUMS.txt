@@ -1,0 +1,10 @@
+dd07bf6b543b2355cf72b3fdbadf1f761beaad0db7a3becfda70d72022bfbde8  ./analyzer-correctness-report.md
+7e3e7ad306b9174375d025185e09656ed486214024d60482eac1af1e44ed95f9  ./change-manifest.json
+8bf12adb2601b5009bb861e08ed24c6a4fa737a51e63a939b755dc78b9b5407d  ./ci-reliability-report.md
+eb22cd97af5ebbf2944395afa87f4b3889867a23e55a4c96c91f1b9e2c908e76  ./evidence-chain-remediation.md
+ad31eabbc476b3fa7c1e8f40cbdfff4586714351fb1ab940153dffb23f5d2839  ./executive-remediation-report.md
+2acb46c0b4c5f0264a78d3ef2fdd9fbbde53f8516450ba00c616d5ea3024ebb5  ./findings-register.json
+7f80b2e29c338fca82650d328c8238939528fbca3bba5ac59165a3554680511f  ./mcp-trust-model-remediation.md
+6f408c2a2a6ab3642c062c08bfee45c63059d374f952dba49e6bf0d5ea92e0d3  ./reconciled-intelligence-summary.json
+34895934fd96335cd0ba8b0adbb67f0e1bb4600f6954c39f7ca577c0b0cbbadc  ./remaining-gaps-and-next-roadmap.md
+3cd2a131a49ecf868dfac15a6c66f5c747f00488b37cca9d6be227bf464658cc  ./test-and-regression-report.md
