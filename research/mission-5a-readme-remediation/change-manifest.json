@@ -1,0 +1,85 @@
+{
+  "mission_id": "BQP-PUBLIC-API-MISSION-5A-REMEDIATION-001",
+  "repo": "MrSalimzadeh/public-apis",
+  "branch": "arena/d62caac2-public-apis",
+  "baseline_remote_head": "055e339515e54cce9e2c4588d6d8449ce19a919e",
+  "baseline_readme_sha256": "554a737678929b3b4d8138cc3e485e845a7d25f69dfa7909ef721a37b55af716",
+  "final_readme_sha256": "221e93a139198bf19ab3bdde44457e62c9e934d5eeece8e4a20038a23e2bb4fe",
+  "files_changed": [
+    {
+      "path": "README.md",
+      "role": "README data-debt remediation (36 rows: 34 formatting/alphabetical/description edits + 1 genuine duplicate row removed; all other ~2,800 rows byte-identical)"
+    },
+    {
+      "path": "scripts/validate/links.py",
+      "role": "Documented validator-defect correction (identity-aware duplicate classification); no exit-code semantics change"
+    },
+    {
+      "path": "scripts/tests/test_validate_links_sections.py",
+      "role": "Regression tests pinning the corrected classification; adds identity-duplicate teeth tests"
+    }
+  ],
+  "readme_changes": [
+    {"file": "README.md", "baseline_line": 34, "final_line": 34, "class": "spacing", "change": "segment-spacing normalised (last cell `)|` → `) |`)", "entry": "IPstack"},
+    {"file": "README.md", "baseline_line": 35, "final_line": 35, "class": "spacing", "change": "segment-spacing normalised", "entry": "Marketstack"},
+    {"file": "README.md", "baseline_line": 36, "final_line": 36, "class": "spacing+description", "change": "spacing fix; description 103→96 chars ('…in lightweight JSON format' → '…as lightweight JSON')", "entry": "Weatherstack"},
+    {"file": "README.md", "baseline_line": 37, "final_line": 37, "class": "spacing+url", "change": "trailing space inside the URL removed; spacing fix all cells", "entry": "Numverify"},
+    {"file": "README.md", "baseline_line": 38, "final_line": 38, "class": "spacing+description", "change": "spacing fix; description trailing '.' removed (103→95 chars)", "entry": "Fixer"},
+    {"file": "README.md", "baseline_line": 39, "final_line": 39, "class": "spacing", "change": "spacing fix", "entry": "Aviationstack"},
+    {"file": "README.md", "baseline_line": 40, "final_line": 40, "class": "spacing", "change": "spacing fix", "entry": "Zenserp"},
+    {"file": "README.md", "baseline_line": 41, "final_line": 41, "class": "spacing", "change": "spacing fix", "entry": "Filestack"},
+    {"file": "README.md", "baseline_line": 42, "final_line": 42, "class": "spacing", "change": "spacing fix", "entry": "Screenshotlayer"},
+    {"file": "README.md", "baseline_line": 43, "final_line": 43, "class": "spacing", "change": "spacing fix", "entry": "Exchangerate Host"},
+    {"file": "README.md", "baseline_line": 44, "final_line": 44, "class": "spacing", "change": "spacing fix", "entry": "Mailboxlayer"},
+    {"file": "README.md", "baseline_line": 375, "final_line": 376, "class": "title", "change": "title trailing ' API' removed (The Color API → The Color)", "entry": "The Color"},
+    {"file": "README.md", "baseline_line": 420, "final_line": 421, "class": "description", "change": "description 103→97 chars", "entry": "TWZRD Agent Intel"},
+    {"file": "README.md", "baseline_line": 665, "final_line": 651, "class": "description", "change": "description 117→95 chars", "entry": "bilbop"},
+    {"file": "README.md", "baseline_line": 671, "final_line": 670, "class": "description", "change": "description 116→96 chars; two periods removed", "entry": "btcnode.uk"},
+    {"file": "README.md", "baseline_line": 770, "final_line": 770, "class": "description", "change": "reworded for capitalised first char (x402 preserved)", "entry": "Zennet"},
+    {"file": "README.md", "baseline_line": 1109, "final_line": 1107, "class": "extra-column", "change": "removed spurious 6th cell ' No'", "entry": "Tool Chest Co"},
+    {"file": "README.md", "baseline_line": 1290, "final_line": 1289, "class": "description", "change": "description 109→95 chars", "entry": "Mailtrap"},
+    {"file": "README.md", "baseline_line": 1374, "final_line": 1373, "class": "description", "change": "description 104→94 chars", "entry": "Solematica"},
+    {"file": "README.md", "baseline_line": 1442, "final_line": 1440, "class": "extra-column", "change": "removed Postman 6th cell", "entry": "EU ETF Check"},
+    {"file": "README.md", "baseline_line": 1482, "final_line": 1481, "class": "extra-column", "change": "removed Postman 6th cell", "entry": "Metal Sentinel"},
+    {"file": "README.md", "baseline_line": 1523, "final_line": 1522, "class": "extra-column", "change": "removed Postman 6th cell", "entry": "TILLA"},
+    {"file": "README.md", "baseline_line": 1609, "final_line": 1608, "class": "description", "change": "description 108→94 chars", "entry": "Astroworld"},
+    {"file": "README.md", "baseline_line": 1617, "final_line": 1616, "class": "spacing", "change": "row normalised (4 segment-space findings)", "entry": "Call of Duty Mobile"},
+    {"file": "README.md", "baseline_line": 2097, "final_line": 2096, "class": "extra-column", "change": "removed Postman 6th cell", "entry": "THC Open Mindfulness Resources"},
+    {"file": "README.md", "baseline_line": 2100, "final_line": 2099, "class": "description", "change": "description 101→93 chars", "entry": "Urgences Québec"},
+    {"file": "README.md", "baseline_line": 2115, "final_line": 2114, "class": "description", "change": "description 114→95 chars", "entry": "Artificial Intelligence Jobs"},
+    {"file": "README.md", "baseline_line": 2209, "final_line": 2208, "class": "description", "change": "description 127→97 chars; trailing '.' removed", "entry": "MediaCraft AI"},
+    {"file": "README.md", "baseline_line": 2429, "final_line": 2428, "class": "description", "change": "description 105→100 chars", "entry": "Statistics of the World"},
+    {"file": "README.md", "baseline_line": 2452, "final_line": 2451, "class": "description", "change": "description 128→92 chars", "entry": "Warnely"},
+    {"file": "README.md", "baseline_line": 2780, "final_line": 2779, "class": "description", "change": "description 104→96 chars", "entry": "BuyWhere"},
+    {"file": "README.md", "baseline_line": 2925, "final_line": 2924, "class": "title", "change": "title trailing ' API' removed (Cito UFC API → Cito UFC)", "entry": "Cito UFC"},
+    {"file": "README.md", "baseline_line": 2963, "final_line": 2962, "class": "title", "change": "title trailing ' API' removed (OpenFoot API → OpenFoot)", "entry": "OpenFoot"},
+    {"file": "README.md", "baseline_line": 2973, "final_line": 2972, "class": "backtick", "change": "HTTPS/CORS cells un-backticked (`Yes`→Yes, `Unknown`→Unknown)", "entry": "QiuXiaoCe Football"},
+    {"file": "README.md", "baseline_line": 976, "final_line": null, "class": "duplicate-removal", "change": "removed duplicate row (isitdownstatus; same service/URL as DownStatus L917; retained DownStatus)", "entry": "isitdownstatus (removed)"}
+  ],
+  "alphabetical_sorts": [
+    "Art & Design", "Blockchain", "Business", "Calendar", "Cryptocurrency", "Currency Exchange", "Data Validation", "Development", "Documents & Productivity", "Email", "Environment", "Finance", "Games & Comics", "Geocoding", "Government", "Jobs", "Machine Learning", "News", "Open Data", "Phone", "Photography", "Science & Math", "Security", "Shopping", "Social", "Sports & Fitness", "Text Analysis", "Transportation", "Video", "Weather"
+  ],
+  "validator_changes": [
+    {"file": "scripts/validate/links.py", "change": "classify_duplicates: genuine identity-level duplicates (same section, same normalised name) remain ERROR; documented landing-page/dual-listing groups are WARNING. No suppression; exit-code semantics unchanged for errors."},
+    {"file": "scripts/tests/test_validate_links_sections.py", "change": "3 defective tests updated to assert corrected behaviour; 2 identity-duplicate teeth tests added"}
+  ],
+  "counts_before_after": {
+    "standard_category_rows": {"before": 2802, "after": 2801},
+    "apilayer_featured_rows": {"before": 11, "after": 11},
+    "mcp_rows": {"before": 106, "after": 106},
+    "total_readme_rows": {"before": 2919, "after": 2918},
+    "categories": {"before": 51, "after": 51},
+    "unique_names_in_readme": {"before": 2786, "after": 2785}
+  },
+  "protected_artifact_hashes_after": {
+    "research/api-catalog/api-inventory.json": "ac3c99626ebd37b43ad8fbd9395424581091707007b414c7da5c33df897c26b8",
+    "research/api-catalog/api-inventory.csv": "f74f1938b65970b7e0b5863eb92cd9b85709cf2ccd5058c7814c0ce08e632873",
+    "research/api-catalog/verification-status.json": "8fcaa51821e980c56d5fad57893fcbd9beb19c42cfb16576b10918cad0b55964",
+    "research/mcp-catalog/mcp-inventory.json": "468b754ec0078af54d44a5f916019b4a0caa0d4434eaf622bd00f13465d7472b",
+    "research/mcp-catalog/mcp-inventory.csv": "11f5e772711a611f2d53efb33e94ad517933c647171dee590fa906692a492242",
+    "research/arena-integration/public-apis-runtime-bundle.json": "60481c52726db91885b3f06a678d052e956366269e6c70aebd0337358513de87",
+    "research/api-catalog/schema.json": "1fb2986a6a1758c880bff25fcb92fdfa7009c1817deba3d441ee396b81729624",
+    "research/arena-integration/public-apis-runtime-bundle.schema.json": "ec32ad2c79cdb7aa7f8935760918667e55b0d06aa44536606ae0a17d42e8f97f",
+    "research/arena-integration/runtime-bundle-examples.json": "9f1773a91a21aeccd0b853d305f48674082e2e726dd08457960bd7201e83bf17"
+  }
+}

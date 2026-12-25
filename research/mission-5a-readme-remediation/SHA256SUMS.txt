@@ -1,0 +1,8 @@
+e524607d6cd1d3e23fa22eec23e52ee49fb42ecd56cc5e683f8884a9ecfe6564  ./README.md
+fa7a4b2077eb9d8b89fb50faddbeae141808e4fda5514fef31fb17164ee32ea8  ./before-after-validation-results.md
+1a53e7f1e61defeb1a0c91e181f67e48c4e15d16c310609e76570b9ea81d3bfe  ./change-manifest.json
+ad918aa68a22001d11d73a6380f2fef06f31be90bb78dfd2a1d2f106572fb3a7  ./duplicate-link-decisions.md
+82f0a73b6d13eebf5c3512100c792714290c0d6cdc0cc438b1498abbc05f4a13  ./original-findings-and-root-cause-analysis.md
+a2f95538ebe4e911e137ee959757d2025e2342992052b16eba34536d17999ea5  ./readme-changes-and-rationale.md
+d5cb54cf54ede803202c6d2f8005dac79f06319e6df2545bb0811086e480089b  ./regression-and-protected-artifact-verification.md
+aab1344e0eaf1b7b901158afd8e2d8f2a7c34ee54103ff4615a774475e036a90  ./remaining-issues-and-recommendations.md
