@@ -1,0 +1,48 @@
+# Test execution result — collected 2026-12-25 from the exact Mission 4 commit contents.
+# Note: generated with ResourceWarning suppressed (Fixture files opened without explicit close in the Mission 4 test file; tests pass regardless — verified: 125/125 OK).
+# Reproduce exactly with: cd scripts && python3 -m unittest discover tests/
+
+test_committed_bundle_analysis_totals (tests.test_mission4_intelligence_analyzer.AnalysisIntegrationTests.test_committed_bundle_analysis_totals) ... ok
+test_determinism_no_timestamps_in_output (tests.test_mission4_intelligence_analyzer.AnalysisIntegrationTests.test_determinism_no_timestamps_in_output) ... ok
+test_duplicate_docs_url_detection (tests.test_mission4_intelligence_analyzer.AnalysisIntegrationTests.test_duplicate_docs_url_detection) ... ok
+test_duplicate_name_detection (tests.test_mission4_intelligence_analyzer.AnalysisIntegrationTests.test_duplicate_name_detection) ... ok
+test_empty_arrays_do_not_crash (tests.test_mission4_intelligence_analyzer.AnalysisIntegrationTests.test_empty_arrays_do_not_crash) ... ok
+test_default_port_stripped (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_default_port_stripped) ... ok
+test_empty_and_garbage (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_empty_and_garbage) ... ok
+test_is_well_formed (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_is_well_formed) ... ok
+test_nondefault_port_preserved (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_nondefault_port_preserved) ... ok
+test_query_dropped (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_query_dropped) ... ok
+test_trailing_slash_stripped (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_trailing_slash_stripped) ... ok
+test_www_stripped (tests.test_mission4_intelligence_analyzer.CanonicalUrlTests.test_www_stripped) ... ok
+test_apis_not_array_exits_2 (tests.test_mission4_intelligence_analyzer.MalformedInputTests.test_apis_not_array_exits_2) ... ok
+test_committed_bundle_exits_0 (tests.test_mission4_intelligence_analyzer.MalformedInputTests.test_committed_bundle_exits_0) ... ok
+test_invalid_json_exits_2 (tests.test_mission4_intelligence_analyzer.MalformedInputTests.test_invalid_json_exits_2) ... ok
+test_missing_bundle_exits_2 (tests.test_mission4_intelligence_analyzer.MalformedInputTests.test_missing_bundle_exits_2) ... ok
+test_missing_required_keys_exits_2 (tests.test_mission4_intelligence_analyzer.MalformedInputTests.test_missing_required_keys_exits_2) ... ok
+test_root_not_object_exits_2 (tests.test_mission4_intelligence_analyzer.MalformedInputTests.test_root_not_object_exits_2) ... ok
+test_install_trust_preserved (tests.test_mission4_intelligence_analyzer.McpRiskTests.test_install_trust_preserved) ... ok
+test_mcp_compatible_is_claimed_not_verified (tests.test_mission4_intelligence_analyzer.McpRiskTests.test_mcp_compatible_is_claimed_not_verified) ... ok
+test_stdio_claim_never_verified (tests.test_mission4_intelligence_analyzer.McpRiskTests.test_stdio_claim_never_verified) ... ok
+test_verified_transport_trust (tests.test_mission4_intelligence_analyzer.McpRiskTests.test_verified_transport_trust) ... ok
+test_cors_unknown_partial_credit (tests.test_mission4_intelligence_analyzer.QualityScoreTests.test_cors_unknown_partial_credit) ... ok
+test_duplicate_docs_url_penalty (tests.test_mission4_intelligence_analyzer.QualityScoreTests.test_duplicate_docs_url_penalty) ... ok
+test_full_evidence_record_scores_100 (tests.test_mission4_intelligence_analyzer.QualityScoreTests.test_full_evidence_record_scores_100) ... ok
+test_missing_docs_penalty (tests.test_mission4_intelligence_analyzer.QualityScoreTests.test_missing_docs_penalty) ... ok
+test_missing_provenance_penalty (tests.test_mission4_intelligence_analyzer.QualityScoreTests.test_missing_provenance_penalty) ... ok
+test_unknown_auth_penalty (tests.test_mission4_intelligence_analyzer.QualityScoreTests.test_unknown_auth_penalty) ... ok
+test_anonymous_candidate (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_anonymous_candidate) ... ok
+test_api_key_candidate (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_api_key_candidate) ... ok
+test_deprecated_blocked (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_deprecated_blocked) ... ok
+test_documentation_backed_null_auth (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_documentation_backed_null_auth) ... ok
+test_endpoint_definition_backed (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_endpoint_definition_backed) ... ok
+test_missing_docs_blocked (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_missing_docs_blocked) ... ok
+test_missing_name_blocked (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_missing_name_blocked) ... ok
+test_never_execution_verified (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_never_execution_verified)
+No record in this dataset may be classified as execution_verified (level 7). ... ok
+test_oauth_candidate (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_oauth_candidate) ... ok
+test_unknown_hold_blocked (tests.test_mission4_intelligence_analyzer.ReadinessClassificationTests.test_unknown_hold_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 1.387s
+
+OK

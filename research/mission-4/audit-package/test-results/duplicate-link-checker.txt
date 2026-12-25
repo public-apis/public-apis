@@ -1,0 +1,73 @@
+Checking for duplicate links...
+DUP-WARN: dual-listed project / different sections — https://ipstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L34 [api_layer/APILayer APIs] IPstack
+    L1745 [api/Geocoding] IPstack
+DUP-WARN: dual-listed project / different sections — https://marketstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L35 [api_layer/APILayer APIs] Marketstack
+    L1406 [api/Finance] Marketstack
+DUP-WARN: dual-listed project / different sections — https://weatherstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L36 [api_layer/APILayer APIs] Weatherstack
+    L3358 [api/Weather] Weatherstack
+DUP-WARN: dual-listed project / different sections — https://numverify.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L37 [api_layer/APILayer APIs] Numverify
+    L2534 [api/Phone] Numverify
+DUP-WARN: dual-listed project / different sections — https://fixer.io?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L38 [api_layer/APILayer APIs] Fixer
+    L782 [api/Currency Exchange] Fixer
+DUP-WARN: dual-listed project / different sections — https://screenshotlayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L42 [api_layer/APILayer APIs] Screenshotlayer
+    L2552 [api/Photography] Screenshotlayer
+DUP-WARN: dual-listed project / different sections — https://exchangerate.host?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L43 [api_layer/APILayer APIs] Exchangerate Host
+    L780 [api/Currency Exchange] Exchangerate.host
+DUP-WARN: dual-listed project / different sections — https://mailboxlayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers
+    L44 [api_layer/APILayer APIs] Mailboxlayer
+    L1254 [api/Email] mailboxlayer
+DUP-WARN: dual-listed project / different sections — https://disban.io/docs
+    L78 [mcp/MCP Servers] Disban
+    L1264 [api/Email] Disban
+DUP-WARN: dual-listed project / different sections — https://api.ucitsfinder.com
+    L82 [mcp/MCP Servers] EU ETF Check
+    L1442 [api/Finance] EU ETF Check
+DUP-WARN: dual-listed project / different sections — https://hearthis.at/api
+    L93 [mcp/MCP Servers] Hearthis
+    L2264 [api/Music] Hearthis
+DUP-WARN: dual-listed project / different sections — https://api.master-setter.com
+    L109 [mcp/MCP Servers] Master Setter
+    L1674 [api/Games & Comics] Master Setter
+DUP-WARN: dual-listed project / different sections — https://oilandmiles.com/developers
+    L115 [mcp/MCP Servers] Oil & Miles
+    L3267 [api/Vehicle] Oil & Miles
+DUP-WARN: dual-listed project / different sections — https://qrlanza.com/free-qr-code-api
+    L124 [mcp/MCP Servers] QRlanza
+    L1043 [api/Development] QRlanza
+DUP-WARN: dual-listed project / different sections — https://requstory.com/developers/api
+    L128 [mcp/MCP Servers] Requstory
+    L530 [api/Business] Requstory
+DUP-WARN: dual-listed project / different sections — https://trtcompare.co/data
+    L149 [mcp/MCP Servers] TRTcompare
+    L2099 [api/Health] TRTcompare
+DUP-WARN: dual-listed project / different sections — https://github.com/lukePeavey/quotable
+    L1047 [api/Development] Quotable
+    L2513 [api/Personality] Quotable Quotes
+DUP-WARN: dual-listed project / different sections — https://tastedive.com/read/api
+    L1336 [api/Entertainment] TasteDive
+    L2291 [api/Music] TasteDive
+DUP-WARN: dual-listed project / different sections — https://open-meteo.com
+    L1365 [api/Environment] Open-Meteo
+    L3386 [api/Weather] Open-Meteo
+Found genuine duplicate links:
+DUP-ERROR: 5 entries share the same landing-page URL — https://apilayer.com/developers/suite
+    L564 [api/Calendar] Checkiday - National Holiday
+    L1237 [api/Documents & Productivity] Smart Image Enhancement
+    L1416 [api/Finance] Bank Data
+    L1519 [api/Finance] Tax Data
+    L2567 [api/Photography] Image Upload
+DUP-ERROR: same section/category — https://isitdownstatus.com
+    L917 [api/Development] DownStatus
+    L976 [api/Development] isitdownstatus
+DUP-ERROR: same section/category — https://api.nasa.gov
+    L2646 [api/Science & Math] NASA
+    L2647 [api/Science & Math] NASA InSight
+
+3 genuine duplicate-link group(s) detected (exit 1).

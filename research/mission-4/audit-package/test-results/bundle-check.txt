@@ -1,0 +1,5 @@
+fresh checksum:    a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29
+committed checksum: a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29
+payloads identical: True
+checksums identical: True
+CHECK PASS: committed bundle reproduces from the current source snapshot

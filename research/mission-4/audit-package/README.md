@@ -15,14 +15,14 @@ This package contains everything an independent auditor needs to **inspect the a
 | `data/findings-register.json` | Findings register (50 findings) |
 | `data/mission-4-change-manifest.json` | Mission 4 change manifest |
 | `reports/…` | All 14 Mission 4 reports and documentation files (unmodified) |
-| `test-results/unit-test-suite.log` | Full suite: 125 tests, exit 0 |
-| `test-results/analyzer-unit-test-suite.log` | Analyzer-specific: 38 tests, exit 0 |
-| `test-results/bundle-check.log` | Runtime bundle determinism: PASS |
-| `test-results/runtime-validator.log` | Runtime validator: 53/53 |
-| `test-results/schema-tests.log` | Schema validation: 7/7 |
-| `test-results/research-audit.log` | Research data audit: PASS=52 WARN=3 FAIL=0 |
-| `test-results/format-validator.log` | Format validator: **exit 1**, 72 findings (expected, honest) |
-| `test-results/duplicate-link-checker.log` | Duplicate-link checker: **exit 1**, 3 errors + 19 warnings (expected, honest) |
+| `test-results/unit-test-suite.txt` | Full suite: 125 tests, exit 0 |
+| `test-results/analyzer-unit-test-suite.txt` | Analyzer-specific: 38 tests, exit 0 |
+| `test-results/bundle-check.txt` | Runtime bundle determinism: PASS |
+| `test-results/runtime-validator.txt` | Runtime validator: 53/53 |
+| `test-results/schema-tests.txt` | Schema validation: 7/7 |
+| `test-results/research-audit.txt` | Research data audit: PASS=52 WARN=3 FAIL=0 |
+| `test-results/format-validator.txt` | Format validator: **exit 1**, 72 findings (expected, honest) |
+| `test-results/duplicate-link-checker.txt` | Duplicate-link checker: **exit 1**, 3 errors + 19 warnings (expected, honest) |
 | `GIT-METADATA.txt` | Exact commit/parent/branch/authors metadata |
 | `SHA256SUMS.txt` | SHA-256 of every packaged file (self-exclusion: the manifest cannot hash itself, so it is the only file not listed) |
 

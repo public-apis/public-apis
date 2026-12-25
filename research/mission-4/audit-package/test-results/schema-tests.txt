@@ -1,0 +1,9 @@
+  [✓] valid inventory accepted — inventory validates (2813 records)
+  [✓] missing top-level required field rejected — rejected ('entries' is a required property)
+  [✓] missing required record field rejected — rejected ('id' is a required property)
+  [✓] invalid auth enum rejected — rejected ('BogusAuthKind' is not one of ['No', 'apiKey', 'OAuth', 'X-Mashape-Key', 'User-Agent', None])
+  [✓] invalid https enum rejected — rejected ('Maybe' is not one of ['Yes', 'No', None])
+  [✓] invalid cors enum rejected — rejected ('Maybe' is not one of ['Yes', 'No', 'Unknown', None])
+  [✓] null auth/https/cors accepted where permitted — null-valued record validates
+
+Tally: 7 passed, 0 failed out of 7 tests

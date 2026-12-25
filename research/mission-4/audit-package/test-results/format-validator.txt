@@ -1,0 +1,72 @@
+(L337) Art & Design category is not alphabetical order
+(L399) Blockchain category is not alphabetical order
+(L481) Business category is not alphabetical order
+(L557) Calendar category is not alphabetical order
+(L642) Cryptocurrency category is not alphabetical order
+(L776) Currency Exchange category is not alphabetical order
+(L819) Data Validation category is not alphabetical order
+(L847) Development category is not alphabetical order
+(L1163) Documents & Productivity category is not alphabetical order
+(L1251) Email category is not alphabetical order
+(L1344) Environment category is not alphabetical order
+(L1403) Finance category is not alphabetical order
+(L1602) Games & Comics category is not alphabetical order
+(L1741) Geocoding category is not alphabetical order
+(L1880) Government category is not alphabetical order
+(L2106) Jobs category is not alphabetical order
+(L2165) Machine Learning category is not alphabetical order
+(L2299) News category is not alphabetical order
+(L2334) Open Data category is not alphabetical order
+(L2529) Phone category is not alphabetical order
+(L2549) Photography category is not alphabetical order
+(L2615) Science & Math category is not alphabetical order
+(L2687) Security category is not alphabetical order
+(L2773) Shopping category is not alphabetical order
+(L2828) Social category is not alphabetical order
+(L2909) Sports & Fitness category is not alphabetical order
+(L3050) Text Analysis category is not alphabetical order
+(L3099) Transportation category is not alphabetical order
+(L3280) Video category is not alphabetical order
+(L3355) Weather category is not alphabetical order
+(L034) each segment must start and end with exactly 1 space
+(L035) each segment must start and end with exactly 1 space
+(L036) each segment must start and end with exactly 1 space
+(L036) description should not exceed 100 characters (currently 103)
+(L037) each segment must start and end with exactly 1 space
+(L038) each segment must start and end with exactly 1 space
+(L038) description should not end with .
+(L039) each segment must start and end with exactly 1 space
+(L040) each segment must start and end with exactly 1 space
+(L041) each segment must start and end with exactly 1 space
+(L042) each segment must start and end with exactly 1 space
+(L043) each segment must start and end with exactly 1 space
+(L044) each segment must start and end with exactly 1 space
+(L375) Title should not end with "... API". Every entry is an API here!
+(L420) description should not exceed 100 characters (currently 103)
+(L665) description should not exceed 100 characters (currently 117)
+(L671) description should not end with .
+(L671) description should not exceed 100 characters (currently 116)
+(L770) first character of description is not capitalized
+(L1109) entry has too many columns (have 6, need 5)
+(L1290) description should not exceed 100 characters (currently 109)
+(L1374) description should not exceed 100 characters (currently 104)
+(L1442) entry has too many columns (have 6, need 5)
+(L1482) entry has too many columns (have 6, need 5)
+(L1523) entry has too many columns (have 6, need 5)
+(L1609) description should not exceed 100 characters (currently 108)
+(L1617) each segment must start and end with exactly 1 space
+(L1617) each segment must start and end with exactly 1 space
+(L1617) each segment must start and end with exactly 1 space
+(L1617) each segment must start and end with exactly 1 space
+(L2097) entry has too many columns (have 6, need 5)
+(L2100) description should not exceed 100 characters (currently 101)
+(L2115) description should not exceed 100 characters (currently 114)
+(L2209) description should not end with .
+(L2209) description should not exceed 100 characters (currently 127)
+(L2429) description should not exceed 100 characters (currently 105)
+(L2452) description should not exceed 100 characters (currently 128)
+(L2780) description should not exceed 100 characters (currently 104)
+(L2925) Title should not end with "... API". Every entry is an API here!
+(L2963) Title should not end with "... API". Every entry is an API here!
+(L2973) `Yes` is not a valid HTTPS option
+(L2973) `Unknown` is not a valid CORS option
