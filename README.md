@@ -2174,6 +2174,7 @@ API | Description | Auth | HTTPS | CORS |
 | [AnswerLine](https://answerline.dev/docs) | ChatGPT, Gemini, Copilot, AI Mode and Google Search/News results as structured JSON | `apiKey` | Yes | Unknown |
 | [Audexum](https://audexum.com/docs) | Speech-to-text in 25 languages and text-to-speech with 43 voices in 32 languages | `apiKey` | Yes | Yes |
 | [Autelica Capture QA](https://app.autelica.com/check/docs/api) | Scores multi-camera robot-learning video per second as usable or unusable, with a free tier | `apiKey` | Yes | No |
+| [Awesome Free AI](https://awesome-free-ai.yanstd.dev/) | Daily-checked JSON catalog of free AI services with limits, requirements and sources | No | Yes | Yes |
 | [BRAINIALL](https://github.com/fasuizu-br/brainiall-transcription-skill) | PT-BR and Spanish audio transcription with diarization and SRT/VTT | `apiKey` | Yes | Yes |
 | [Clarifai](https://docs.clarifai.com/api-guide/api-overview) | Computer Vision | `OAuth` | Yes | Unknown |
 | [ClipCloud](https://clipcloud.cliplabs.top/docs/) | Text-to-image generation in 35 styles, prompts in any language, 25 free images a day | `apiKey` | Yes | No |
