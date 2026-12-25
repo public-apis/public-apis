@@ -1,7 +1,7 @@
 # Progress Ledger — ARENA-PUBLIC-API-RESEARCH-001
 
 **Started:** 2026-12-25
-**Last updated:** 2026-12-25 (after Phase B/C + Phase D — commit ff63565)
+**Last updated:** 2026-12-25 (after all phases — commit c1b35b8)
 **Research branch:** `arena/d62caac2-public-apis` (session branch; see preflight deviation)
 
 ---
@@ -43,19 +43,13 @@
 - Security analysis completed: pending
 - Roadmap items evaluated: pending
 
-## Work remaining
+## Work remaining (deferred)
 
-1. Phase B/C: category-by-category analysis (51 categories + APILayer + MCP)
-2. Phase D: MCP inventory + security analysis
-3. Phase G: Integration Center architecture
-4. Phase H: Arena.ai feature mapping (marked UNAVAILABLE where source is missing)
-5. Phase I: Security architecture (threat model, privacy, cost control)
-6. Phase J: Opportunity map
-7. Phase K: Architecture proposal (data model, backend, frontend, API design)
-8. Phase L: Prioritization + roadmap
-9. Phase M: External ecosystem comparison (OpenAPI, n8n, LangChain, etc.)
-10. Phase N: Structured datasets validation
-11. Phase O/P: Progress + final reports
+1. Arena.ai source-code verification — BLOCKED (no access in sandbox)
+2. Live API liveness testing — DEFERRED (out of scope; no credentials)
+3. Live MCP server security verification — DEFERRED (no sandbox)
+4. Integration Center implementation — DEFERRED (requires Arena.ai source verification)
+5. Per-entry pricing/quota/security metadata — DEFERRED (not in catalog)
 
 ## Blockers
 
