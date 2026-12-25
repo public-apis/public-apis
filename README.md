@@ -2788,6 +2788,7 @@ API | Description | Auth | HTTPS | CORS |
 | [eBay](https://developer.ebay.com/) | Sell and Buy on eBay | `OAuth` | Yes | Unknown |
 | [Etsy](https://www.etsy.com/developers/documentation/getting_started/api_basics) | Manage shop and interact with listings | `OAuth` | Yes | Unknown |
 | [EverBee Research](https://research-open-api.everbee.com/docs/swagger.html) | Etsy listing, shop and keyword analytics: estimated sales, revenue, search volume and competition | `apiKey` | Yes | Yes |
+| [everydata](https://everydata.io/docs) | Live product, price and listing data from Amazon, Kleinanzeigen, Zalando, Otto, OBI and 30+ shops | `apiKey` | Yes | Yes |
 | [Flipkart Marketplace](https://seller.flipkart.com/api-docs/FMSAPI.html) | Product listing management, Order Fulfilment in the Flipkart Marketplace | `OAuth` | Yes | Yes |
 | [Glowjakt](https://glowjakt.se/openapi.json) | Beauty product prices from stores in Sweden, Norway, Denmark, Finland and Germany, matched by EAN | No | Yes | Yes |
 | [Lazada](https://open.lazada.com/doc/doc.htm) | Retrieve product ratings and seller performance metrics | `apiKey` | Yes | Unknown |
