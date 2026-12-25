@@ -1,0 +1,512 @@
+[
+  {
+    "id": "opp-001",
+    "name": "API Marketplace — searchable catalog",
+    "category": "Integration Center / Discovery",
+    "description": "Import the public-apis catalog (2,813 API rows + 106 MCP servers) into a structured Arena.ai catalog with categories, auth, free-tier metadata, and health signals.",
+    "benefits": [
+      "Users find integrations without leaving the app",
+      "Internal AI agents get a verified tool list"
+    ],
+    "requirements": [
+      "Structured catalog schema (research/api-catalog/schema.json)",
+      "Import pipeline",
+      "Per-entry liveness verification",
+      "OAuth/API-key vault (opp-003)"
+    ],
+    "dependencies": [
+      "opp-003"
+    ],
+    "risks": [
+      "Catalog drift",
+      "Stale metadata"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 1"
+  },
+  {
+    "id": "opp-002",
+    "name": "Connection Manager",
+    "category": "Integration Center / Connection",
+    "description": "Per-user and per-workspace connections: add, remove, reconnect, edit, test, view status and token expiration.",
+    "benefits": [
+      "Users connect services with visible health",
+      "Automation reduces config errors"
+    ],
+    "requirements": [
+      "Credential vault",
+      "OAuth service",
+      "Connection health monitoring"
+    ],
+    "dependencies": [
+      "opp-001",
+      "opp-003"
+    ],
+    "risks": [
+      "Credential exposure",
+      "OAuth flow bugs"
+    ],
+    "implementation_complexity": 4,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 1"
+  },
+  {
+    "id": "opp-003",
+    "name": "Secure credential storage + redaction",
+    "category": "Security foundation",
+    "description": "Per-user encryption-at-rest vault for API keys and OAuth tokens; secret redaction in logs; rotation and revocation support.",
+    "benefits": [
+      "Secrets never exposed to app logs or clients",
+      "Compliance-grade credential handling"
+    ],
+    "requirements": [
+      "Key management",
+      "Audit logging",
+      "Per-workspace isolation"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Vault compromise",
+      "Key rotation errors"
+    ],
+    "implementation_complexity": 4,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 1"
+  },
+  {
+    "id": "opp-004",
+    "name": "API Playground",
+    "category": "Integration Center / Testing",
+    "description": "Built-in HTTP request tester: methods, headers, query params, body, auth, response viewer, request history.",
+    "benefits": [
+      "Users test integrations without leaving Arena.ai",
+      "Developers diagnose errors fast"
+    ],
+    "requirements": [
+      "HTTP client + request builder",
+      "Response viewer",
+      "Request history persistence"
+    ],
+    "dependencies": [
+      "opp-001"
+    ],
+    "risks": [
+      "CORS failures",
+      "URL injection"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P1",
+    "stage": "Stage 2"
+  },
+  {
+    "id": "opp-005",
+    "name": "MCP Hub — MCP server discovery and management",
+    "category": "MCP",
+    "description": "Dedicated UI for the 106 MCP servers: catalog, search, transport compatibility, connection management, tool discovery, health monitoring.",
+    "benefits": [
+      "Agent capabilities surface automatically",
+      "Devs discover tools without leaving the app"
+    ],
+    "requirements": [
+      "MCP client runtime",
+      "Tool discovery",
+      "Per-server permission model"
+    ],
+    "dependencies": [
+      "opp-001",
+      "opp-003"
+    ],
+    "risks": [
+      "Unverified servers",
+      "Tool execution safety"
+    ],
+    "implementation_complexity": 4,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 3"
+  },
+  {
+    "id": "opp-006",
+    "name": "Agent Tool Registry",
+    "category": "Agent infrastructure",
+    "description": "Central registry of tools available to AI agents: discovery, schemas, permissions, enable/disable, execution logs.",
+    "benefits": [
+      "Agent grows capabilities without code changes",
+      "Per-user/per-workspace tool gating"
+    ],
+    "requirements": [
+      "Tool schema validation",
+      "Model compatibility metadata",
+      "Execution logging"
+    ],
+    "dependencies": [
+      "opp-003",
+      "opp-005"
+    ],
+    "risks": [
+      "Tool mis-use",
+      "Permission drift"
+    ],
+    "implementation_complexity": 4,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 4"
+  },
+  {
+    "id": "opp-007",
+    "name": "Integration Gateway (per-provider adapters)",
+    "category": "Backend architecture",
+    "description": "Centralized integration layer: request routing, credential injection, response normalization, rate limiting, retries, error normalization, audit logging.",
+    "benefits": [
+      "Consistent provider handling",
+      "Retries/timeouts enforced consistently"
+    ],
+    "requirements": [
+      "Adapter interface",
+      "Connection service",
+      "Rate limiter"
+    ],
+    "dependencies": [
+      "opp-003"
+    ],
+    "risks": [
+      "Latency",
+      "Adapter bugs"
+    ],
+    "implementation_complexity": 5,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 1"
+  },
+  {
+    "id": "opp-008",
+    "name": "Workflow Builder (AI + API + MCP)",
+    "category": "Automation",
+    "description": "Compose workflows from AI models, external APIs, MCP servers, user files, prompts with conditions, scheduling, and triggers.",
+    "benefits": [
+      "Users build personal pipelines",
+      "Agents get structured control flow"
+    ],
+    "requirements": [
+      "Workflow engine",
+      "Node schema library",
+      "Execution scheduler"
+    ],
+    "dependencies": [
+      "opp-006",
+      "opp-004"
+    ],
+    "risks": [
+      "Complexity",
+      "Debugging"
+    ],
+    "implementation_complexity": 5,
+    "arena_ai_relevance_score": 4,
+    "priority": "P2",
+    "stage": "Stage 5"
+  },
+  {
+    "id": "opp-009",
+    "name": "Monitoring and analytics dashboard",
+    "category": "Ops / Observability",
+    "description": "API usage counts, response times, failure rates, quotas, cost estimates, provider health, token expiration, error history, per-user/workspace usage.",
+    "benefits": [
+      "Visibility into integration health",
+      "Cost control"
+    ],
+    "requirements": [
+      "Usage metering",
+      "Health monitoring",
+      "Dashboard UI"
+    ],
+    "dependencies": [
+      "opp-007"
+    ],
+    "risks": [
+      "Data volume",
+      "PII leakage"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P2",
+    "stage": "Stage 6"
+  },
+  {
+    "id": "opp-010",
+    "name": "Integration Assistant (AI-guided)",
+    "category": "Agent assist",
+    "description": "AI assistant that helps users find APIs, understand capabilities, compare alternatives, explain auth, configure connections, generate request examples, diagnose errors.",
+    "benefits": [
+      "Lowers the bar for connecting services",
+      "Reduces support load"
+    ],
+    "requirements": [
+      "Catalog access",
+      "Prompt templates",
+      "Tool consent model"
+    ],
+    "dependencies": [
+      "opp-001",
+      "opp-006"
+    ],
+    "risks": [
+      "AI hallucination",
+      "Consent bypass"
+    ],
+    "implementation_complexity": 4,
+    "arena_ai_relevance_score": 4,
+    "priority": "P2",
+    "stage": "Stage 6"
+  },
+  {
+    "id": "opp-011",
+    "name": "FreeLLMAPI provider registry",
+    "category": "Model management",
+    "description": "Import from Machine Learning + Open Data catalogs into a FreeLLMAPI-style provider registry with OpenAI-compatibility classification.",
+    "benefits": [
+      "Users discover free/low-cost model providers",
+      "Models are discoverable in Arena.ai"
+    ],
+    "requirements": [
+      "Catalog classification",
+      "Compatibility metadata",
+      "Health monitoring"
+    ],
+    "dependencies": [
+      "opp-001"
+    ],
+    "risks": [
+      "Stale registry"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 5,
+    "priority": "P0",
+    "stage": "Stage 1"
+  },
+  {
+    "id": "opp-012",
+    "name": "Prompt Manager integration-aware templates",
+    "category": "Prompt management",
+    "description": "Prompt templates with external variables: API URL, tool outputs, model-specific params; saved API configurations; reusable integration-aware prompts.",
+    "benefits": [
+      "Prompts use integrations",
+      "Users share integration-aware prompts"
+    ],
+    "requirements": [
+      "Prompt template engine",
+      "Tool reference syntax",
+      "Saved configurations"
+    ],
+    "dependencies": [
+      "opp-001"
+    ],
+    "risks": [
+      "Prompt injection"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P2",
+    "stage": "Stage 2"
+  },
+  {
+    "id": "opp-013",
+    "name": "File Gallery cloud-storage integration",
+    "category": "File management",
+    "description": "Connect cloud storage + file-processing APIs (cloud storage, OCR, conversion, transcription) to Arena.ai's File Gallery.",
+    "benefits": [
+      "Files become portable",
+      "Processing is automated"
+    ],
+    "requirements": [
+      "Cloud storage adapters",
+      "File processing adapters",
+      "File Gallery UI"
+    ],
+    "dependencies": [
+      "opp-001",
+      "opp-007"
+    ],
+    "risks": [
+      "Data privacy",
+      "File-size limits"
+    ],
+    "implementation_complexity": 4,
+    "arena_ai_relevance_score": 4,
+    "priority": "P1",
+    "stage": "Stage 2"
+  },
+  {
+    "id": "opp-014",
+    "name": "GitHub integration for code intelligence",
+    "category": "Developer workflows",
+    "description": "Repository discovery, issue/PR analysis, commit summaries, agent-assisted development — via the GitHub REST/GraphQL APIs.",
+    "benefits": [
+      "Agents get developer-workflow tools",
+      "Agents can read/scan the repo"
+    ],
+    "requirements": [
+      "GitHub OAuth",
+      "Repo-scan tool"
+    ],
+    "dependencies": [
+      "opp-003"
+    ],
+    "risks": [
+      "Token scope creep"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P1",
+    "stage": "Stage 3"
+  },
+  {
+    "id": "opp-015",
+    "name": "Proxy configuration per integration",
+    "category": "Network",
+    "description": "Per-integration proxy config: global, per-integration, direct, exclusions, connection testing, failure handling.",
+    "benefits": [
+      "Works behind captive networks",
+      "Per-provider routing"
+    ],
+    "requirements": [
+      "Proxy client",
+      "Connection test",
+      "Exclusion list"
+    ],
+    "dependencies": [
+      "opp-007"
+    ],
+    "risks": [
+      "Proxy misconfiguration"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P1",
+    "stage": "Stage 1"
+  },
+  {
+    "id": "opp-016",
+    "name": "Web extraction and research assistant",
+    "category": "AI assist",
+    "description": "Agent uses web-extraction MCP servers to fetch web pages as Markdown, crawl sites, build research reports.",
+    "benefits": [
+      "Agents gain live web access",
+      "Research tasks become automatable"
+    ],
+    "requirements": [
+      "Web-extraction MCP server",
+      "SSRF prevention",
+      "Consent flow"
+    ],
+    "dependencies": [
+      "opp-005"
+    ],
+    "risks": [
+      "SSRF",
+      "Untrusted content"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P1",
+    "stage": "Stage 3"
+  },
+  {
+    "id": "opp-017",
+    "name": "Email verification and notification",
+    "category": "Communication",
+    "description": "Email validation APIs (Mailboxlayer, ZeroBounce) for user registration/notifications + integration for sending.",
+    "benefits": [
+      "Spam prevention",
+      "User notification accuracy"
+    ],
+    "requirements": [
+      "Email adapters",
+      "Consent flow"
+    ],
+    "dependencies": [
+      "opp-003"
+    ],
+    "risks": [
+      "Personal data"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 3,
+    "priority": "P2",
+    "stage": "Stage 2"
+  },
+  {
+    "id": "opp-018",
+    "name": "Geolocation and weather context for agents",
+    "category": "Agent context",
+    "description": "Geolocation/weather APIs for agent context (timezone, location-aware responses) — read-only.",
+    "benefits": [
+      "Agent responses can be location-aware"
+    ],
+    "requirements": [
+      "Geolocation adapters"
+    ],
+    "dependencies": [
+      "opp-001"
+    ],
+    "risks": [
+      "Privacy — location data"
+    ],
+    "implementation_complexity": 2,
+    "arena_ai_relevance_score": 2,
+    "priority": "P2",
+    "stage": "Stage 4"
+  },
+  {
+    "id": "opp-019",
+    "name": "External open-data research",
+    "category": "Knowledge",
+    "description": "Open-data, government, and research databases (Wikidata, NEB, NIH, Open-Meteo) for AI-agent research tasks.",
+    "benefits": [
+      "AI agents can cite sources",
+      "Agents get live data"
+    ],
+    "requirements": [
+      "Open-data adapters"
+    ],
+    "dependencies": [
+      "opp-001"
+    ],
+    "risks": [
+      "Stale data"
+    ],
+    "implementation_complexity": 2,
+    "arena_ai_relevance_score": 3,
+    "priority": "P1",
+    "stage": "Stage 3"
+  },
+  {
+    "id": "opp-020",
+    "name": "Cost and usage controls",
+    "category": "Ops / Compliance",
+    "description": "Per-user budgets, request limits, usage alerts, cost estimation, spending confirmation.",
+    "benefits": [
+      "Prevent unexpected bills",
+      "Per-workspace cost transparency"
+    ],
+    "requirements": [
+      "Usage metering",
+      "Budget configuration",
+      "Alerts"
+    ],
+    "dependencies": [
+      "opp-009"
+    ],
+    "risks": [
+      "Metering errors"
+    ],
+    "implementation_complexity": 3,
+    "arena_ai_relevance_score": 4,
+    "priority": "P1",
+    "stage": "Stage 2"
+  }
+]

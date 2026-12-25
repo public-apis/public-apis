@@ -1,0 +1,21 @@
+id,name,priority,stage,arena_ai_relevance_score,implementation_complexity,dependencies,category
+opp-001,API Marketplace — searchable catalog,P0,Stage 1,5,3,opp-003,Integration Center / Discovery
+opp-002,Connection Manager,P0,Stage 1,5,4,"opp-001, opp-003",Integration Center / Connection
+opp-003,Secure credential storage + redaction,P0,Stage 1,5,4,,Security foundation
+opp-004,API Playground,P1,Stage 2,4,3,opp-001,Integration Center / Testing
+opp-005,MCP Hub — MCP server discovery and management,P0,Stage 3,5,4,"opp-001, opp-003",MCP
+opp-006,Agent Tool Registry,P0,Stage 4,5,4,"opp-003, opp-005",Agent infrastructure
+opp-007,Integration Gateway (per-provider adapters),P0,Stage 1,5,5,opp-003,Backend architecture
+opp-008,Workflow Builder (AI + API + MCP),P2,Stage 5,4,5,"opp-006, opp-004",Automation
+opp-009,Monitoring and analytics dashboard,P2,Stage 6,4,3,opp-007,Ops / Observability
+opp-010,Integration Assistant (AI-guided),P2,Stage 6,4,4,"opp-001, opp-006",Agent assist
+opp-011,FreeLLMAPI provider registry,P0,Stage 1,5,3,opp-001,Model management
+opp-012,Prompt Manager integration-aware templates,P2,Stage 2,4,3,opp-001,Prompt management
+opp-013,File Gallery cloud-storage integration,P1,Stage 2,4,4,"opp-001, opp-007",File management
+opp-014,GitHub integration for code intelligence,P1,Stage 3,4,3,opp-003,Developer workflows
+opp-015,Proxy configuration per integration,P1,Stage 1,4,3,opp-007,Network
+opp-016,Web extraction and research assistant,P1,Stage 3,4,3,opp-005,AI assist
+opp-017,Email verification and notification,P2,Stage 2,3,3,opp-003,Communication
+opp-018,Geolocation and weather context for agents,P2,Stage 4,2,2,opp-001,Agent context
+opp-019,External open-data research,P1,Stage 3,3,2,opp-001,Knowledge
+opp-020,Cost and usage controls,P1,Stage 2,4,3,opp-009,Ops / Compliance
