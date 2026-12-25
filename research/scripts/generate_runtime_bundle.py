@@ -23,8 +23,9 @@ Usage:
 Output is written to research/arena-integration/public-apis-runtime-bundle.json
 (unless --output is given). With --check the bundle is NOT written; the script
 only verifies the committed bundle against a fresh regeneration.
-Exit codes: 0 ok / 1 error / 2 output validation conflict (checksum mismatch,
---check) / 3 schema missing.
+Exit codes: 0 ok / 2 --check output validation conflict (checksum mismatch) /
+3 honesty failure: cannot build or verify the bundle honestly (shallow/limited
+checkout, unresolvable data-snapshot commit, or --check target missing).
 """
 
 import argparse
@@ -71,7 +72,12 @@ def bundle_checksum(bundle):
 # -----------------------------------------------------------------------------
 
 def data_snapshot_commit():
-    """Commit that last touched the source inventories (data-identity pin)."""
+    """Commit that last touched the source inventories (data-identity pin).
+
+    Returns None when the commit cannot be honestly resolved (limited or
+    shallow history, missing git metadata, or no matching history). Never
+    silently substitutes the current HEAD — see `check_shallow()`.
+    """
     try:
         return subprocess.check_output(
             ['git', 'log', '-1', '--format=%H', '--',
@@ -82,13 +88,15 @@ def data_snapshot_commit():
     except Exception:
         return None
 
-def git_head():
+def git_shallow():
+    """True when this checkout is depth-limited / shallow."""
     try:
-        return subprocess.check_output(
-            ['git', 'rev-parse', 'HEAD'], cwd=REPO_ROOT, text=True
+        out = subprocess.check_output(
+            ['git', 'rev-parse', '--is-shallow-repository'], cwd=REPO_ROOT, text=True
         ).strip()
+        return out.lower() == 'true'
     except Exception:
-        return None
+        return True  # assume limited: never silently claim full history
 
 def git_branch():
     try:
@@ -361,7 +369,21 @@ def build_bundle():
     api_inv = json.load(open(API_INVENTORY, encoding='utf-8'))
     mcp_inv = json.load(open(MCP_INVENTORY, encoding='utf-8'))
 
-    commit = data_snapshot_commit() or git_head()
+    # Honest source-commit resolution: never silently substitute current HEAD.
+    # In a depth-limited checkout the data-snapshot commit cannot be resolved,
+    # and a bundle carrying a fabricated source pin would lie about its snapshot.
+    if git_shallow():
+        raise RuntimeError(
+            'shallow/limited checkout: the data-snapshot commit cannot be resolved honestly '
+            '(git history is truncated). Run with full history (e.g. actions/checkout with '
+            'fetch-depth: 0, or a full clone) to build or verify the runtime bundle.'
+        )
+    commit = data_snapshot_commit()
+    if not commit:
+        raise RuntimeError(
+            'data-snapshot commit could not be resolved from git history '
+            '(research/api-catalog/api-inventory.json + research/mcp-catalog/mcp-inventory.json)'
+        )
     ref = git_branch()
     snapshot_date = source_snapshot_date(api_inv)
 
@@ -418,7 +440,11 @@ def main():
                         help='Do not write; verify the committed bundle against a fresh regeneration. Exit 3 on mismatch.')
     args = parser.parse_args()
 
-    bundle = build_bundle()
+    try:
+        bundle = build_bundle()
+    except RuntimeError as e:
+        print(f'ERROR: {e}', file=sys.stderr)
+        return 3
     output_path = Path(args.output)
 
     if args.check:

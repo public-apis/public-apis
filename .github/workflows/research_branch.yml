@@ -62,8 +62,16 @@ jobs:
     name: 'Runtime bundle validation'
     runs-on: ubuntu-latest
     steps:
-      # actions/checkout v4.4.0 (full SHA pin)
+      # actions/checkout v4.4.0 (full SHA pin).
+      # fetch-depth: 0 — FULL history. The bundle determinism gate re-resolves
+      # the data-snapshot source commit via git log over the source inventories;
+      # a depth-limited checkout silently substitutes the tip commit and produces
+      # a misleading checksum mismatch. Full history is required so the gate
+      # verifies what it claims: the committed bundle reproduces from the current
+      # source snapshot.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
       # actions/setup-python v5.6.0 (full SHA pin)
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
