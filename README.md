@@ -2238,6 +2238,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TrustedRouter](https://trustedrouter.com/docs) | OpenAI-compatible gateway to hundreds of LLMs from many vendors, with a free model and free tier | `apiKey` | Yes | Yes |
 | [Unplugg](https://unplu.gg/test_api.html) | Forecasting API for timeseries data | `apiKey` | Yes | Unknown |
 | [Voicedex](https://voicedex.dev/docs) | Speech-to-text and text-to-speech models from 120+ providers: prices, languages and shutdown dates | No | Yes | Yes |
+| [Voicefinder](https://voicefinder.io/en/developers/docs) | Text to speech with 800+ voices in 68 languages, emotion tags and sound effects | `apiKey` | Yes | No |
 | [Voxell Forge](https://voxell.ai/docs/#forge) | OpenAI-compatible text embeddings API, free-forever model with no credit card required | `apiKey` | Yes | No |
 | [WantPrompt](https://wantprompt.com) | 110 free AI prompts, 13 AI tools, 16 dev utilities via agent API and MCP | `apiKey` | Yes | Yes |
 | [WolframAlpha](https://products.wolframalpha.com/api/) | Provides specific answers to questions using data and algorithms | `apiKey` | Yes | Unknown |
