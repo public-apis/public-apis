@@ -2003,6 +2003,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Open Government, West Australia](https://data.wa.gov.au/) | West Australia Open Data | No | Yes | Unknown |
 | [OpenMercantil](https://openmercantil.es/api/documentacion) | Spanish company public data and BORME event timelines | No | Yes | Yes |
 | [OpenRegistry](https://openregistry.sophymarine.com) | Real-time queries to 80+ national company registries (UK, FR, DE, IT, ES, KR and more) | `OAuth` | Yes | Unknown |
+| [OpenSlotKids](https://openslotkids.com) | Licensed child care openings in Texas, confirmed by the providers themselves | No | Yes | Yes | [Docs](https://openslotkids.com/api/v1/meta.json) |
 | [OpenStates](https://openstates.org/api/) | US state legislature bills and lawmakers | `apiKey` | Yes | Unknown |
 | [PlainLimits](https://plainlimits.com/developers/) | US FHA and conforming loan limits, HUD income limits and Fair Market Rents by county and ZIP | No | Yes | Yes |
 | [Political Polls](https://pushbuild.com/apis/political-polls.html) | Election vote-intention polls and averages by country, each poll with its release link | `apiKey` | Yes | No |
