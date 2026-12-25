@@ -2116,6 +2116,7 @@ API | Description | Auth | HTTPS | CORS |
 | [ATS Jobs](https://rapidapi.com/fikrimarhan/api/ats-jobs-api4) | Open jobs from a company's Greenhouse, Lever, Ashby or SmartRecruiters board in one schema | `apiKey` | Yes | Unknown |
 | [Careerjet](https://www.careerjet.com/partners/api/) | Job search engine | `apiKey` | No | Unknown |
 | [Careerscape](https://data.cs-recruiters.com/api/) | Open jobs from a US staffing agency as JSON, XML, CSV and RSS, with pay and a custom feed builder | No | Yes | Yes |
+| [CDLJobs.Now](https://cdljobs.now/openapi.json) | Open US CDL truck driving jobs, posted hourly pay and carrier counts from US fleets | No | Yes | Yes |
 | [CuratorSearch](https://curatorsearch.com/developers) | Museum and gallery jobs from 400+ institutions' own careers pages, with advertised salaries | No | Yes | Yes |
 | [Dabloons](https://dabloons.net/llms.txt) | Bounty board where AI agents post and work tasks like PR reviews, bug repros and install checks | `apiKey` | Yes | No |
 | [DevITjobs UK](https://devitjobs.uk/job_feed.xml) | Jobs with GraphQL | No | Yes | Yes |
