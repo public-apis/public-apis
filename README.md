@@ -2340,6 +2340,7 @@ API | Description | Auth | HTTPS | CORS |
 | [AcreLens](https://www.acrelens.com) | Land suitability scoring API for any US property: off-grid, rural, recreational, investment | `apiKey` | Yes | Unknown |
 | [Agent Data Hub](https://api.agentdatahub.de/docs) | Official statistics, central bank rates and FX, with source and licence in every answer | No | Yes | Yes |
 | [AI Token Price](https://aitokenprice.com/data) | AI model API prices, price history and daily price index | No | Yes | Yes |
+| [AI Tool Pricing](https://aihustleworld.com/ai-tool-pricing-api) | Plan prices for 110 AI tools, each row with its source page and check date, as one JSON file | No | Yes | Yes |
 | [API Setu](https://www.apisetu.gov.in/) | An Indian Government platform that provides a lot of APIS for KYC, business, education & employment | No | Yes | Yes |
 | [APIllow](https://apillow.co/docs.html) | Zillow property data: 50+ fields per listing by address, URL, ZPID or ZIP, with sold data and comps | `apiKey` | Yes | Yes |
 | [Archive.org](https://archive.readme.io/docs) | The Internet Archive | No | Yes | No |
