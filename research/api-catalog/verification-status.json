@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T15:10:32.904814+00:00",
+  "generated_at": "2026-12-25T15:14:10.111243+00:00",
   "source": "README.md",
   "methodology": {
     "verification_date": "2026-12-25",
@@ -28,6 +28,11 @@
     "transports": [
       "HTTP",
       "stdio"
+    ],
+    "transport_values": [
+      "HTTP",
+      "stdio",
+      "stdio, HTTP"
     ]
   }
 }

@@ -68,13 +68,15 @@ The `public-apis` repository is a 3,417-line Markdown README plus Python validat
 | Duplicate-named entries | 27 |
 | MCP servers | 106 |
 | Unique MCP names | 106 |
-| Auth required | 1,418 (50%) |
-| Anonymous | 1,395 (50%) |
-| HTTPS support | 96% |
-| CORS support | 46% yes / 37% unknown / 15% no |
+| Auth required (apiKey + OAuth + X-Mashape-Key + User-Agent) | 1,418 (50%) |
+| Anonymous (No / null) | 1,395 (50%) |
+| HTTPS support | 2,714 Yes / 88 No / 11 null (96.5% of all rows) |
+| CORS support | 1,311 Yes / 1,082 Unknown / 409 No (47% / 38% / 15%) |
 
 ### Category distribution (top 10 by size)
-Development (281), Finance (139), Government (152), Geocoding (132), Cryptocurrency (127), Games & Comics (132), Open Data (120), Transportation (112), APILayer featured (11), Sports & Fitness (87)
+Development (281), Government (152), Finance (139), Games & Comics (132), Geocoding (132), Cryptocurrency (127), Open Data (120), Transportation (112), Sports & Fitness (87), Documents & Productivity (81)
+
+(The 11 APILayer featured rows are a separate sponsor-section, not a main category.)
 
 ### Most valuable APIs
 - Model providers: Hugging Face, Cohere, OpenAI-compatible gateways
@@ -84,8 +86,10 @@ Development (281), Finance (139), Government (152), Geocoding (132), Cryptocurre
 
 ### Best genuinely accessible options
 - Anonymous (No auth): 1,395 entries (weather, open-data, dev utilities)
-- apiKey: 1,418 entries (need key)
-- OAuth: N/A in catalog (mostly listed in `Auth` field as apiKey/No)
+- apiKey: 1,257 entries (need key)
+- OAuth: 151 entries
+- Other auth: X-Mashape-Key 7, User-Agent 3
+- null (APILayer featured section; 3-column rows, no Auth column): 11 entries
 
 ### High-value integrations
 - FreeLLMAPI registry (from Machine Learning category)
@@ -124,11 +128,14 @@ Development (281), Finance (139), Government (152), Geocoding (132), Cryptocurre
 
 ### Transport analysis
 - stdio: highest privilege; requires sandboxing; 10% of entries.
-- HTTP: preferred for multi-user; 65% of entries.
+- HTTP: catalog value; 65% of entries — the catalog lists plain `HTTP` (not
+  spec-verified Streamable HTTP); per the 2026-07-28 spec the remote standard
+  binding is Streamable HTTP, so the catalog value must be treated as a
+  close-but-unverified match, not a confirmed Streamable HTTP server.
 - stdio+HTTP: 25% — best-of-both.
 
 ### Most promising MCP servers for Arena.ai
-1. ContextFetch (web search/Markdown) — 65% of HTTP, no auth
+1. ContextFetch (web search/Markdown) — no auth; stdio+HTTP transport
 2. crawlbrulee (EU web scraping) — apiKey
 3. GitHub MCP — OAuth; repo intelligence
 4. Filestack MCP — apiKey; File Gallery

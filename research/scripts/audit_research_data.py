@@ -108,63 +108,6 @@ class Results:
 # README independent re-parse (structural counting only)
 # ---------------------------------------------------------------------------
 
-def parse_readme_counts():
-    """Independent re-parse of README.md: returns dict of section counts."""
-    text = README.read_text(encoding='utf-8')
-    lines = text.splitlines()
-
-    in_mcp = False
-    current_category = None
-    category_rows = {}      # category -> row count
-    apilayer_rows = 0
-    mcp_rows = 0
-    api_total = 0
-    categories_seen = []
-
-    for line in lines:
-        stripped = line.strip()
-        if stripped.startswith('## MCP Servers'):
-            in_mcp = True
-            continue
-        if stripped.startswith('## Learn more') or stripped.startswith('## Index'):
-            in_mcp = False
-            continue
-        if stripped.startswith('### APILayer APIs'):
-            in_mcp = False
-            continue
-        if stripped.startswith('### ') and not in_mcp:
-            current_category = stripped[4:].strip()
-            category_rows.setdefault(current_category, 0)
-            if current_category not in categories_seen:
-                categories_seen.append(current_category)
-            continue
-        if stripped.startswith('| ') and not stripped.startswith('|:'):
-            if in_mcp:
-                # MCP row: starts with '| ['
-                if re.match(r'^\|\s*\[', stripped):
-                    mcp_rows += 1
-                continue
-            # API row: must look like '| [Name](url)'
-            if re.match(r'^\|\s*\[.*\]\(', stripped):
-                api_total += 1
-                if current_category and current_category != 'APILayer APIs':
-                    category_rows[current_category] = category_rows.get(current_category, 0) + 1
-                elif current_category == 'APILayer APIs':
-                    apilayer_rows += 1
-
-    # Heuristic: the APILayer section sits between '### APILayer APIs' and '## MCP Servers';
-    # it has no more '###' sections inside, so the above loop treats it under current_category
-    # set at the APILayer header. Both branches are handled explicitly.
-    return {
-        'categories': len(category_rows),
-        'apilayer_rows': apilayer_rows,
-        'standard_rows': api_total - apilayer_rows if apilayer_rows else api_total,
-        'mcp_rows': mcp_rows,
-        'category_rows': category_rows,
-        'category_names': categories_seen,
-    }
-
-
 def readme_category_count():
     """Count '### ' headers excluding the MCP section boundaries."""
     text = README.read_text(encoding='utf-8')

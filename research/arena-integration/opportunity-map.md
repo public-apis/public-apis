@@ -9,7 +9,7 @@
 ## Methodology
 
 Opportunities were derived by:
-1. Mapping the public-apis catalog (51 categories + 106 MCP servers) to Arena.ai's existing product areas.
+1. Mapping the public-apis catalog (51 categories + 106 MCP servers) to the mission-named Arena.ai product areas (none of which are verified to exist in Arena.ai).
 2. Mapping the mission's Phase J opportunity list (search, OCR, transcription, storage, etc.).
 3. Scoring by user value, strategic value, technical feasibility, security complexity, and dependencies.
 
@@ -50,31 +50,37 @@ Opportunities were derived by:
 | opp-017 | Email verification and notification | 3/5 | 3 | 2 |
 | opp-018 | Geolocation and weather context for agents | 2/5 | 2 | 4 |
 
-## What Arena.ai can do that it cannot do today
+## Capabilities enabled by the Integration Center (NOT verified to exist or not exist in Arena.ai today)
 
-| Capability | Today | With Integration Center |
+> Arena.ai source is unavailable in this sandbox — it is UNKNOWN whether Arena.ai
+> already implements any of these capabilities. Nothing below asserts that a
+> capability does not exist today. Rows marked "current-state unverified" are
+> what the mission names as mission-named areas or what would be added by the
+> Integration Center; NONE are verified.
+
+| Capability | Current state (unverified) | With Integration Center (proposal) |
 |---|---|---|
-| Discovering integrations | Manual research on README | In-app marketplace |
-| Connecting services | Manual copy-paste of keys | Connection Manager with health |
-| Testing APIs | Outside Arena.ai | API Playground |
-| Using agents with external tools | Not possible | Agent Tool Registry + MCP Hub |
-| Building multi-step pipelines | Not possible | Workflow Builder |
-| Monitoring integrations | Not possible | Monitoring and analytics |
-| Cost control | Not possible | Cost-tracking dashboard |
-| AI-assisted integration setup | Not possible | Integration Assistant |
+| Discovering integrations | Possibly manual research on README — UNVERIFIED | In-app marketplace |
+| Connecting services | Possibly manual copy-paste of keys — UNVERIFIED | Connection Manager with health |
+| Testing APIs | Possibly outside Arena.ai — UNVERIFIED | API Playground |
+| Using agents with external tools | UNVERIFIED (unknown whether agents or MCP clients exist) | Agent Tool Registry + MCP Hub |
+| Building multi-step pipelines | UNVERIFIED | Workflow Builder |
+| Monitoring integrations | UNVERIFIED | Monitoring and analytics |
+| Cost control | UNVERIFIED | Cost-tracking dashboard |
+| AI-assisted integration setup | UNVERIFIED | Integration Assistant |
 
 ## Top 10 highest-leverage opportunities
 
 1. **opp-001** API Marketplace — the catalog already exists in `public-apis`; import is the highest-leverage first step.
 2. **opp-003** Credential storage — universal foundation.
 3. **opp-007** Integration Gateway — multiplies every other opportunity.
-4. **opp-011** FreeLLMAPI provider registry — directly maps to Arena.ai's strongest product surface.
+4. **opp-011** FreeLLMAPI provider registry — directly maps to the mission-named FreeLLMAPI surface (unverified).
 5. **opp-005** MCP Hub — the MCP ecosystem is the strongest agent-tool lever.
-6. **opp-006** Agent Tool Registry — Arena.ai's future agent product.
+6. **opp-006** Agent Tool Registry — the mission-named future agent surface (unverified).
 7. **opp-015** Proxy configuration — network flexibility.
 8. **opp-004** API Playground — developer-confidence tool.
-9. **opp-013** File Gallery integration — concrete existing product area to enhance.
-10. **opp-002** Connection Manager — concrete existing UX the catalog needs.
+9. **opp-013** File Gallery integration — mission-named product area (unverified) to enhance.
+10. **opp-002** Connection Manager — concrete UX the catalog needs (unverified).
 
 ## Top 10 opportunities that should be avoided (given low ROI / high risk)
 
@@ -92,5 +98,6 @@ Opportunities were derived by:
 ## Risks of the opportunity map itself
 
 - **The map is not liveness-verified** — each opportunity assumes the listed APIs still work. Verification is a separate phase (see `verification-status.json` and Phase B/C).
-- **Arena.ai-specific opportunities depend on Arena.ai source** — not available in this sandbox.
+- **Arena.ai-specific opportunities depend on Arena.ai source** — not available in this sandbox; every Arena.ai capability assumption is UNVERIFIED.
 - **P0/P1/P2 are qualitative** — they are not measured by user demand or actual Arena.ai adoption.
+- **No Arena.ai feature is asserted to exist or not exist** — mission-named areas are cited as mission-named areas, not as verified capabilities.

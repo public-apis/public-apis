@@ -2,6 +2,10 @@
 
 **Verification date:** 2026-12-25
 **Evidence classification:** DOCUMENTED (official MCP docs + CONTRIBUTING.md) + INFERRED (Arena.ai model)
+**Important:** This is a **general threat-category analysis** — it is NOT a
+per-server security audit. No individual MCP server has been inspected, tested,
+or independently verified. Every server is listed by risk category only;
+per-server verification is DEFERRED (no sandbox, no credentials).
 
 ---
 
@@ -49,7 +53,8 @@
 
 ### 1.6 Supply chain
 - The public-apis MCP catalog lists servers installed via npm (8), Glama (82),
-  Cursor (6), MCP Registry (~40). Glama and MCP Registry are curated but
+  Cursor (5), MCP Registry (57), Anthropic Claude directory (7); 14 entries have
+  no install link. Glama and MCP Registry are curated but
   **volunteer-published** — quality is unverified.
 - Defense: install only from allowlisted registries; pin versions; verify
   commit signatures where possible.
@@ -73,25 +78,29 @@
 stdio servers are not safe for multi-user production without sandboxing
 (isolated subprocess, restricted env, allowlisted cwd).
 
-## 3. Security review of the 106 MCP entries — categories
+## 3. Risk categories by server group (NOT a per-server audit)
 
-| Category | Entries | Risk |
+| Category | Example entries (all present in the 106-entry catalog) | Risk |
 |---|---|---|
-| Web extraction / scraping | crawlbrulee, contextfetch, scrape.ly, unblockingapi, octopus, octocrawl | SSRF, untrusted content |
-| Filesystem access | filesystem, git, GitHub | High — restricted paths only |
-| AI-agent/LLM tools | councilof.ai, kuro, workbench, midia, textkit, scrape.ly, contextfetch | Medium — tool output untrusted |
-| Finance / trading | btb finance, crowdwisdom trading, silicon floor | Medium — research data, not financial advice |
-| Education / research | scigantic, edgepedia, government/EU open data | Low |
-| Legal / compliance | regsentry, legal services | Medium — legal data |
-| Personal data | xposedornot, blacklist/breaches, findip, ipban, phone numbers | **High — personal data** |
-| Email / marketing | sapling, zerobounce, disban, vincent deco | **High — personal data** |
-| Social media | shortsync, shapelessai, socialtap | **High — posting side effects** |
-| Calendar / scheduling | calendar/appointment servers | Medium — external side effects |
-| Operational / infra | 12happy, live-monitoring, signal-lab | Low |
+| Web extraction / scraping | crawlbrulee, ContextFetch, Scrape.ly, UnblockingAPI, Monocrawl, Octocrawl | SSRF, untrusted content |
+| Filesystem / Git access | Filesystem, Git, GitHub | High — restricted paths/scopes only |
+| AI-agent / LLM tools | Council of AI, Kuro, TextKit, scrape.ly, ContextFetch | Medium — tool output untrusted |
+| Finance / trading | BTB Finance, CrowdWisdom Trading, Silicon Floor | Medium — research data, not financial advice |
+| Education / research | Scigantic, Edgepedia, EU Nordic Open Data | Low |
+| Legal / compliance | RegSentry, Loupe (US legal citations) | Medium — legal data, unverified |
+| Personal data | XposedOrNot, ZeroBounce, Disban, FindIP MCP | **High — personal data** |
+| Email / marketing | Sapling, ZeroBounce, Disban | **High — personal data / email claims** |
+| Social media | ShortSync, ShapelessAI, SocialTap | **High — posting side effects** |
+| Scheduling / appointments | Dispola (salon/clinic appointments) | Medium — external side effects |
+| Operational / infrastructure | 12happy, Signal Lab | Low |
 
-**Personal data servers** (XposedOrNot, FindIP, ZeroBounce, Disban, Phonelookups)
-require explicit user-consent flows and are not appropriate for default
-multi-user deployment.
+_Every entry in the table above exists in the 106-entry inventory (names
+verified against `mcp-inventory.json`). Risk classifications are qualitative
+planning guesses — NOT per-server audit results._
+
+**Personal-data servers** (XposedOrNot, ZeroBounce, Disban, FindIP MCP) are
+risk-flagged by category — NOT individually audited — and require explicit
+user-consent flows; do not deploy by default.
 
 ## 4. Arena.ai security requirements for MCP
 

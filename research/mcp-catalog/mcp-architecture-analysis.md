@@ -20,7 +20,7 @@ Official transports (VERIFIED from modelcontextprotocol.io):
 **SSE is a legacy/deprecated transport** in newer protocol revisions — the official MCP spec (2026-07-28) defines stdio and Streamable HTTP as the standard bindings, with SSE as a legacy fallback. **Note:** the public-apis CONTRIBUTING.md still declares `SSE` as a valid transport value. This is stale and should not be treated as current best practice.
 
 MCP entries and REST API entries are different shapes:
-- MCP entries are **installed into a client** (stdio) or reached by HTTP (Streamable HTTP).
+- MCP entries are **installed into a client** (stdio) or reached by HTTP — the catalog's `HTTP` transport value is NOT independently verified to be Streamable HTTP; per the 2026-07-28 MCP spec, Streamable HTTP is the standard remote binding. Treat `HTTP` as a close-but-unverified match.
 - MCP entries do not have HTTPS/CORS columns (those apply to REST APIs).
 - MCP entries have Install column with marketplace links.
 
@@ -36,7 +36,7 @@ MCP entries and REST API entries are different shapes:
 | HTTP transport | 69 (65%) |
 | stdio + HTTP | 26 (24%) |
 | SSE | **0 entries** — none listed |
-| Marketplace installs | Glama (82), npm (8), Cursor (6), MCP Registry (~40), other/none (~10) |
+| Marketplace installs | Glama (82), npm (8), Cursor (5), MCP Registry (57), Anthropic Claude (7); 14 entries have no install link |
 
 ## 3. Entry structure (per-row)
 
@@ -53,18 +53,21 @@ must discover tools at runtime from the server, not from the README.
 | stdio + HTTP | 26 (24%) | Best-of-both; good for Arena.ai's mixed deployments |
 | HTTP | 69 (65%) | Remote; lower local privilege |
 
-**Key implication:** the majority of MCP servers (65%) are remote Streamable-HTTP
-servers, which are more manageable for Arena.ai. The stdio-only subset
-(12% of entries, all official-ish: filesystem, git, GitHub-ish) requires a
-local subprocess and is the highest-privilege surface.
+**Key implication:** the majority of MCP servers (65%) are remote HTTP servers
+(catalog value `HTTP`, not spec-verified Streamable HTTP), which are more
+manageable for Arena.ai. The stdio-only subset (12% of entries — filesystem, git,
+GitHub-adjacent Official-ish servers) requires a local subprocess and is the
+highest-privilege surface.
 
 ## 5. Install field distribution
 
 - **Glama** (82 entries) — the dominant directory. Glama is a curated MCP
   catalog; entries are flagged as "installed into a client."
 - **npm** (8 entries) — official install path via npm.
-- **Cursor** (6 entries) — install path via Cursor plugins.
-- **MCP Registry** (~40 unique URLs) — the official `registry.modelcontextprotocol.io`.
+- **Cursor** (5 entries) — install path via Cursor plugins.
+- **MCP Registry** (57 entries) — the official `registry.modelcontextprotocol.io`.
+- **Anthropic Claude directory** (7 entries).
+- **No install link** — 14 entries (e.g. Filesystem, Git, BlockVectra).
 
 Install/marketplace listings vary in quality; the Glama/MCP-Registry listings
 do not guarantee quality. Arena.ai should verify each server's quality

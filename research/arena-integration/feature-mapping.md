@@ -2,11 +2,12 @@
 
 **Verification date:** 2026-12-25
 **Evidence classification:** UNAVAILABLE — Arena.ai source not accessible
-**Important:** Every feature below is marked INFERRED. The mission requires
+**Important:** Every feature below is marked INFERRED/UNKNOWN. The mission requires
 Arena.ai compatibility analysis to distinguish VERIFIED (source code) from
 documented (product owner) from INFERRED (available info) from UNKNOWN. Since
 the Arena.ai application source is not accessible in this sandbox, ALL
-feature mapping is INFERRED/UNKNOWN — no Arena.ai feature is claimed to exist.
+feature mapping is INFERRED/UNKNOWN. No Arena.ai feature is claimed to exist or
+to be absent — mission-named areas are cited as mission-named areas, nothing more.
 
 ---
 
@@ -32,15 +33,14 @@ feature mapping is INFERRED/UNKNOWN — no Arena.ai feature is claimed to exist.
 ## Arena.ai-feature overlaps with the Integration Center
 
 ### Model Manager
-- Locks model metadata (name, provider, compatibility), model selection,
-  health, tool-calling compatibility.
-- Arena.ai's Integration Center should import model-provider entries from the
+- Would own model metadata (name, provider, compatibility), model selection,
+  health, tool-calling compatibility — to be verified against Arena.ai source.
+- The proposed Integration Center should import model-provider entries from the
   Machine Learning category of the public-apis catalog and treat the
   FreeLLMAPI provider registry as an integration of this catalog.
-- Arena.ai's Model Manager is the **owner** of provider metadata; the
-  Integration Center is the **consumer** for tool discovery.
+- Model Manager and the Integration Center are, respectively, the planning-level **owner** and **consumer** of provider metadata — both are proposals, not verified capabilities.
 
-**Arena.ai responsibility:** JSON registry per provider, health status,
+**Proposed responsibilities:** JSON registry per provider, health status,
 compatibility flags.
 
 ### FreeLLMAPI
@@ -54,10 +54,10 @@ compatibility flags.
   product area that consumes the FreeLLMAPI provider registry.
 
 ### Prompt Manager
-- Prompt Manager is **not** the Integration Center — it is a prompt library.
-- Prompt templates with external variables (opp-012) are the bridge:
-  Arena.ai's Prompt Manager can reference tool outputs and API URLs.
-- Saved API configurations can be attached to prompts.
+- If Prompt Manager exists (UNVERIFIED), it is a prompt library, not the Integration Center.
+- Prompt templates with external variables (opp-012) are the bridge: Prompt
+  Manager (if it exists — UNVERIFIED) could reference tool outputs and API URLs.
+- Saved API configurations could be attached to prompts (planning proposal).
 
 ### File Gallery
 - File Gallery is the user file experience.
@@ -69,8 +69,8 @@ compatibility flags.
 ### GitHub connectivity
 - GitHub API → repo discovery, issue analysis, PR analysis, commit summaries,
   code intelligence (opp-014).
-- The GitHub MCP server (official, in the MCP section of the public-apis
-  catalog) is a direct surface for this.
+- The GitHub MCP server (GitHub-authored, listed in the upstream MCP section)
+  is a candidate surface — not verified to work.
 
 ### Proxy and network configuration
 - **Crucial, per mission spec:** some services require a proxy or VPN, others
@@ -85,9 +85,9 @@ compatibility flags.
 
 | Implied area | Integration Center mapping |
 |---|---|
-| Settings | Integration Center settings live in user settings |
-| Logging/Audit | Integration Center logs go to Arena.ai's observability pipeline |
-| Notifications | Integration health alerts → Arena.ai notifications |
+| Settings | Integration Center settings could live in Arena.ai user settings (UNVERIFIED) |
+| Logging/Audit | Integration Center logs could go to Arena.ai's observability pipeline (UNVERIFIED) |
+| Notifications | Integration health alerts could route to Arena.ai notifications (UNVERIFIED) |
 
 ## Verification gaps — what must be confirmed
 

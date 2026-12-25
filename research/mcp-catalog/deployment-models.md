@@ -15,11 +15,11 @@ The Install column in each row indicates the marketplace(s) where the server
 is published:
 
 - **Glama** — the dominant directory (82 entries).
-- **MCP Registry** — official registry (~40 entries).
+- **MCP Registry** — official registry (57 entries).
 - **npm** — official npm install path (8 entries).
-- **Cursor** — Cursor plugins (6 entries).
-- **Anthropic** — Claude directory (1-2 entries).
-- **No install link** — – (10 entries; e.g. "CoworkingView").
+- **Cursor** — Cursor plugins (5 entries).
+- **Anthropic Claude directory** — 7 entries.
+- **No install link** — – (14 entries; e.g. Filesystem, Git, BlockVectra, CoworkingView).
 
 ## 2. Deployment shape per transport
 
@@ -30,7 +30,13 @@ is published:
 - Filesystem: the server may read/write local files (filesystem, Git).
 - Privilege: the server runs with the client's full environment.
 
-### Streamable HTTP
+### Streamable HTTP (catalog value `HTTP` — NOT spec-verified)
+> The public-apis catalog records a generic `HTTP` value for remote servers.
+> Per the 2026-07-28 MCP spec, Streamable HTTP is the standard remote binding,
+> but no catalog server has been independently verified to implement it. Treat
+> every `HTTP` entry as an unverified candidate, not a confirmed Streamable
+> HTTP server.
+
 - Install: the client reaches the server over HTTPS.
 - Auth: API key in `Authorization` header or OAuth bearer token.
 - Network: reachable by any client with the URL.

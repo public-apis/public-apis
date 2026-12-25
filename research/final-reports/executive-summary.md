@@ -25,9 +25,9 @@ The `public-apis` repository is the **most complete free-tier API directory avai
 ## B. API ecosystem findings
 
 - **Unique names:** 2,786 (2,813 rows) — 27 duplicate-named entries (mostly APILayer↔main-category duplicates).
-- **Auth distribution:** 1,418 with auth / 1,395 anonymous.
-- **HTTPS:** 2,713 Yes / 88 No.
-- **CORS:** 1,311 Yes / 409 No / 1,081 Unknown.
+- **Auth distribution:** 1,418 with auth (apiKey 1,257 + OAuth 151 + X-Mashape-Key 7 + User-Agent 3) / 1,395 anonymous.
+- **HTTPS:** 2,714 Yes / 88 No / 11 null (APILayer featured).
+- **CORS:** 1,311 Yes / 409 No / 1,082 Unknown / 11 null.
 - **Top-priority categories** (Arena.ai relevance): Machine Learning, Authentication & Authorization, Development, Security, Cloud Storage, MCP Servers.
 
 **Do not treat the catalog as verified.** No entry has been live-tested.
@@ -37,7 +37,7 @@ The `public-apis` repository is the **most complete free-tier API directory avai
 - **106 MCP servers, all unique.**
 - **Transport:** 69 HTTP-only, 26 stdio+HTTP, 11 stdio-only, **0 SSE**.
 - **Auth:** 59 anonymous, 27 apiKey, 20 OAuth.
-- **Marketplaces:** Glama (82), npm (8), Cursor (6), MCP Registry (~40).
+- **Marketplaces:** Glama (82), npm (8), Cursor (5), MCP Registry (57), Anthropic Claude (7); 14 entries have no install link.
 - **High-value MCP servers for Arena.ai:** ContextFetch, crawlbrulee, GitHub, Filesystem, Git, Filestack, Transcript Dock, UnblockingAPI, IPstack, Site-Shot.
 - **High-risk MCP servers:** stdio-only (filesystem, Git) and personal-data servers (XposedOrNot, FindIP, ZeroBounce, Disban).
 

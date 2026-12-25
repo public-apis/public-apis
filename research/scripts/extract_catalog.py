@@ -298,7 +298,7 @@ def main():
 
     out_api_json = out_dir / 'api-catalog' / 'api-inventory.json'
     out_api_json.parent.mkdir(parents=True, exist_ok=True)
-    out_api_json.write_text(json.dumps(api_inventory, indent=2, ensure_ascii=False), encoding='utf-8')
+    out_api_json.write_text(json.dumps(api_inventory, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     # --- CSV: API inventory ----------------------------------------------------
     out_api_csv = out_dir / 'api-catalog' / 'api-inventory.csv'
@@ -333,7 +333,7 @@ def main():
     }
     out_mcp_json = out_dir / 'mcp-catalog' / 'mcp-inventory.json'
     out_mcp_json.parent.mkdir(parents=True, exist_ok=True)
-    out_mcp_json.write_text(json.dumps(mcp_inventory, indent=2, ensure_ascii=False), encoding='utf-8')
+    out_mcp_json.write_text(json.dumps(mcp_inventory, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     # --- CSV: MCP inventory ----------------------------------------------------
     out_mcp_csv = out_dir / 'mcp-catalog' / 'mcp-inventory.csv'
@@ -384,10 +384,11 @@ def main():
             'entries_with_auth': sum(1 for e in mcp_entries if e['auth'] not in (None, 'No')),
             'entries_anonymous': sum(1 for e in mcp_entries if e['auth'] in (None, 'No')),
             'transports': sorted({t.strip() for e in mcp_entries for t in e['transport'].split(',')}),
+            'transport_values': sorted({e['transport'] for e in mcp_entries}),
         },
     }
     out_status_json = out_dir / 'api-catalog' / 'verification-status.json'
-    out_status_json.write_text(json.dumps(verification_status, indent=2, ensure_ascii=False), encoding='utf-8')
+    out_status_json.write_text(json.dumps(verification_status, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     print(f"API entries extracted: {len(api_entries)}")
     print(f"  - standard category entries: {len(api_data['standard_entries'])}")

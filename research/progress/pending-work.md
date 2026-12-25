@@ -1,6 +1,6 @@
 # Pending Work — Arena.ai Integration Intelligence
 
-**Last updated:** 2026-12-25 (commit 689f7ec)
+**Last updated:** 2026-12-25 (research complete at 44b76d3; QA reconciliation COMPLETE — quality-audit-report.md produced)
 
 | Item | Status | Blocker |
 |---|---|---|
@@ -15,3 +15,5 @@
 | Re-import cadence | DEFERRED | Dependent on Arena.ai architecture |
 | SOC 2 / ISO 27001 audit | DEFERRED | Out of sandbox scope |
 | Per-provider licensing review | DEFERRED | Catalog has no per-API license info |
+| Push of QA reconciliation commits to origin | PENDING | Session constraint — push to session branch pending (see §11 of quality-audit-report.md) |
+| Per-server MCP verification (liveness, security) | DEFERRED | No sandbox; no credentials |

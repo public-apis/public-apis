@@ -1,7 +1,10 @@
 # MCP Opportunities for Arena.ai
 
 **Verification date:** 2026-12-25
-**Evidence classification:** INFERRED
+**Evidence classification:** INFERRED — qualitative curation, NOT liveness-verified
+**Important:** This document ranks **categories and servers by fit**, not
+verified quality or security. No individual MCP server has been inspected,
+tested, or confirmed to work. Suitability ratings are planning guesses.
 
 ---
 
@@ -18,7 +21,7 @@ capability:
 - **Integration Center MCP Hub** — a dedicated UI for MCP discovery,
   configuration, permission management, and health monitoring.
 
-## 2. Priority MCP servers for Arena.ai (qualitative — not liveness-verified)
+## 2. Priority MCP servers for Arena.ai (qualitative — NOT liveness-verified — no per-server audit was performed)
 
 ### High priority — directly useful for agent capabilities
 
@@ -27,8 +30,8 @@ capability:
 | ContextFetch | Web search + page-as-Markdown for agents | High — no auth needed, public |
 | crawlbrulee | EU-native web scraping to markdown | High — apiKey, focused |
 | GitHub MCP | Read/write repos, PRs, issues | High — OAuth/GitHub |
-| Filesystem MCP | Read/write local files | Medium — only sandboxed |
-| Git MCP | Read/search/edit local git repos | Medium — sandboxed |
+| Filesystem | Read/write local files | Medium — only sandboxed |
+| Git | Read/search/edit local git repos | Medium — sandboxed |
 | Filestack MCP | Upload/transform/OCR/convert/sign files | High — File Gallery integration |
 | IPstack MCP | IP geolocation / threat lookup | Medium — apiKey, useful for analytics |
 | Transcript Dock | Transcribe videos (YouTube/TikTok/IG) | High — File Gallery integration |
@@ -53,15 +56,16 @@ capability:
 |---|---|---|
 | Filesystem | High privilege, untrusted input | NO — sandboxed only |
 | Git | High privilege, untrusted input | NO — sandboxed only |
-| aamio / Agent Nexus / Disban / Whisper-style | Niche or personal-data adjacent | Careful |
-| Personal-data servers (XposedOrNot, FindIP, ZeroBounce, Disban, phone/email lookups) | Personal data | Careful — consent flows |
+| aamio / Agent Nexus / Disban | Niche or personal-data adjacent | Careful |
+| Personal-data servers (XposedOrNot, FindIP, ZeroBounce, Disban) | Personal data | Careful — consent flows |
 | Social-media posting servers (ShortSync, ShapelessAI, SocialTap) | External side effects | Careful — explicit user consent |
 
 ## 3. Arena.ai MCP integration plan
 
 ### Stage 1 — Discovery
 - Import the 106 MCP entries into Arena.ai's structured catalog
-  (`research/mcp-catalog/mcp-inventory.json`).
+  (`research/mcp-catalog/mcp-inventory.json`) — the catalog's generic `HTTP`
+  transport value is NOT spec-verified Streamable HTTP; verify per server.
 - Classify each as: stdio, HTTP, or stdio+HTTP; auth required (No/apiKey/OAuth);
   personal data (Yes/No); destructive (Yes/No).
 

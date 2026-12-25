@@ -194,9 +194,10 @@ workflow builder.
 See `mcp-catalog/arena-mcp-opportunities.md`.
 
 **Top MCP servers for Arena.ai:**
-- IPstack MCP, Filestack MCP, contextfetch, crawlbrulee, scrape.ly, UnblockingAPI (web extraction)
+- IPstack MCP, Filestack MCP, ContextFetch, crawlbrulee, Scrape.ly, UnblockingAPI (web extraction)
 - Transcript Dock, FindIP MCP, VesselAPI MCP (specialized)
-- GitHub MCP server (official, in the upstream MCP section? — not listed; `modelcontextprotocol/servers` covers official servers)
+- GitHub MCP server — listed in the upstream MCP section (GitHub-authored,
+  `github.com/github/github-mcp-server`); not verified to work.
 
 **Arena.ai relevance score: 5/5 — direct agent tool surface.**
 

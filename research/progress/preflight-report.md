@@ -85,7 +85,7 @@ review.
 
 1. Verified account, remote, branch, upstream identity.
 2. Inspected full repository file tree (README.md, LICENSE, CONTRIBUTING.md, .gitignore, .gitattributes, .github workflows, scripts/, tests).
-3. Catalogued 52 `### ` category sections, 51 API categories + `APILayer APIs` featured section, 2,919 API rows, 106 MCP rows.
+3. Catalogued 52 `### ` category sections (51 API categories + `APILayer APIs` featured section), 2,813 API rows (2,802 standard + 11 APILayer featured), 106 MCP rows.
 4. Verified dry-run push access to the fork.
 
 ## 9. Actions not performed

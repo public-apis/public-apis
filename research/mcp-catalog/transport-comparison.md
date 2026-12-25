@@ -7,6 +7,8 @@
 
 ## 1. Official transports (2026-07-28 spec)
 
+The official MCP spec defines two standard bindings. NOTE: the public-apis catalog records a generic `HTTP` transport value — this is NOT independently verified to be Streamable HTTP. The two official bindings below are the reference for what Arena.ai must verify; the catalog value is only a close-but-unverified proxy.
+
 The official MCP spec defines two standard bindings:
 
 ### 1a. stdio
@@ -64,7 +66,9 @@ The official MCP spec defines two standard bindings:
 
 - stdio-only: 11 (12%) — these need sandboxing
 - stdio + HTTP: 26 (24%) — best-of-both
-- HTTP-only: 69 (65%) — directly deployable
+- HTTP-only: 69 (65%) — candidate direct-deployable; catalog value `HTTP` is
+  not independently confirmed to be the 2026-07-28 Streamable HTTP binding
+  — each server must be verified individually before deployment
 
 **Arena.ai should prioritize HTTP-only MCP servers for multi-user deployment**;
 stdio-only servers should be gated behind per-user sandboxing and only enabled

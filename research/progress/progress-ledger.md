@@ -1,7 +1,7 @@
 # Progress Ledger — ARENA-PUBLIC-API-RESEARCH-001
 
 **Started:** 2026-12-25
-**Last updated:** 2026-12-25 (after all phases — commit c1b35b8)
+**Last updated:** 2026-12-25 (research complete at 44b76d3; QA reconciliation complete — quality-audit-report.md)
 **Research branch:** `arena/d62caac2-public-apis` (session branch; see preflight deviation)
 
 ---
@@ -31,17 +31,18 @@
 
 - Total MCP entries: 106
 - MCP servers investigated: 106 (structural)
-- MCP servers verified (live): 0 (out of scope)
-- MCP servers verified (live): 0 (out of scope)
-- MCP security analysis: pending
+- MCP servers verified (live): 0 (out of scope — no sandbox, no credentials)
+- MCP security analysis: COMPLETE (general threat-category analysis; NOT a per-server audit — see security-analysis.md)
+- MCP documentation reconciliation: COMPLETE (cursor 6→5, registry ~40→57, deployment-models fixed)
 
 ## Product research progress
 
 - Arena.ai source access status: **UNAVAILABLE** (no app repo access in sandbox; no URL)
-- Integration opportunities identified: pending
-- Architecture documents completed: pending (Phase G/K)
-- Security analysis completed: pending
-- Roadmap items evaluated: pending
+- Integration opportunities identified: COMPLETE (opportunity-map.md + integration-opportunities.json — 20 opportunities, P0/P1/P2)
+- Architecture documents completed: COMPLETE (integration-center-architecture, backend, frontend, data-model, api-design)
+- Security analysis completed: COMPLETE (security-assessment, privacy-assessment, threat-model, cost-control, MCP security-analysis — general analysis only)
+- Roadmap items evaluated: COMPLETE (implementation-roadmap.md + implementation-plan.md)
+- Validation tooling: COMPLETE (audit_research_data.py — standalone QA audit; self-tests PASS)
 
 ## Work remaining (deferred)
 
@@ -50,6 +51,7 @@
 3. Live MCP server security verification — DEFERRED (no sandbox)
 4. Integration Center implementation — DEFERRED (requires Arena.ai source verification)
 5. Per-entry pricing/quota/security metadata — DEFERRED (not in catalog)
+6. QA audit per-server verification (MCP servers, 2,813 API rows) — DEFERRED (no sandbox; no credentials; out of scope)
 
 ## Blockers
 

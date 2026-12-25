@@ -20,9 +20,9 @@
 | Unique MCP names | 106 |
 
 Breakdown (from `verification-status.json`):
-- Auth: 1,418 with auth (`apiKey`/`OAuth`/etc.) vs 1,395 anonymous (No)
-- HTTPS: 2,713 Yes vs 88 No
-- CORS: 1,311 Yes vs 409 No vs 1,081 Unknown
+- Auth: 1,418 with auth (`apiKey` 1,257 + `OAuth` 151 + `X-Mashape-Key` 7 + `User-Agent` 3) vs 1,395 anonymous (`No` or null — the null rows are the 11 APILayer featured entries, whose 3-column rows have no Auth column)
+- HTTPS: 2,714 Yes vs 88 No vs 11 null (APILayer)
+- CORS: 1,311 Yes vs 409 No vs 1,082 Unknown vs 11 null
 - HTTPS=No: 88 entries (e.g. HTTP-only APIs)
 
 ## 2. Duplicate entries (27 names appearing in more than one row)

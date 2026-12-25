@@ -1,6 +1,6 @@
 # Research Decisions — Arena.ai Integration Intelligence
 
-**Last updated:** 2026-12-25 (commit 689f7ec)
+**Last updated:** 2026-12-25 (research complete at 44b76d3; QA reconciliation decisions added)
 
 ## Decision 1 — Research persisted on session branch
 **Choice:** All research persisted under `research/` directory on the
@@ -53,3 +53,27 @@ Integration Center connects/discovers/executes.
 ## Decision 10 — Arena.ai compatibility claims are INFERRED
 **Choice:** All Arena.ai features are INFERRED; source access unavailable.
 **Reasoning:** Honest labeling.
+
+## Decision 11 — QA reconciliation mission (ARENA-PUBLIC-API-QA-RECONCILIATION-001)
+**Choice:** Data corrections are made as NEW commits only; prior commits are NOT
+rewritten; no research files deleted; changes limited to `research/`.
+**Reasoning:** Mission constraint; preserves audit trail.
+**Alternative rejected:** Force-push or history rewrite — would break the audit trail.
+
+## Decision 12 — Normalize, never fabricate
+**Choice:** The QiuXiaoCe Football row (README line 2973) stored backtick-wrapped
+values (`Yes`/`Unknown`) in the extracted inventory. The structured fields
+(`https`/`cors`) are normalized (trim + strip backticks); raw source values are
+preserved in `*_raw` fields. Uncertain semantics are NEVER converted to definite
+values (e.g., `No` must not be treated as `Unknown` and vice versa).
+**Reasoning:** The mission requires "never convert unknown to definite" while
+keeping data integrity — normalization of structural markup is distinct from
+claiming information not present in the source.
+**Alternative rejected:** Deleting the row or the README fix — README.md is upstream and protected.
+
+## Decision 13 — Arena.ai claims are planning-level
+**Choice:** No absolute claims that Arena.ai features exist or are absent
+anywhere in the research docs; mission-named areas are labeled as mission-named
+areas, not verified capabilities.
+**Reasoning:** Arena.ai source unavailable; any existence/absence claim would be
+fabricated.
