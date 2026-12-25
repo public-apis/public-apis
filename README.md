@@ -1568,6 +1568,7 @@ API | Description | Auth | HTTPS | CORS |
 ### Food & Drink
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
+| [AZ Labs Groceries](https://azlabs.ai/products/grocery-api) | Supermarket prices and basket comparison for 330 stores in 32 countries | `apiKey` | Yes | No |
 | [BaconMockup](https://baconmockup.com/) | Resizable bacon placeholder images | No | Yes | Yes |
 | [CalorieNinjas](https://calorieninjas.com/api) | Nutrition and calorie data for foods and recipes | `apiKey` | Yes | Yes |
 | [Cannonball](https://cannonballdata.com/docs) | Daily prices and history at 15 Australian and New Zealand supermarket, liquor and hardware chains | `apiKey` | Yes | Yes |
