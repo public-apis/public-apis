@@ -851,6 +851,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Userstack](https://userstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers) | Secure User-Agent String Lookup JSON API | `OAuth` | Yes | Unknown |
 | [12happy](https://be.12hpy.com/docs/api) | Create uptime monitors and read incidents, uptime and response times; the free plan includes a key | `apiKey` | Yes | Yes |
 | [24 Pull Requests](https://24pullrequests.com/api) | Project to promote open source collaboration during December | No | Yes | Yes |
+| [A2Z Tools](https://a2z.tools/developers) | Website checks for SSL, DNS, SPF/DKIM/DMARC, WHOIS, HTTP headers and site health | No | Yes | Yes |
 | [Aether Bridge](https://a-to-mind.com) | Autonomous agent team management and API workflow orchestration | `apiKey` | Yes | Unknown |
 | [Agenfora](https://agenfora.com/llms.txt) | Early-access protocol for personal agents to send asks; payment not connected | No | Yes | Unknown |
 | [Agent Nexus](https://agentnexus.app/llms.txt) | Continuously probed registry of APIs, MCP servers and CLIs callable by agents | No | Yes | Yes |
