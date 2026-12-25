@@ -121,6 +121,38 @@
       "rationale": "Deliverable 12 (mission requirement)."
     }
   ],
+  "historical_mission_2_tests": {
+    "_note": "Mission 2 (historical) — recorded at 4aede59c (BQP-PUBLIC-API-INTEGRATION-READINESS-AND-REPOSITORY-HARDENING-001). These values describe Mission 2 only and are superseded by mission_3_current_state below; they are preserved verbatim, not silently overwritten.",
+    "unit_tests_before": 31,
+    "unit_tests_after": 74,
+    "runtime_bundle_determinism_runs": 3,
+    "runtime_bundle_checks": "53/53",
+    "schema_tests": "7/7",
+    "audit_tally": "PASS=52 WARN=3 FAIL=0",
+    "format_validator_current_readme": "exit 1 (67 genuine findings)",
+    "duplicate_link_checker_current_readme": "exit 1 (3 genuine duplicate-link groups)"
+  },
+  "mission_3_current_state": {
+    "_note": "Mission 3 (current) — post-remediation state of HEAD 27298f0405f86f2c72da45ef1e3827e1f57f4a5a (BQP-PUBLIC-API-MISSION-3-AUDIT-REMEDIATION-001). All values independently verified; source of truth for current state. See research/integration-readiness/testing-and-validation-report.md (2026-12-25 remediation note) for the same values.",
+    "unit_tests_passed": 87,
+    "format_validator_findings": 72,
+    "format_validator_breakdown": {
+      "alphabetical": 30,
+      "apilayer": 13,
+      "standard": 24,
+      "extra_column": 5
+    },
+    "duplicate_link_validator": {
+      "error_groups": 3,
+      "warnings": 19,
+      "exit_code": 1
+    },
+    "runtime_bundle_checks": "53/53",
+    "schema_tests": "7/7",
+    "research_audit": "PASS=52 WARN=3 FAIL=0",
+    "bundle_determinism": "PASS",
+    "runtime_bundle_checksum": "a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29"
+  },
   "not_modified": [
     "README.md",
     "research/api-catalog/**",
@@ -138,22 +170,13 @@
     "scripts/tests/test_validate_links.py",
     "scripts/tests/__init__.py"
   ],
-  "tests": {
-    "unit_tests_before": 31,
-    "unit_tests_after": 74,
-    "runtime_bundle_determinism_runs": 3,
-    "runtime_bundle_checks": "53/53",
-    "schema_tests": "7/7",
-    "audit_tally": "PASS=52 WARN=3 FAIL=0",
-    "format_validator_current_readme": "exit 1 (67 genuine findings)",
-    "duplicate_link_checker_current_readme": "exit 1 (3 genuine duplicate-link groups)"
-  },
   "notes": [
     "No entry was deleted, rewritten, sorted, or masked in the README.",
     "No bundle/schema/example data was regenerated or rewritten.",
     "No upstream workflows were modified.",
     "No PR was opened. No push. No secrets were used.",
-    "The final local commit SHA is in `git log` on branch arena/d62caac2-public-apis at mission end; this file cannot store it stably because it is part of the commit it records."
+    "The final local commit SHA is in `git log` on branch arena/d62caac2-public-apis at mission end; this file cannot store it stably because it is part of the commit it records.",
+    "Mission 3 remediation added a clearly labeled mission_3_current_state section (2026-12-25); historical Mission 2 results preserved verbatim under historical_mission_2_tests. Current values are independently verified; see testing-and-validation-report.md."
   ],
   "final_commit_sha": null
 }
