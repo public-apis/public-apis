@@ -1199,6 +1199,7 @@ API | Description | Auth | HTTPS | CORS |
 | [KaijuConverter](https://kaijuconverter.com/api-docs) | Convert 201+ file formats, OCR, PDF/A & exact KB compression | No | Yes | Yes |
 | [LightningPDF](https://lightningpdf.dev/docs) | HTML, Markdown and templates to PDF; ZUGFeRD and XRechnung e-invoices from JSON. Free tier | `apiKey` | Yes | No |
 | [makesPDF](https://makespdf.com/docs/api) | Render Markdown or data-filled templates to accessible PDF/UA-1 and PDF/A-2A PDFs; free tier | `apiKey` | Yes | No |
+| [Matlack](https://matlack.io/api) | Create proposals and PDF signature requests, read signing status, and receive webhooks | `apiKey` | Yes | Unknown |
 | [Mattermost](https://api.mattermost.com/) | An open source platform for developer collaboration | `OAuth` | Yes | Unknown |
 | [Mercury](https://mercury.postlight.com/web-parser/) | Web parser | `apiKey` | Yes | Unknown |
 | [MiConvert](https://miconvert.com/en/api-docs#marketplace) | File conversion for 140+ formats incl. 3D/CAD (STEP, IGES, STL), OFD to PDF and WEM; free tier | `apiKey` | Yes | Unknown |
