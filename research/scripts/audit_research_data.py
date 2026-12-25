@@ -313,38 +313,56 @@ def check_api_inventory(results):
     else:
         results.fail('API: every entry has a valid line number', f'{bad_lines[:5]}')
 
-    # --- schema validity (structural; no jsonschema dep)
+    # --- schema validity: real Draft 2020-12 validator when available
     schema = json.loads(SCHEMA.read_text(encoding='utf-8'))
-    required = schema['required']
-    entry_required = set(schema['properties']['entries']['items']['required'])
-    schema_errors = 0
-    schema_issues = []
-    for e in entries:
-        missing = entry_required - set(e)
-        if missing:
-            schema_errors += 1
-            schema_issues.append((e['id'], f'missing required: {sorted(missing)}'))
-            continue
-        for field, v in e.items():
-            if field == 'line' and not isinstance(v, int):
-                schema_errors += 1
-                schema_issues.append((e['id'], 'line is not integer'))
-        # enums (structural check)
-        if e.get('auth') is not None and e['auth'] not in API_AUTH_VALUES:
-            schema_errors += 1
-            schema_issues.append((e['id'], f'auth enum violation: {e["auth"]!r}'))
-        if e.get('https') is not None and e['https'] not in API_HTTPS_VALUES:
-            schema_errors += 1
-            schema_issues.append((e['id'], f'https enum violation: {e["https"]!r}'))
-        if e.get('cors') is not None and e['cors'] not in API_CORS_VALUES:
-            schema_errors += 1
-            schema_issues.append((e['id'], f'cors enum violation: {e["cors"]!r}'))
+    try:
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(schema)
+        schema_errors = list(validator.iter_errors(inv))
 
-    if schema_errors == 0:
-        results.pass_('API: entries valid vs schema.json (structural)')
-    else:
-        results.fail('API: entries valid vs schema.json (structural)',
-                     f'{schema_errors} record(s) with violations, e.g. {schema_issues[:3]}')
+        # Classify errors: entries[i].<field> → record-level; other paths → top-level
+        record_errors = [e for e in schema_errors
+                         if e.absolute_path and str(e.absolute_path[0]) == 'entries']
+        top_errors = [e for e in schema_errors
+                      if not (e.absolute_path and str(e.absolute_path[0]) == 'entries')]
+
+        if not top_errors:
+            results.pass_('API: top-level JSON Schema validity (Draft 2020-12)')
+        else:
+            results.fail('API: top-level JSON Schema validity (Draft 2020-12)',
+                         f'{len(top_errors)} error(s), e.g. {[e.message for e in top_errors[:3]]}')
+
+        if not record_errors:
+            results.pass_('API: API record JSON Schema validity (Draft 2020-12)')
+        else:
+            results.fail('API: API record JSON Schema validity (Draft 2020-12)',
+                         f'{len(record_errors)} error(s), e.g. {[e.message for e in record_errors[:3]]}')
+
+    except ImportError:
+        # jsonschema unavailable — do NOT claim full validation. Emit an
+        # honest WARN + keep a minimal structural check as a fallback.
+        results.warn('API: top-level JSON Schema validity (Draft 2020-12)',
+                     'jsonschema unavailable — structural check only, not full validation')
+
+        structural_errors = []
+        top_required = set(schema.get('required', []))
+        for field in top_required:
+            if field not in inv:
+                structural_errors.append(f'top-level missing required: {field}')
+        entry_required = set(schema['properties']['entries']['items']['required'])
+        for e in entries:
+            missing = entry_required - set(e)
+            if missing:
+                structural_errors.append(f'{e["id"]}: missing required {sorted(missing)}')
+            for field, vv in e.items():
+                if field == 'line' and not isinstance(vv, int):
+                    structural_errors.append(f'{e["id"]}: line not integer')
+        if not structural_errors:
+            results.pass_('API: top-level structure — structural fallback')
+            results.pass_('API: record structure — structural fallback')
+        else:
+            results.fail('API: structural fallback (jsonschema unavailable)',
+                         f'{len(structural_errors)} violation(s)')
 
     # --- JSON vs CSV consistency
     try:
@@ -389,13 +407,21 @@ def check_api_inventory(results):
     except Exception as exc:
         results.fail('API: JSON vs CSV comparison', str(exc))
 
+    # --- auth-group separation: never classify null as anonymous
+    actual_required = sum(1 for e in entries if e['auth'] not in (None, 'No'))
+    actual_anon_explicit = sum(1 for e in entries if e['auth'] == 'No')
+    actual_unknown = sum(1 for e in entries if e['auth'] is None)
+    if actual_required + actual_anon_explicit + actual_unknown != total:
+        results.fail('API: auth group separation exhaustive',
+                     f'required={actual_required} anon={actual_anon_explicit} unknown={actual_unknown} total={total}')
+    else:
+        results.pass_('API: auth group separation exhaustive')
+
     # --- verification-status.json cross-check
     try:
         verify = json.loads(VERIFY.read_text(encoding='utf-8'))
         api_stats = verify['api']
         mismatches = []
-        actual_auth = sum(1 for e in entries if e['auth'] not in (None, 'No'))
-        actual_anon = sum(1 for e in entries if e['auth'] in (None, 'No'))
         actual_https = sum(1 for e in entries if e['https'] == 'Yes')
         actual_https_no = sum(1 for e in entries if e['https'] == 'No')
         actual_cors_yes = sum(1 for e in entries if e['cors'] == 'Yes')
@@ -406,8 +432,9 @@ def check_api_inventory(results):
             'unique_names': unique_names,
             'categories_indexed': len(inv['categories']),
             'api_layer_featured_entries': apilayer_actual,
-            'entries_with_auth': actual_auth,
-            'entries_anonymous': actual_anon,
+            'entries_authentication_required': actual_required,
+            'entries_explicitly_anonymous': actual_anon_explicit,
+            'entries_unknown_auth': actual_unknown,
             'https_yes': actual_https,
             'https_no': actual_https_no,
             'cors_yes': actual_cors_yes,
@@ -423,6 +450,23 @@ def check_api_inventory(results):
         else:
             results.warn('API: verification-status.json matches computed stats',
                          '; '.join(mismatches))
+
+        # Explicit three-group separation check (nulls must not be anonymous)
+        anon_claimed = api_stats.get('entries_explicitly_anonymous')
+        unknown_claimed = api_stats.get('entries_unknown_auth')
+        required_claimed = api_stats.get('entries_authentication_required')
+        if anon_claimed == actual_anon_explicit and unknown_claimed == actual_unknown and required_claimed == actual_required:
+            results.pass_('API: anonymous vs unknown auth separation (null never anonymous)')
+        else:
+            results.fail('API: anonymous vs unknown auth separation (null never anonymous)',
+                         f'statuses: required={required_claimed} anon={anon_claimed} unknown={unknown_claimed} — '
+                         f'actual: required={actual_required} anon={actual_anon_explicit} unknown={actual_unknown}')
+
+        # Backward-compat: warn if stale fields linger
+        stale = [k for k in ('entries_anonymous', 'entries_with_auth') if k in api_stats]
+        if stale:
+            results.warn('API: verification-status.json has stale auth-field names',
+                         f'{stale} — the three-group fields are the canonical names')
     except Exception as exc:
         results.warn('API: verification-status.json cross-check', str(exc))
 
@@ -452,6 +496,21 @@ def check_mcp_inventory(results):
         results.pass_('MCP: total record count == 106')
     else:
         results.fail('MCP: total record count == 106', f'actual={total}')
+
+    # --- MCP auth-group separation (required vs explicitly anonymous vs unknown)
+    mcp_required = sum(1 for e in entries if e['auth'] not in (None, 'No'))
+    mcp_anon_explicit = sum(1 for e in entries if e['auth'] == 'No')
+    mcp_unknown = sum(1 for e in entries if e['auth'] is None)
+    if mcp_required + mcp_anon_explicit + mcp_unknown != total:
+        results.fail('MCP: auth group separation exhaustive',
+                     f'required={mcp_required} anon={mcp_anon_explicit} unknown={mcp_unknown} total={total}')
+    else:
+        results.pass_('MCP: auth group separation exhaustive')
+    if mcp_required == 47 and mcp_anon_explicit == 59 and mcp_unknown == 0:
+        results.pass_('MCP: anonymous vs unknown auth counts match (required 47 / anon 59 / unknown 0)')
+    else:
+        results.warn('MCP: anonymous vs unknown auth counts',
+                     f'required={mcp_required} anon={mcp_anon_explicit} unknown={mcp_unknown}')
 
     # duplicates
     id_counts = Counter(e['id'] for e in entries)

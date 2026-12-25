@@ -1,24 +1,59 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://research/arena-integration/api-inventory.schema.json",
-  "title": "Arena.ai Research API Inventory — record schema",
-  "description": "Schema for machine-readable API catalog records generated from the public-apis README.md. Each record preserves the source row and is enriched with Arena.ai relevance fields by later research stages. Empty/unknown values are expressed as null — never fabricated.",
+  "title": "Arena.ai Research API Inventory — inventory schema",
+  "description": "Schema for the machine-readable API catalog inventory (research/api-catalog/api-inventory.json). The top level describes the inventory object; individual entries are validated by entries.items. Empty/unknown values are expressed as null — never fabricated.",
   "type": "object",
-  "required": ["id", "name", "url", "description", "section", "category", "auth", "https", "cors", "line"],
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source",
+    "source_url",
+    "counts",
+    "categories",
+    "entries",
+    "duplicate_names"
+  ],
   "properties": {
-    "schema_version": {"type": "string"},
-    "generated_at": {"type": "string", "format": "date-time"},
-    "source": {"type": "string"},
-    "source_url": {"type": "string", "format": "uri"},
+    "schema_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
     "counts": {
       "type": "object",
-      "required": ["total_entries", "apilayer_featured", "main_categories", "index_categories", "unique_names"],
+      "required": [
+        "total_entries",
+        "apilayer_featured",
+        "main_categories",
+        "index_categories",
+        "unique_names"
+      ],
       "properties": {
-        "total_entries": {"type": "integer"},
-        "apilayer_featured": {"type": "integer"},
-        "main_categories": {"type": "integer"},
-        "index_categories": {"type": "integer"},
-        "unique_names": {"type": "integer"}
+        "total_entries": {
+          "type": "integer"
+        },
+        "apilayer_featured": {
+          "type": "integer"
+        },
+        "main_categories": {
+          "type": "integer"
+        },
+        "index_categories": {
+          "type": "integer"
+        },
+        "unique_names": {
+          "type": "integer"
+        }
       }
     },
     "categories": {
@@ -26,12 +61,42 @@
       "items": {
         "type": "object",
         "properties": {
-          "name": {"type": "string"},
-          "entry_count": {"type": "integer"},
-          "unique_names": {"type": "integer"},
-          "auth_values": {"type": "array", "items": {"type": ["string", "null"]}},
-          "https_values": {"type": "array", "items": {"type": ["string", "null"]}},
-          "cors_values": {"type": "array", "items": {"type": ["string", "null"]}}
+          "name": {
+            "type": "string"
+          },
+          "entry_count": {
+            "type": "integer"
+          },
+          "unique_names": {
+            "type": "integer"
+          },
+          "auth_values": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "https_values": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "cors_values": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       }
     },
@@ -39,22 +104,106 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "url", "description", "section", "category", "auth", "https", "cors", "line"],
+        "required": [
+          "id",
+          "name",
+          "url",
+          "description",
+          "section",
+          "category",
+          "auth",
+          "https",
+          "cors",
+          "line"
+        ],
         "properties": {
-          "id": {"type": "string", "description": "Stable internal ID derived from source order (e.g. api-0001-ipstack)"},
-          "name": {"type": "string"},
-          "url": {"type": "string", "format": "uri"},
-          "description": {"type": "string"},
-          "section": {"type": "string", "description": "Markdown section the entry was extracted from (APILayer APIs, or a category name)"},
-          "category": {"type": "string"},
-          "auth": {"type": ["string", "null"], "enum": ["No", "apiKey", "OAuth", "X-Mashape-Key", "User-Agent", null]},
-          "https": {"type": ["string", "null"], "enum": ["Yes", "No", null]},
-          "cors": {"type": ["string", "null"], "enum": ["Yes", "No", "Unknown", null]},
-          "line": {"type": "integer", "description": "1-indexed line number in README.md"},
-          "auth_raw": {"type": ["string", "null"]},
-          "https_raw": {"type": ["string", "null"]},
-          "cors_raw": {"type": ["string", "null"]},
-          "section_kind": {"type": "string", "enum": ["standard", "apilayer"]}
+          "id": {
+            "type": "string",
+            "description": "Stable internal ID derived from source order (e.g. api-0001-ipstack)"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string",
+            "description": "Markdown section the entry was extracted from (APILayer APIs, or a category name)"
+          },
+          "category": {
+            "type": "string"
+          },
+          "auth": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "No",
+              "apiKey",
+              "OAuth",
+              "X-Mashape-Key",
+              "User-Agent",
+              null
+            ]
+          },
+          "https": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Yes",
+              "No",
+              null
+            ]
+          },
+          "cors": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Yes",
+              "No",
+              "Unknown",
+              null
+            ]
+          },
+          "line": {
+            "type": "integer",
+            "description": "1-indexed line number in README.md"
+          },
+          "auth_raw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "https_raw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cors_raw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section_kind": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "apilayer"
+            ]
+          }
         }
       }
     },

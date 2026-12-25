@@ -107,12 +107,13 @@
 | Unique API names | 2,786 | JSON |
 | Duplicate-named entries | 27 | JSON `duplicate_names` |
 | Duplicate URLs (exact match) | 8 | JSON (host-level: 6 per link checker) |
-| Anonymous (`No`/null) | 1,395 | JSON |
-| With auth (apiKey 1,257 + OAuth 151 + X-Mashape-Key 7 + User-Agent 3) | 1,418 | JSON |
+| Explicitly anonymous (auth == "No") | 1,384 | JSON |
+| Authentication required (apiKey 1,257 + OAuth 151 + X-Mashape-Key 7 + User-Agent 3) | 1,418 | JSON |
+| Unknown (auth == null — APILayer featured) | 11 | JSON |
 | HTTPS | 2,714 Yes / 88 No / 11 null (APILayer only) | JSON |
 | CORS | 1,311 Yes / 1,082 Unknown / 409 No / 11 null | JSON |
 | MCP entries | **106** (unique names) | MCP JSON |
-| MCP auth | 59 anonymous / 27 apiKey / 20 OAuth | MCP JSON |
+| MCP auth | 59 explicitly anonymous / 47 authentication required / 0 unknown | MCP JSON |
 | MCP transport | 11 stdio / 69 HTTP / 26 stdio+HTTP / 0 SSE | MCP JSON |
 | MCP marketplaces | Glama 82 · npm 8 · Cursor 5 · MCP Registry 57 · Anthropic Claude 7 · no install link 14 | MCP JSON |
 | MCP install URLs valid | 92 entries with http/https install links | Audit tool |
@@ -127,7 +128,7 @@
 | Claim type | Disposition |
 |---|---|
 | Arena.ai feature existence (Model Manager, Prompt Manager, File Gallery, GitHub, proxy, FreeLLMAPI, Integration Center, agent tooling) | **UNKNOWN** — never asserted; all listed as UNVERIFIED / mission-named areas |
-| Arena.ai feature absence (e.g. "does not exist") | **REMOVED** — no absolute non-existence claims remain anywhere in the docs |
+| Arena.ai feature absence (e.g. "does not exist") | **REMOVED (scoped)** — opportunity-map.md and feature-mapping.md carry no absolute non-existence claims; arena-integration docs beyond those two (implementation-plan, integration-center-architecture, api-design, backend-architecture, frontend-architecture, data-model, etc.) were NOT reconciled in this audit and are **UNVERIFIED** — the blanket "no absolute claims remain anywhere" wording is NOT claimed for those files |
 | Integration Center architecture | **PLANNING-LEVEL proposals** (INFERRED) — architecture documents keep the proposal, never conflate it with verified capabilities |
 | MCP server liveness/security | **DEFERRED** — no server is claimed live-verified; all security ratings are category-level, non-per-server |
 | MCP transport (`HTTP`) | **UNVERIFIED as Streamable HTTP** — `stdio` is confirmed-in-spec; `HTTP` is a close-but-unverified proxy |
@@ -142,17 +143,20 @@ Standalone, read-only, repeatable. It:
 - Checks null/empty values (auth/https/cors/name/url/description/section/category)
 - Checks unauthorized/unnormalized values (enum violations, backticks, whitespace)
 - Checks duplicates: IDs, names, URLs, CSV↔JSON field-level consistency
-- Checks JSON validity vs `schema.json` (structural: required fields, types, enums)
-- Checks `verification-status.json` stats against computed JSON values
+- Checks JSON validity vs `schema.json` — **real Draft 2020-12 validation** (via `jsonschema`) when the library is available; honest structural-fallback WARN otherwise (never claims full validation without the library)
+- Checks auth-group separation: authentication required vs explicitly anonymous vs unknown (null) — null values must never be counted as anonymous
+- Checks `verification-status.json` stats against computed JSON values (three-group auth accounting, verification-status parity)
 - Warns on human-judgment cases (27 named + 8 URL duplicates, 14 no-install MCP entries) — **never auto-corrects**
 - `--test` mode: repeatable self-tests over fixture data (planted violations are detected; fixture asserts hold)
 
-**Result (actual, on this run):**
+**Result (actual, on this run — real jsonschema 4.26.0):**
 ```
-Tally: PASS=47 WARN=3 FAIL=0
+Tally: PASS=52 WARN=3 FAIL=0
 SELF-TESTS PASSED: all fixture assertions hold.
 ```
 Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 duplicate URLs (known), 14 MCP entries without install link (expected).
+
+Related: `research/scripts/test_schema_validation.py` runs the seven-case Draft 2020-12 test suite against the live schema + live inventory (valid acceptance, top-level rejection, record rejection, 3 enum rejections, null-permission acceptance).
 
 ---
 
@@ -161,7 +165,8 @@ Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 du
 | # | Command | Exit | Result |
 |---|---|---|---|
 | 1 | `python3 research/scripts/audit_research_data.py --test` | 0 | SELF-TESTS PASSED (all fixture assertions hold) |
-| 2 | `python3 research/scripts/audit_research_data.py` | 0 | PASS=47 WARN=3 FAIL=0 |
+| 1b | `python3 research/scripts/test_schema_validation.py` | 0 | 7/7 schema tests pass (valid acceptance; top-level/record/enum/null-permission rejections) — requires jsonschema |
+| 2 | `python3 research/scripts/audit_research_data.py` | 0 | PASS=52 WARN=3 FAIL=0 (with jsonschema 4.26.0) |
 | 3 | `cd scripts && python -m unittest discover tests/ --verbose` (venv `/tmp/qa-testvenv`, requests 2.34.2) | 0 | **Ran 31 tests — OK** (31 pass, 0 failures) |
 | 4 | `python scripts/validate/format.py README.md` | 1 | **797 errors** (31 real alphabetical-order + 766 spurious MCP/APILayer misclassification) — documented as upstream defects |
 | 5 | `python scripts/validate/links.py README.md --only_duplicate_links_checker` | 1 | **exit 1** on 6 duplicate host-level URLs (isitdownstatus.com, apilayer.com/developers/suite, tastedive.com/read/api, github.com/lukePeavey/quotable, api.nasa.gov, open-meteo.com) — documented as upstream data property |
@@ -200,7 +205,10 @@ Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 du
 | `verification-status.json` | Regenerated with corrected stats (https_yes 2714; cors_unknown 1082; transport_values added). |
 | `api-inventory.json/.csv` | QiuXiaoCe row normalized; raw values preserved; JSON/CSV in sync. |
 | `mcp-inventory.json/.csv` | Regenerated (timestamp only; no content change). |
-| `schema.json` | Unchanged (was already correct; strengthened by audit tool's structural check). |
+| `schema.json` | **CORRECTED this mission** — top-level `required` now describes the inventory object (`schema_version`, `generated_at`, `source`, `source_url`, `counts`, `categories`, `entries`, `duplicate_names`); record-level required preserved inside `entries.items.required` |
+| `research/scripts/test_schema_validation.py` | NEW this mission — 7/7 Draft 2020-12 tests (real validator) |
+| `verification-status.json` | Three-group auth split: authentication required / explicitly anonymous / unknown (was two-group) |
+| All stat-bearing docs (master-report, executive-summary, data-quality, high-value, preflight) | Three-group auth framing applied (null no longer counted as anonymous) |
 
 ---
 
@@ -211,6 +219,7 @@ Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 du
 | `42da63c` | research: fix data-integrity defects — normalize backticked https/cors fields | extractor fix + regenerated data + audit tool |
 | `524428d` | research: documentation reconciliation + quality audit report (QA reconciliation) | docs corrections, MCP reconciliation, Arena.ai claim reframing, progress reconciliation, quality-audit-report.md |
 | `429b79c` + `4161bb2` | research: finalize quality-audit report with verified push status / record final commit count | push-status verification notes |
+| (this mission) | research: final semantic statistics & JSON schema validation fix (final-consistency) | schema.json top-level required correction; three-group auth split (API 1,418/1,384/11; MCP 47/59/0); `test_schema_validation.py` (7 tests); `audit_research_data.py` three-group/structural-validation checks; docs + final-consistency-report |
 
 **Push status (verified by `git ls-remote --heads origin arena/d62caac2-public-apis`):**
 the session branch is pushed after each QA commit; local and remote are in sync
@@ -226,7 +235,7 @@ reports the QA-branch tip that the local HEAD equals.
 ## 11. Verified vs. Corrected vs. Inferred vs. Unknown vs. Deferred
 
 - **VERIFIED (structural)**: 2,813 rows / 2,802 standard + 11 APILayer / 51 categories / 106 MCP entries / duplicates / JSON↔CSV / audit-tool checks / validator 797 errors / link checker duplicates / 31 unit tests.
-- **CORRECTED (this mission)**: QiuXiaoCe backticked values; verification-status stats; all statistics in docs; progress-file statuses; preflight row count.
+- **CORRECTED (this mission)**: schema.json top-level required now describes the inventory object; verification-status.json three-group auth split (authentication required / explicitly anonymous / unknown); all statistics in docs; progress-file statuses; preflight row count; `test_schema_validation.py` (7/7); audit tool now performs real Draft 2020-12 validation when jsonschema is present. (QA mission: QiuXiaoCe backticked values; verification-status stats; progress-file statuses; preflight row count.)
 - **INFERRED**: Integration Center architecture; Arena.ai opportunities; MCP integration plan; security posture; roadmap.
 - **UNVERIFIED / UNKNOWN**: Arena.ai feature existence/absence; MCP server liveness; MCP transport = Streamable HTTP; MCP quality; any Arena.ai-specific integration.
 - **DEFERRED**: per-server liveness/security; Arena.ai source verification; implementation; re-import cadence; per-provider licensing review.

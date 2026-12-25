@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T15:14:10.111243+00:00",
+  "generated_at": "2026-12-25T15:21:49.341784+00:00",
   "source": "README.md",
   "methodology": {
     "verification_date": "2026-12-25",
@@ -13,8 +13,9 @@
     "duplicate_named_entries": 27,
     "categories_indexed": 51,
     "api_layer_featured_entries": 11,
-    "entries_with_auth": 1418,
-    "entries_anonymous": 1395,
+    "entries_authentication_required": 1418,
+    "entries_explicitly_anonymous": 1384,
+    "entries_unknown_auth": 11,
     "https_yes": 2714,
     "https_no": 88,
     "cors_yes": 1311,
@@ -23,8 +24,9 @@
   },
   "mcp": {
     "total_listed_entries": 106,
-    "entries_with_auth": 47,
-    "entries_anonymous": 59,
+    "entries_authentication_required": 47,
+    "entries_explicitly_anonymous": 59,
+    "entries_unknown_auth": 0,
     "transports": [
       "HTTP",
       "stdio"

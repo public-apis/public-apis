@@ -68,8 +68,9 @@ The `public-apis` repository is a 3,417-line Markdown README plus Python validat
 | Duplicate-named entries | 27 |
 | MCP servers | 106 |
 | Unique MCP names | 106 |
-| Auth required (apiKey + OAuth + X-Mashape-Key + User-Agent) | 1,418 (50%) |
-| Anonymous (No / null) | 1,395 (50%) |
+| Authentication required (apiKey + OAuth + X-Mashape-Key + User-Agent) | 1,418 (50%) |
+| Explicitly anonymous (auth == "No") | 1,384 (49%) |
+| Unknown (auth == null — APILayer featured rows, no Auth column) | 11 (0.4%) |
 | HTTPS support | 2,714 Yes / 88 No / 11 null (96.5% of all rows) |
 | CORS support | 1,311 Yes / 1,082 Unknown / 409 No (47% / 38% / 15%) |
 
@@ -85,11 +86,9 @@ Development (281), Government (152), Finance (139), Games & Comics (132), Geocod
 - Cloud storage: Filestack, cloud storage providers
 
 ### Best genuinely accessible options
-- Anonymous (No auth): 1,395 entries (weather, open-data, dev utilities)
-- apiKey: 1,257 entries (need key)
-- OAuth: 151 entries
-- Other auth: X-Mashape-Key 7, User-Agent 3
-- null (APILayer featured section; 3-column rows, no Auth column): 11 entries
+- Explicitly anonymous (auth == "No"): 1,384 entries (weather, open-data, dev utilities)
+- Authentication required: 1,418 entries — apiKey 1,257, OAuth 151, X-Mashape-Key 7, User-Agent 3
+- Unknown (auth == null): 11 entries — APILayer featured section; 3-column rows have no Auth column
 
 ### High-value integrations
 - FreeLLMAPI registry (from Machine Learning category)
@@ -118,7 +117,8 @@ Development (281), Government (152), Finance (139), Games & Comics (132), Geocod
 |---|---|
 | Total MCP entries | 106 |
 | Unique names | 106 |
-| Anonymous | 59 (56%) |
+| Explicitly anonymous (auth == "No") | 59 (56%) |
+| Unknown (auth == null) | 0 |
 | apiKey | 27 (25%) |
 | OAuth | 20 (19%) |
 | stdio only | 11 (10%) |

@@ -371,8 +371,13 @@ def main():
             'duplicate_named_entries': len(api_inventory['duplicate_names']),
             'categories_indexed': api_inventory['counts']['index_categories'],
             'api_layer_featured_entries': len(api_data['apilayer_entries']),
-            'entries_with_auth': sum(1 for e in api_entries if e['auth'] not in (None, 'No')),
-            'entries_anonymous': sum(1 for e in api_entries if e['auth'] in (None, 'No')),
+            # Distinguish three groups explicitly (null is never anonymous):
+            #   authentication required: a recognized auth value other than "No"
+            #   explicitly anonymous:    auth == "No"
+            #   unknown:                 auth == null (e.g. APILayer featured rows)
+            'entries_authentication_required': sum(1 for e in api_entries if e['auth'] not in (None, 'No')),
+            'entries_explicitly_anonymous': sum(1 for e in api_entries if e['auth'] == 'No'),
+            'entries_unknown_auth': sum(1 for e in api_entries if e['auth'] is None),
             'https_yes': sum(1 for e in api_entries if e['https'] == 'Yes'),
             'https_no': sum(1 for e in api_entries if e['https'] == 'No'),
             'cors_yes': sum(1 for e in api_entries if e['cors'] == 'Yes'),
@@ -381,8 +386,9 @@ def main():
         },
         'mcp': {
             'total_listed_entries': len(mcp_entries),
-            'entries_with_auth': sum(1 for e in mcp_entries if e['auth'] not in (None, 'No')),
-            'entries_anonymous': sum(1 for e in mcp_entries if e['auth'] in (None, 'No')),
+            'entries_authentication_required': sum(1 for e in mcp_entries if e['auth'] not in (None, 'No')),
+            'entries_explicitly_anonymous': sum(1 for e in mcp_entries if e['auth'] == 'No'),
+            'entries_unknown_auth': sum(1 for e in mcp_entries if e['auth'] is None),
             'transports': sorted({t.strip() for e in mcp_entries for t in e['transport'].split(',')}),
             'transport_values': sorted({e['transport'] for e in mcp_entries}),
         },

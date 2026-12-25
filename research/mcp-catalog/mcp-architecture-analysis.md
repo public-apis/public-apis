@@ -30,8 +30,9 @@ MCP entries and REST API entries are different shapes:
 |---|---|
 | Total MCP entries | 106 |
 | Unique names | 106 |
-| Auth required | 47 of 106 (27 apiKey + 20 OAuth) |
-| Auth anonymous | 59 of 106 |
+| Authentication required | 47 of 106 (27 apiKey + 20 OAuth) |
+| Explicitly anonymous (auth == "No") | 59 of 106 |
+| Unknown (auth == null) | 0 of 106 |
 | stdio transport | 11 (12%) |
 | HTTP transport | 69 (65%) |
 | stdio + HTTP | 26 (24%) |
