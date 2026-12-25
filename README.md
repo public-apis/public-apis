@@ -751,6 +751,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Slay Money](https://www.slay.money/api) | Polymarket and Hyperliquid HIP-4 prediction markets: search, quotes across both books, trading | `apiKey` | Yes | Yes |
 | [SoChain](https://sochain.com/docs) | Bitcoin, Litecoin, Dogecoin and Zcash addresses, transactions, blocks and fees | No | Yes | Yes |
 | [SODAX](https://docs.sodax.com/developers/http-api) | Cross-network swap quotes and intents across 20+ networks, plus token, price and intent data | `apiKey` | Yes | Yes |
+| [Solana Fast Swap](https://web-rosy-five-czezijxz7z.vercel.app/api.html) | Solana token prices, best-route swap quotes and ready-to-sign swap transactions | No | Yes | Yes |
 | [Solana JSON RPC](https://docs.solana.com/developing/clients/jsonrpc-api) | Provides various endpoints to interact with the Solana Blockchain | No | Yes | Unknown |
 | [SoloLuck](https://sololuck.io/api) | Bitcoin solo mining pool stats, per-address miner stats and an open dataset of solo-mined blocks | No | Yes | Yes |
 | [Strata Solana Token Safety](https://strataagent.pythonanywhere.com/tools/token-check) | Mint and freeze authority, top-10 holder share and a 0-100 safety score for any Solana token | No | Yes | Yes |
