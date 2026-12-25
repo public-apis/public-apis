@@ -1,5 +1,13 @@
-certifi==2021.10.8
-charset-normalizer==2.0.10
-idna==3.3
-requests>=2.32.4
-urllib3==1.26.8
+# Pinned dependencies for the upstream validate package
+# (scripts/validate/format.py, scripts/validate/links.py, scripts/tests/).
+#
+# Mirrors the validated dependency set of the QA venv exactly. Do not mix
+# loose ranges with other unrelated tooling. Research tooling
+# (research/scripts/) additionally requires jsonschema==4.26.0 — see
+# research/arena-integration/public-apis-runtime-bundle.schema.json.
+
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+requests==2.34.2
+urllib3==2.8.1
