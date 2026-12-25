@@ -210,11 +210,11 @@ Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 du
 |---|---|---|
 | `42da63c` | research: fix data-integrity defects — normalize backticked https/cors fields | extractor fix + regenerated data + audit tool |
 | `524428d` | research: documentation reconciliation + quality audit report (QA reconciliation) | docs corrections, MCP reconciliation, Arena.ai claim reframing, progress reconciliation, quality-audit-report.md |
+| `429b79c` | research: finalize quality-audit report with verified push status | push-status verification note |
 
 **Push status (verified by `git ls-remote` after push):**
-`origin/arena/d62caac2-public-apis` now at `524428d` — the session branch was
-pushed after the two QA commits; local and remote are in sync
-(`git rev-list --left-right --count` → `0 0`).
+`origin/arena/d62caac2-public-apis` now at `429b79c` — the session branch was
+pushed after the QA commits; local and remote are in sync.
 
 ---
 
