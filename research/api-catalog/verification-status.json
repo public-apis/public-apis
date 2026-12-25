@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T15:21:49.341784+00:00",
+  "source": "README.md",
+  "methodology": {
+    "verification_date": "2026-12-25",
+    "note": "Catalog entries are listed in the upstream README; none have been personally verified for liveness by this research process. Status values below reflect structural parsing only.",
+    "verification_method": "Structural parse of README.md (no network calls)"
+  },
+  "api": {
+    "total_listed_entries": 2813,
+    "unique_names": 2786,
+    "duplicate_named_entries": 27,
+    "categories_indexed": 51,
+    "api_layer_featured_entries": 11,
+    "entries_authentication_required": 1418,
+    "entries_explicitly_anonymous": 1384,
+    "entries_unknown_auth": 11,
+    "https_yes": 2714,
+    "https_no": 88,
+    "cors_yes": 1311,
+    "cors_no": 409,
+    "cors_unknown": 1082
+  },
+  "mcp": {
+    "total_listed_entries": 106,
+    "entries_authentication_required": 47,
+    "entries_explicitly_anonymous": 59,
+    "entries_unknown_auth": 0,
+    "transports": [
+      "HTTP",
+      "stdio"
+    ],
+    "transport_values": [
+      "HTTP",
+      "stdio",
+      "stdio, HTTP"
+    ]
+  }
+}

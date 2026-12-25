@@ -1,0 +1,182 @@
+{
+  "mission": "BQP-PUBLIC-API-INTEGRATION-READINESS-AND-REPOSITORY-HARDENING-001",
+  "repository": "MrSalimzadeh/public-apis",
+  "branch": "arena/d62caac2-public-apis",
+  "baseline_start_sha": "26605f70d43d835fa981527fae61d0c1a09ae2e5",
+  "generated_at": "2026-12-25",
+  "status": "committed-locally, no push",
+  "changes": [
+    {
+      "path": "scripts/validate/format.py",
+      "kind": "modified",
+      "lines": "672 (was 277)",
+      "summary": "Section-aware rewrite. Parses README into typed sections (intro/featured APILayer/mcp/index/category/other); per-section row validators (standard 5-col, MCP 5-col w/ transport+install, APILayer 3-col); separator rows skipped everywhere; header rows skipped; alphabetical/min-entries/index-membership checks scoped to standard categories only; 13 APILayer/MCP false-positive checks eliminated. Public API preserved for 31 upstream unit tests.",
+      "rationale": "A-01: upstream validator mis-parsed two of three tables, producing 100s of false errors on the current tree."
+    },
+    {
+      "path": "scripts/validate/links.py",
+      "kind": "modified",
+      "lines": "540 (was 274)",
+      "summary": "Adds section-aware offline duplicate-link analyzer: normalize_url (documented rules — case, default ports, trailing slash, fragments, query preserved), parse_readme_title_links (every section), classify_duplicates (same-section → error; landing-page sprawl (3+) → error; dual-listing → warning), report_duplicate_findings (line-numbered), check_if_file_has_duplicate_links, start_offline_duplicate_checker. Legacy entry points preserved unchanged.",
+      "rationale": "A-02: upstream duplicate gate was blind to the APILayer section (Index-relative start) and reported raw unclassified duplicate URLs."
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "kind": "modified",
+      "lines": "13 (was 5)",
+      "summary": "Pinned to validated versions: requests==2.34.2, certifi==2026.11.20, charset-normalizer==3.5.3, idna==3.22, urllib3==2.8.1. Loose requests>=2.32.4 range removed.",
+      "rationale": "B / F: stale pins (certifi 2021.10.8, urllib3 1.26.8) conflict with a modern requests range. No jsonschema here — the validator package does not import it; jsonschema==4.26.0 is pinned in CI for research jobs."
+    },
+    {
+      "path": ".github/workflows/research_branch.yml",
+      "kind": "added",
+      "lines": "117",
+      "summary": "Branch-scoped CI: push to arena/d62caac2-public-apis + PR to same branch/master (path-scoped). Permissions: contents:read. Jobs: unittest (74 tests), runtime-bundle (determinism --check, 53-check validator, 7/7 schema tests, audit), catalog-structure (independent extraction vs committed inventory), readme-static-checks (format.py + links.py --only_duplicate_links_checker). Dependencies pinned; Python 3.12; least privilege; no secrets.",
+      "rationale": "A-03 + B + F: upstream CI was master-only and unvalidated."
+    },
+    {
+      "path": "scripts/tests/test_validate_format_sections.py",
+      "kind": "added",
+      "lines": "344",
+      "summary": "27 regression tests: section parsing, separator-row detection, MCP-row validation (valid/bad transport/bare transport/install cell), APILayer-row validation (3-column, missing-column, index-exemption), standard-row checks (alphabetical, index membership, min entries, title suffix, desc length, desc capitalization, backticked auth, invalid HTTPS, invalid CORS, separator-row non-flag).",
+      "rationale": "A-01: pin the section-aware behaviour against regression."
+    },
+    {
+      "path": "scripts/tests/test_validate_links_sections.py",
+      "kind": "added",
+      "lines": "180",
+      "summary": "16 regression tests: URL normalization (scheme/host case, default-port strip, non-default port preserved, trailing slash, fragment, query string, empty), title-link parsing across sections, duplicate classification (same-section → error, landing-page sprawl → error, dual-listing → warning, distinct URLs ignored), report output, file-level check.",
+      "rationale": "A-02: pin the duplicate classifier against regression."
+    },
+    {
+      "path": "research/integration-readiness/integration-readiness-report.md",
+      "kind": "added",
+      "summary": "Master report: mission status, exact repo/branch/SHAs, workstream map, headline results, known limitation.",
+      "rationale": "Deliverable 1 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/repository-hardening-report.md",
+      "kind": "added",
+      "summary": "CI + pins + trust boundary + provenance invariants.",
+      "rationale": "Deliverable 2 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/validator-improvements-report.md",
+      "kind": "added",
+      "summary": "A-01 / A-02 root causes and fixes with before/after evidence.",
+      "rationale": "Deliverable 3 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/tooling-and-reproducibility-report.md",
+      "kind": "added",
+      "summary": "Determinism, exit-code contract, test coverage of the research tooling.",
+      "rationale": "Deliverable 4 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/runtime-contract-compatibility-report.md",
+      "kind": "added",
+      "summary": "Schema v2.0.0 + Draft 2020-12 unchanged; verification evidence; compatibility guarantees; example invariants.",
+      "rationale": "Deliverable 5 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/api-execution-readiness-model.md",
+      "kind": "added",
+      "summary": "Catalog/documented/executable layer distinction; 0 executable records; honest auth semantics; no invented endpoints.",
+      "rationale": "Deliverable 6 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/mcp-security-and-trust-model.md",
+      "kind": "added",
+      "summary": "Claimed vs verified transports; stdio/Streamable HTTP/SSE taxonomy; install metadata trust; 0 executable MCP servers.",
+      "rationale": "Deliverable 7 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/security-and-provenance-improvements.md",
+      "kind": "added",
+      "summary": "Secret scan (no credentials), provenance (source-id/line/checksum), CI hardening, trust boundary.",
+      "rationale": "Deliverable 8 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/battleground-quantum-prime-integration-matrix.md",
+      "kind": "added",
+      "summary": "BQP integration model: offline, versioned, stable IDs; responsibility boundary; explicit non-goals (app not modified).",
+      "rationale": "Deliverable 9 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/testing-and-validation-report.md",
+      "kind": "added",
+      "summary": "Test inventory, determinism, secret scan, schema validation, baseline vs new.",
+      "rationale": "Deliverable 10 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/remaining-gaps-and-next-missions.md",
+      "kind": "added",
+      "summary": "Known data debt, findings not closed, deferred work.",
+      "rationale": "Deliverable 11 (mission requirement)."
+    },
+    {
+      "path": "research/integration-readiness/change-manifest.json",
+      "kind": "added",
+      "summary": "This file.",
+      "rationale": "Deliverable 12 (mission requirement)."
+    }
+  ],
+  "historical_mission_2_tests": {
+    "_note": "Mission 2 (historical) — recorded at 4aede59c (BQP-PUBLIC-API-INTEGRATION-READINESS-AND-REPOSITORY-HARDENING-001). These values describe Mission 2 only and are superseded by mission_3_current_state below; they are preserved verbatim, not silently overwritten.",
+    "unit_tests_before": 31,
+    "unit_tests_after": 74,
+    "runtime_bundle_determinism_runs": 3,
+    "runtime_bundle_checks": "53/53",
+    "schema_tests": "7/7",
+    "audit_tally": "PASS=52 WARN=3 FAIL=0",
+    "format_validator_current_readme": "exit 1 (67 genuine findings)",
+    "duplicate_link_checker_current_readme": "exit 1 (3 genuine duplicate-link groups)"
+  },
+  "mission_3_current_state": {
+    "_note": "Mission 3 (current) — post-remediation state of HEAD 27298f0405f86f2c72da45ef1e3827e1f57f4a5a (BQP-PUBLIC-API-MISSION-3-AUDIT-REMEDIATION-001). All values independently verified; source of truth for current state. See research/integration-readiness/testing-and-validation-report.md (2026-12-25 remediation note) for the same values.",
+    "unit_tests_passed": 87,
+    "format_validator_findings": 72,
+    "format_validator_breakdown": {
+      "alphabetical": 30,
+      "apilayer": 13,
+      "standard": 24,
+      "extra_column": 5
+    },
+    "duplicate_link_validator": {
+      "error_groups": 3,
+      "warnings": 19,
+      "exit_code": 1
+    },
+    "runtime_bundle_checks": "53/53",
+    "schema_tests": "7/7",
+    "research_audit": "PASS=52 WARN=3 FAIL=0",
+    "bundle_determinism": "PASS",
+    "runtime_bundle_checksum": "a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29"
+  },
+  "not_modified": [
+    "README.md",
+    "research/api-catalog/**",
+    "research/mcp-catalog/**",
+    "research/arena-integration/public-apis-runtime-bundle.schema.json",
+    "research/arena-integration/public-apis-runtime-bundle.json",
+    "research/arena-integration/runtime-bundle-examples.json",
+    "research/arena-integration/*.md",
+    "research/arena-integration/*.json",
+    ".github/workflows/test_of_push_and_pull.yml",
+    ".github/workflows/test_of_validate_package.yml",
+    ".github/workflows/validate_links.yml",
+    "scripts/github_pull_request.sh",
+    "scripts/tests/test_validate_format.py",
+    "scripts/tests/test_validate_links.py",
+    "scripts/tests/__init__.py"
+  ],
+  "notes": [
+    "No entry was deleted, rewritten, sorted, or masked in the README.",
+    "No bundle/schema/example data was regenerated or rewritten.",
+    "No upstream workflows were modified.",
+    "No PR was opened. No push. No secrets were used.",
+    "The final local commit SHA is in `git log` on branch arena/d62caac2-public-apis at mission end; this file cannot store it stably because it is part of the commit it records.",
+    "Mission 3 remediation added a clearly labeled mission_3_current_state section (2026-12-25); historical Mission 2 results preserved verbatim under historical_mission_2_tests. Current values are independently verified; see testing-and-validation-report.md."
+  ],
+  "final_commit_sha": null
+}

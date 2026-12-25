@@ -1,0 +1,57 @@
+
+========================================================================
+  [✓] authoritative schema is valid Draft 2020-12 — jsonschema 4.26.0
+  [✓] runtime bundle validates against schema (Draft 2020-12) — 0 errors
+  [✓] API catalog_ids unique — 2813 records, 2813 unique
+  [✓] MCP catalog_ids unique — 106 records, 106 unique
+  [✓] category_ids unique — 52 categories, 52 unique
+  [✓] category slugs unique
+  [✓] catalog_ids distinct across namespaces (api vs mcp)
+  [✓] API category references resolve — all resolve
+  [✓] MCP category references resolve (or are null) — all null or resolve
+  [✓] no orphaned categories — all referenced
+  [✓] entry_count == len(apis) + len(mcp_servers) — 2919 vs 2919
+  [✓] statistics.totals.records == entry_count — 2919 vs 2919
+  [✓] statistics.totals.api == len(apis)
+  [✓] statistics.totals.mcp == len(mcp_servers)
+  [✓] statistics.totals.categories == len(categories)
+  [✓] statistics.api.total == len(apis)
+  [✓] statistics.mcp.total == len(mcp_servers)
+  [✓] statistics.api.auth_class parity — claim {'required': 1418, 'explicitly_anonymous': 1384, 'unknown': 11} vs actual {'required': 1418, 'explicitly_anonymous': 1384, 'unknown': 11}
+  [✓] statistics.api.execution_readiness parity — claim {'catalog_only': 2802, 'anonymous_executable': 0, 'api_key_executable': 0, 'oauth_executable': 0, 'unknown_hold': 11} vs actual {'catalog_only': 2802, 'anonymous_executable': 0, 'api_key_executable': 0, 'oauth_executable': 0, 'unknown_hold': 11}
+  [✓] statistics.api.endpoint_spec_availability parity — claim {'none': 0, 'link_only': 2813, 'verified_definition': 0} vs actual {'none': 0, 'link_only': 2813, 'verified_definition': 0}
+  [✓] statistics.api.supports_https parity — claim {'true': 2714, 'false': 88, 'null': 11} vs actual {'true': 2714, 'false': 88, 'null': 11}
+  [✓] statistics.api.cors parity — claim {'Yes': 1311, 'No': 409, 'Unknown': 1082, 'null': 11} vs actual {'Yes': 1311, 'No': 409, 'Unknown': 1082, 'null': 11}
+  [✓] statistics.api.standard/apilayer parity — 2802/11 vs 2802/11
+  [✓] statistics.mcp.claimed_transports parity — claim {'stdio': 37, 'streamable_http': 0, 'sse_legacy': 0, 'http_rest': 0, 'unknown': 95} vs actual {'stdio': 37, 'streamable_http': 0, 'sse_legacy': 0, 'http_rest': 0, 'unknown': 95}
+  [✓] generated_at is a valid ISO 8601 timestamp — 2026-12-25T16:49:16.547828Z
+  [✓] source.snapshot_date is a valid date — 2026-12-25
+  [✓] verified_at is null everywhere (no record is live-verified) — 0 non-null verified_at
+  [✓] API docs_url values are valid http(s) URLs — 2813 valid
+  [✓] API source_url values are valid http(s) URLs
+  [✓] MCP source_url values are valid http(s) URLs
+  [✓] MCP homepage_url (source-listed URL) values are valid http(s) URLs — 106 valid
+  [✓] MCP install_urls are valid http(s) URLs — all valid
+  [✓] auth_class ↔ auth_mechanism consistent in both kinds — all consistent
+  [✓] null auth is NEVER counted/classified as anonymous — 0 misclassified
+  [✓] auth_template is null everywhere (no credential placement documented) — 0 non-null
+  [✓] no record is marked executable (no verified endpoints exist) — 0 executable (e.g. [])
+  [✓] unknown_hold used only for unknown auth — 0
+  [✓] catalog_only only for explicitly_anonymous/required auth — 0
+  [✓] no endpoint_definition is fabricated — 0 non-null
+  [✓] no api_url / homepage_url is fabricated — 0 non-null
+  [✓] verified_definition only when endpoint_definition exists
+  [✓] no executable readiness without verified_definition endpoint — 0
+  [✓] no transports are verified (nothing is live-tested) — 0
+  [✓] no record claims streamable_http (source never evidences it) — 0
+  [✓] no record claims http_rest (REST is never equated to MCP HTTP) — 0
+  [✓] MCP claimed transports match source label mapping (stdio claim present) — stdio claimed=37
+  [✓] MCP claimed transports: 95 unknown (HTTP source labels, not verified) — unknown claimed=95
+  [✓] no MCP tools are invented (tools_known empty everywhere) — 0 non-empty
+  [✓] MCP records are source-listed in the MCP section (mcp_compatible=true as source claim)
+  [✓] MCP HTTP-label records classified unknown transport — 69 of 69 raw-HTTP-label records
+  [✓] bundle checksum correctness (independently recomputed) — rec=a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29 vs claim=a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29
+  [✓] no secret values in the bundle or examples — clean
+  [✓] examples file references real, correctly-classified records — 16 examples all resolve
+========================================================================
+Tally: 53 passed, 0 failed out of 53 checks

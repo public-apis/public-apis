@@ -1,0 +1,60 @@
+==============================================================================
+Arena.ai Research Data Audit — ARENA-PUBLIC-API-QA-RECONCILIATION-001
+==============================================================================
+  [✓] API: api-inventory.json parses as JSON
+  [✓] API: top-level structure (required keys present)
+  [✓] API: counts.total_entries == len(entries)
+  [✓] API: APILayer featured count matches actual rows
+  [✓] API: category count matches README ### sections
+  [✓] API: counts.main_categories matches inventory
+  [✓] API: total record count == expected (2,813)
+  [✓] API: APILayer featured count == 11
+  [✓] API: unique names == expected (2,786)
+  [✓] API: counts.unique_names == actual unique names
+  [✓] API: id uniqueness
+  [⚠] API: name uniqueness (named duplicates) — 27 duplicate-named entries, e.g. ['IPstack', 'Marketstack', 'Weatherstack']
+  [⚠] API: url uniqueness (duplicate URLs) — 8 duplicate URLs, e.g. ['https://ipstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers', 'https://marketstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers', 'https://weatherstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers']
+  [✓] API: required field "id" is non-empty
+  [✓] API: required field "name" is non-empty
+  [✓] API: required field "url" is non-empty
+  [✓] API: required field "description" is non-empty
+  [✓] API: required field "section" is non-empty
+  [✓] API: required field "category" is non-empty
+  [✓] API: null auth/https/cors only on APILayer featured rows
+  [✓] API: auth values within documented enum
+  [✓] API: https values within documented enum
+  [✓] API: cors values within documented enum
+  [✓] API: no backticks / stray whitespace in enum fields
+  [✓] API: every URL has an http/https scheme
+  [✓] API: every entry has a valid line number
+  [✓] API: top-level JSON Schema validity (Draft 2020-12)
+  [✓] API: API record JSON Schema validity (Draft 2020-12)
+  [✓] API: JSON vs CSV — same row count
+  [✓] API: JSON vs CSV — same id set
+  [✓] API: JSON vs CSV — all fields match
+  [✓] API: auth group separation exhaustive
+  [✓] API: verification-status.json matches computed stats
+  [✓] API: anonymous vs unknown auth separation (null never anonymous)
+  [✓] MCP: mcp-inventory.json parses as JSON
+  [✓] MCP: count field == len(entries)
+  [✓] MCP: total record count == 106
+  [✓] MCP: auth group separation exhaustive
+  [✓] MCP: anonymous vs unknown auth counts match (required 47 / anon 59 / unknown 0)
+  [✓] MCP: id uniqueness
+  [✓] MCP: name uniqueness
+  [✓] MCP: url uniqueness
+  [✓] MCP: required field "id" is non-empty
+  [✓] MCP: required field "name" is non-empty
+  [✓] MCP: required field "url" is non-empty
+  [✓] MCP: required field "description" is non-empty
+  [✓] MCP: required field "auth" is non-empty
+  [✓] MCP: required field "transport" is non-empty
+  [✓] MCP: auth values within documented enum
+  [✓] MCP: transport values within documented enum (stdio, HTTP, stdio, HTTP)
+  [⚠] MCP: install-link coverage — 14 of 106 entries have no install link (expected; not a defect): ['BlockVectra', 'CoworkingView', 'Data and APIs', 'European Financial Data', 'Filesystem', 'Git']
+  [✓] MCP: install URLs use http/https scheme
+  [✓] MCP: JSON vs CSV — same row count
+  [✓] MCP: JSON vs CSV — same id set
+  [✓] MCP: JSON vs CSV — all fields match
+==============================================================================
+Tally: PASS=52 WARN=3 FAIL=0

@@ -1,0 +1,558 @@
+{
+  "mission": "BQP-PUBLIC-API-MISSION-4-PRODUCTION-READINESS-001",
+  "remediation_id": "BQP-PUBLIC-API-MISSION-4-REMEDIATION-001",
+  "schema_version": "2.0.0",
+  "analysis_version": "2.0.0",
+  "report_type": "mission-4-intelligence-and-quality-analysis",
+  "evidence_policy": {
+    "no_network_calls": true,
+    "no_source_mutation": true,
+    "execution_verified_claimed": false,
+    "candidate_labels_are_not_verified": true
+  },
+  "canonicalization_policy": {
+    "name": "query-preserved canonicalization (analyzer policy, v1.1.0)",
+    "mirrors": "scripts/validate/links.py::normalize_url",
+    "rules": [
+      "lowercase scheme and host (hostname form, case-insensitive)",
+      "strip leading www. (documented analyzer-only difference from normalize_url)",
+      "strip default ports (http:80, https:443)",
+      "strip trailing slashes from path (path case preserved)",
+      "PRESERVE query parameters (meaningful distinctions; utm_* NOT stripped)",
+      "strip fragments",
+      "strict: missing/empty scheme or netloc → None (never auto-prefixed, never fabricated)"
+    ]
+  },
+  "evidence_states": {
+    "api": {
+      "source_listed": 2813,
+      "documented": 2802,
+      "structurally_validated": 2813,
+      "externally_verified": 0,
+      "execution_verified": 0,
+      "unknown": 11,
+      "deprecated": 0,
+      "unavailable": 0
+    },
+    "mcp": {
+      "source_listed": 106,
+      "documented": 92,
+      "structurally_validated": 106,
+      "externally_verified": 0,
+      "execution_verified": 0,
+      "unknown": 106,
+      "deprecated": 0,
+      "unavailable": 0
+    }
+  },
+  "api": {
+    "total": 2813,
+    "readiness_distribution": {
+      "4": 1384,
+      "5": 1267,
+      "6": 151,
+      "8": 11
+    },
+    "quality_score_summary": {
+      "methodology_version": "catalog-quality-methodology-v1.1.0",
+      "score_min": 62,
+      "score_max": 100,
+      "score_mean": 97.51,
+      "score_distribution": {
+        "60": 11,
+        "80": 81,
+        "90": 1070,
+        "100": 1651
+      },
+      "below_70": 11,
+      "below_60": 0,
+      "note": "Metadata/evidence completeness only — never a security, trust, or safety rating."
+    },
+    "duplicate_docs_url_count": 14,
+    "duplicate_docs_url_extra_records": 17,
+    "duplicate_name_count": 27,
+    "records_with_missing_provenance": 0,
+    "records_with_malformed_definition": 0,
+    "records_with_contradictions": 0
+  },
+  "mcp": {
+    "total": 106,
+    "claimed_transport_distribution": {
+      "unknown": 95,
+      "stdio": 37
+    },
+    "verified_transport_distribution": {},
+    "transport_trust_distribution": {
+      "untrusted-claimed": 106
+    },
+    "install_urls_present": 92,
+    "install_urls_absent": 14,
+    "mcp_compatible_claimed_true": 106,
+    "verified_compatibility_true": 0,
+    "transport_trust_unverified_claimed": 106,
+    "mcp_with_invalid_transports": 0,
+    "network_exposure_distribution": {
+      "claimed_unspecified": 95,
+      "none_claimed": 11
+    },
+    "credential_exposure_distribution": {
+      "no_credentials_required": 59,
+      "requires_credentials": 47
+    }
+  },
+  "findings": [
+    {
+      "id": "M4-API-DUP-URL-01",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://api.nasa.gov",
+      "names": [
+        "NASA",
+        "NASA InSight"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-02",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "5 records share canonical docs_url: https://apilayer.com/developers/suite",
+      "names": [
+        "Checkiday - National Holiday",
+        "Smart Image Enhancement",
+        "Bank Data",
+        "Tax Data",
+        "Image Upload"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-03",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://exchangerate.host?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Exchangerate Host",
+        "Exchangerate.host"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-04",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://fixer.io?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Fixer",
+        "Fixer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-05",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://github.com/lukePeavey/quotable",
+      "names": [
+        "Quotable",
+        "Quotable Quotes"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-06",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://ipstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "IPstack",
+        "IPstack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-07",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://isitdownstatus.com",
+      "names": [
+        "DownStatus",
+        "isitdownstatus"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-08",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://mailboxlayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Mailboxlayer",
+        "mailboxlayer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-09",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://marketstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Marketstack",
+        "Marketstack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-10",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://numverify.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Numverify",
+        "Numverify"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-11",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://open-meteo.com",
+      "names": [
+        "Open-Meteo",
+        "Open-Meteo"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-12",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://screenshotlayer.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Screenshotlayer",
+        "Screenshotlayer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-13",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://tastedive.com/read/api",
+      "names": [
+        "TasteDive",
+        "TasteDive"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-URL-14",
+      "severity": "medium",
+      "kind": "duplicate_docs_url",
+      "evidence": "2 records share canonical docs_url: https://weatherstack.com?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+      "names": [
+        "Weatherstack",
+        "Weatherstack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-01",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: AnswerLine",
+      "catalog_ids": [
+        "api-0526-answerline",
+        "api-1735-answerline"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-02",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Cat Facts",
+      "catalog_ids": [
+        "api-0014-cat-facts",
+        "api-0015-cat-facts"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-03",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Cloudmersive Validate",
+      "catalog_ids": [
+        "api-0902-cloudmersive-validate",
+        "api-2047-cloudmersive-validate"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-04",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Covid-19",
+      "catalog_ids": [
+        "api-1623-covid-19",
+        "api-1624-covid-19"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-05",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Dog Facts",
+      "catalog_ids": [
+        "api-0017-dog-facts",
+        "api-0018-dog-facts"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-06",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Filestack",
+      "catalog_ids": [
+        "api-0008-filestack",
+        "api-0307-filestack"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-07",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Fixer",
+      "catalog_ids": [
+        "api-0005-fixer",
+        "api-0459-fixer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-08",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Helium",
+      "catalog_ids": [
+        "api-0140-helium",
+        "api-1076-helium"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-09",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: IPstack",
+      "catalog_ids": [
+        "api-0001-ipstack",
+        "api-1334-ipstack-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-10",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: JSONPlaceholder",
+      "catalog_ids": [
+        "api-0644-jsonplaceholder",
+        "api-2474-jsonplaceholder"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-11",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: JokeAPI",
+      "catalog_ids": [
+        "api-0961-jokeapi",
+        "api-1260-jokeapi"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-12",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Mapbox",
+      "catalog_ids": [
+        "api-1411-mapbox",
+        "api-2525-mapbox"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-13",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Marketstack",
+      "catalog_ids": [
+        "api-0002-marketstack",
+        "api-1018-marketstack-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-14",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Non-Working Days",
+      "catalog_ids": [
+        "api-0291-non-working-days",
+        "api-0292-non-working-days"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-15",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Numverify",
+      "catalog_ids": [
+        "api-0004-numverify",
+        "api-2046-numverify"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-16",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Open Government, Mexico",
+      "catalog_ids": [
+        "api-1561-open-government-mexico",
+        "api-1562-open-government-mexico"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-17",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Open-Meteo",
+      "catalog_ids": [
+        "api-0991-open-meteo",
+        "api-2791-open-meteo-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-18",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: QR code",
+      "catalog_ids": [
+        "api-0697-qr-code",
+        "api-0698-qr-code"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-19",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: SWAPI",
+      "catalog_ids": [
+        "api-2736-swapi",
+        "api-2737-swapi"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-20",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Screenshotlayer",
+      "catalog_ids": [
+        "api-0009-screenshotlayer",
+        "api-2057-screenshotlayer"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-21",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: SpaceX",
+      "catalog_ids": [
+        "api-2159-spacex",
+        "api-2160-spacex"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-22",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Steam",
+      "catalog_ids": [
+        "api-1309-steam",
+        "api-1310-steam"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-23",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: TasteDive",
+      "catalog_ids": [
+        "api-0969-tastedive",
+        "api-1845-tastedive-2"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-24",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Transport for Switzerland",
+      "catalog_ids": [
+        "api-2626-transport-for-switzerland",
+        "api-2627-transport-for-switzerland"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-25",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Transport for The Netherlands",
+      "catalog_ids": [
+        "api-2628-transport-for-the-netherlands",
+        "api-2629-transport-for-the-netherlands"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-26",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: URLhaus",
+      "catalog_ids": [
+        "api-0076-urlhaus",
+        "api-2247-urlhaus"
+      ]
+    },
+    {
+      "id": "M4-API-DUP-NAME-27",
+      "severity": "low",
+      "kind": "duplicate_name",
+      "evidence": "2 records share name: Weatherstack",
+      "catalog_ids": [
+        "api-0003-weatherstack",
+        "api-2763-weatherstack-2"
+      ]
+    },
+    {
+      "id": "M4-MCP-NO-INSTALL",
+      "severity": "medium",
+      "kind": "install_metadata_gap",
+      "evidence": "14 MCP records have no install URL (expected by the source; not a defect)",
+      "catalog_ids": [
+        "mcp-0009-blockvectra",
+        "mcp-0020-coworkingview",
+        "mcp-0023-data-and-apis",
+        "mcp-0030-european-financial-data",
+        "mcp-0031-filesystem",
+        "mcp-0036-git",
+        "mcp-0041-igaming-tools",
+        "mcp-0043-indiainsurances",
+        "mcp-0050-kuro",
+        "mcp-0062-openapps",
+        "mcp-0070-qrlanza",
+        "mcp-0071-realmarket",
+        "mcp-0074-requstory",
+        "mcp-0096-twinbay"
+      ]
+    }
+  ],
+  "summary": {
+    "api_total": 2813,
+    "mcp_total": 106,
+    "api_readiness_distribution": {
+      "4": 1384,
+      "5": 1267,
+      "6": 151,
+      "8": 11
+    },
+    "mcp_transport_trust_distribution": {
+      "untrusted-claimed": 106
+    },
+    "duplicate_docs_url_groups": 14,
+    "duplicate_docs_url_extra_records": 17,
+    "duplicate_name_groups": 27,
+    "quality_mean": 97.51,
+    "findings_total": 42
+  }
+}

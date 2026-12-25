@@ -1,0 +1,133 @@
+name: "Research branch validation"
+
+# Branch-level CI for the research branch (arena/d62caac2-public-apis).
+#
+# Scope:
+#   - unit tests for the upstream validator package (scripts/tests/)
+#   - research runtime bundle: deterministic reproduction + 53-check validator
+#     + schema validation + structural audit
+#   - research catalog structure: README extraction consistent with committed
+#     inventories
+#   - README static checks: format validator (section-aware) and offline
+#     duplicate-link checker, run as honest gates on the repository state
+#
+# The README static checks are intentionally hard gates. When the README
+# accumulates genuine data-quality issues (alphabetical ordering, genuine
+# duplicate links), the check reports them and the job fails — this is the
+# intended, visible behaviour, not hidden. Do NOT remove the gates or add
+# continue-on-error to paper over the data debt. See
+# research/integration-readiness/repository-hardening-report.md.
+#
+# Least privilege: read-only contents access; no secrets; no network beyond
+# pinned PyPI installs.
+
+on:
+  push:
+    branches: [ arena/d62caac2-public-apis ]
+  pull_request:
+    branches: [ arena/d62caac2-public-apis, master ]
+    paths:
+      - 'README.md'
+      - 'scripts/**'
+      - 'research/**'
+      - '.github/workflows/research_branch.yml'
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.12'
+  JSONSCHEMA_VERSION: '4.26.0'
+  REQUESTS_VERSION: '2.34.2'
+
+jobs:
+  unittest:
+    name: 'Unit tests (validate package)'
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.4.0 (full SHA pin)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      # actions/setup-python v5.6.0 (full SHA pin)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned dependencies
+        run: python -m pip install "jsonschema==${{ env.JSONSCHEMA_VERSION }}" "requests==${{ env.REQUESTS_VERSION }}"
+      - name: Run unit tests
+        run: |
+          cd scripts
+          python -m unittest discover tests/ --verbose
+
+  runtime-bundle:
+    name: 'Runtime bundle validation'
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.4.0 (full SHA pin).
+      # fetch-depth: 0 — FULL history. The bundle determinism gate re-resolves
+      # the data-snapshot source commit via git log over the source inventories;
+      # a depth-limited checkout silently substitutes the tip commit and produces
+      # a misleading checksum mismatch. Full history is required so the gate
+      # verifies what it claims: the committed bundle reproduces from the current
+      # source snapshot.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      # actions/setup-python v5.6.0 (full SHA pin)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned dependencies
+        run: python -m pip install "jsonschema==${{ env.JSONSCHEMA_VERSION }}" "requests==${{ env.REQUESTS_VERSION }}"
+      - name: Bundle reproduces from source (determinism gate)
+        run: python3 research/scripts/generate_runtime_bundle.py --check
+      - name: 53-check runtime validator
+        run: python3 research/scripts/validate_runtime_bundle.py
+      - name: Schema validation tests (7/7)
+        run: python3 research/scripts/test_schema_validation.py
+      - name: Structural audit
+        run: python3 research/scripts/audit_research_data.py
+
+  catalog-structure:
+    name: 'Research catalog structure'
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.4.0 (full SHA pin)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      # actions/setup-python v5.6.0 (full SHA pin)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned dependencies
+        run: python -m pip install "jsonschema==${{ env.JSONSCHEMA_VERSION }}" "requests==${{ env.REQUESTS_VERSION }}"
+      - name: Extract catalog from README (independent, read-only)
+        run: |
+          mkdir -p /tmp/catalog-extract
+          cp research/scripts/extract_catalog.py README.md /tmp/catalog-extract/
+          cd /tmp/catalog-extract
+          python3 extract_catalog.py README.md
+      - name: Verify extracted counts match the committed inventory
+        run: |
+          python3 -c "import json; \
+            extracted = json.load(open('/tmp/catalog-extract/research/api-catalog/api-inventory.json')); \
+            committed = json.load(open('research/api-catalog/api-inventory.json')); \
+            assert extracted['counts']['total_entries'] == committed['counts']['total_entries'], f\"API total mismatch: {extracted['counts']['total_entries']} vs {committed['counts']['total_entries']}\"; \
+            assert extracted['counts']['unique_names'] == committed['counts']['unique_names'], f\"unique-name mismatch: {extracted['counts']['unique_names']} vs {committed['counts']['unique_names']}\"; \
+            assert extracted['counts']['apilayer_featured'] == committed['counts']['apilayer_featured'], 'APILayer featured count mismatch'; \
+            print(f\"catalog extraction consistent with committed inventory ({extracted['counts']['total_entries']} entries)\")"
+
+  readme-static-checks:
+    name: 'README static checks (format validator + duplicate-link gate)'
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.4.0 (full SHA pin)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      # actions/setup-python v5.6.0 (full SHA pin)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned dependencies
+        run: python -m pip install "requests==${{ env.REQUESTS_VERSION }}"
+      - name: Format validator (section-aware)
+        run: python scripts/validate/format.py README.md
+      - name: Duplicate-link checker (offline, section-aware)
+        run: python scripts/validate/links.py README.md --only_duplicate_links_checker

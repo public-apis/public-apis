@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "mission": "ARENA-PUBLIC-API-DEEP-INTELLIGENCE-AND-ROOT-CAUSE-AUDIT-001",
+  "generated_at": "2026-12-25T17:35:35Z",
+  "repository": {
+    "name": "MrSalimzadeh/public-apis",
+    "branch": "arena/d62caac2-public-apis",
+    "head_commit": "912c46d6fb4ef50320e2b4a897077e71cd78402e",
+    "base_commit": "48c3fcfbfcac7558b000a2aa9588c491b510220d",
+    "remote_branch_tip": "912c46d6fb4ef50320e2b4a897077e71cd78402e"
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Upstream format validator fails on the current source tree",
+      "description": "scripts/validate/format.py, run against the current README.md, exits 1 with 797 error lines. Errors include 29+ categories reported as non-alphabetical, 46 separator-row errors (':---'), 48 title-syntax errors, 48 'auth value is not enclosed with backticks' errors, 46 MCP rows mis-parsed as 5-column API rows, 13 rows rejected for missing columns in the APILayer section (3-column layout), and 234 segment spacing errors. The validator is therefore not gatekeeping the repository as designed; the push/PR CI step that runs it cannot pass on this state.",
+      "severity": "critical",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/validate/format.py",
+        ".github/workflows/test_of_push_and_pull.yml",
+        "README.md"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "scripts/validate/format.py README.md",
+          "detail": "exit code 1; 797 error lines in /tmp/format-out.txt; error classes incl. alphabetical-order, title-syntax, segment-spacing, MCP separator rows, APILayer 3-column rejections"
+        }
+      ],
+      "method": "Ran the validator on the working tree README.md; counted and classified the output lines.",
+      "impact": "The push/PR CI gate 'Validate Markdown format' would fail on this state; all downstream data-quality claims made by the validator are unverified.",
+      "limitations": "Result is relative to the working tree (912c46d); no upstream CI run is available from this checkout to compare.",
+      "recommended_next_action": "Do not fix format.py silently inside this audit. Escalate to a corrective mission: either extend it to understand the MCP section and the APILayer 3-column section, or scope it to the standard API sections only and add a separate MCP format check.",
+      "verification_status": "local-verified (command run, exit code 1)"
+    },
+    {
+      "id": "F-002",
+      "title": "Offline duplicate-link gate fails on the current source tree",
+      "description": "scripts/validate/links.py --only_duplicate_links_checker exits 1 and reports 6 duplicate link targets: https://isitdownstatus.com (x2), https://apilayer.com/developers/suite (x5), https://tastedive.com/read/api (x2), https://github.com/lukePeavey/quotable (x2), https://api.nasa.gov (x2), https://open-meteo.com (x2). The CI push-gate step cannot pass on this state.",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/validate/links.py",
+        ".github/workflows/test_of_push_and_pull.yml",
+        "README.md"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "scripts/validate/links.py README.md --only_duplicate_links_checker",
+          "detail": "exit code 1; 6 duplicate links listed in /tmp/dup-out.txt"
+        }
+      ],
+      "method": "Ran the offline duplicate-link checker on the working tree (uses stdlib + requests only for import).",
+      "impact": "The push-gate duplicate-link check fails on the current state; CI/release discipline would reject the current tree.",
+      "limitations": "No upstream run is available; local run only.",
+      "recommended_next_action": "Document duplicates; have contributors either remove redundant rows or convert the APILayer suite rows to a distinct link; do not edit README.md in this audit.",
+      "verification_status": "local-verified (command run, exit code 1)"
+    },
+    {
+      "id": "F-003",
+      "title": "Duplicate-link check is blind to the APILayer section (index-relative start)",
+      "description": "links.py find_links_in_file() starts locating content at the '## Index' marker, so URLs in the APILayer APIs section (lines 31-49) are excluded from the duplicate-link check even though they are part of the README. Any duplicate in that section is missed by the offline gate.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/validate/links.py"
+      ],
+      "evidence": [
+        {
+          "type": "code",
+          "location": "scripts/validate/links.py: find_links_in_file",
+          "detail": "index_section = readme.find('## Index'); content = readme[index_section:]"
+        }
+      ],
+      "method": "Code inspection of links.py.",
+      "impact": "APILayer 3-column section (11 rows) and the intro/sponsored section are out of scope for the duplicate check; blind spot.",
+      "limitations": "None; local inspection of the validator.",
+      "recommended_next_action": "Scope the duplicate checker to the full README in a corrective mission.",
+      "verification_status": "code-inspection VERIFIED (static, no execution)"
+    },
+    {
+      "id": "F-004",
+      "title": "MCP section is not understood by the format validator",
+      "description": "format.py treats every '|' line as a 5-column API row: auth in column 2, HTTPS in column 3, CORS in column 4, title/description in columns 0/1. MCP rows have the same column count but semantically different columns (Name | Description | Auth | Transport | Install), so 'stdio'/'HTTP' values are flagged as invalid HTTPS options and install-link cells are flagged as invalid CORS options. The 46 separator rows ('|:---|...') are also matched as entries and produce ':--- is not a valid' errors. MCP entries are structurally validated by format.py, not by a dedicated MCP checker.",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/validate/format.py",
+        "README.md"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "scripts/validate/format.py README.md",
+          "detail": "69 'HTTP is not a valid HTTPS option' errors; 46 ':--- is not a valid' separator errors; 39 '[Glama] ... is not a valid CORS option' errors"
+        }
+      ],
+      "method": "Ran the validator; counted mismatch classes for the MCP table (lines 49-163).",
+      "impact": "The CI gate does not validate MCP entries at all; MCP format becomes unenforceable by the existing tooling.",
+      "limitations": "Local run only.",
+      "recommended_next_action": "Add a dedicated MCP section validator (5-column, transport-aware, install-link-aware) in a corrective mission; do not rewrite format.py silently.",
+      "verification_status": "local-verified (command run)"
+    },
+    {
+      "id": "F-005",
+      "title": "Catalog conflates documentation/spec rows with executable API entries",
+      "description": "88 catalog entries list HTTPS=No. Categories show that most are documentation, spec or portal links rather than callable API endpoints (e.g., Azure DevOps Health -> docs URL, Nexchange -> Docs URL, BCLaws -> civix portal, Dungeons and Dragons -> docs URL, Land Transport Authority -> PDF). The catalog has no notion of 'API vs documentation link' beyond the HTTPS cell, so Arena.ai cannot distinguish callable from non-callable records from the source data.",
+      "severity": "high",
+      "confidence": "STRONGLY_SUPPORTED",
+      "affected_components": [
+        "README.md",
+        "research/api-catalog/api-inventory.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/api-catalog/verification-status.json",
+          "detail": "https_no: 88"
+        },
+        {
+          "type": "sample",
+          "location": "README.md",
+          "detail": "Spot-checked HTTPS=No entries: Azure DevOps Health (docs), Nexchange (docs.apiary.io), BCLaws (portal), Dungeons and Dragons (docs), Land Transport Authority DataMall (PDF), AIS Hub (portal), DTD Geocoding (PDF)"
+        }
+      ],
+      "method": "Structural parse of the inventory + manual spot-check of HTTPS=No rows.",
+      "impact": "Arena.ai should not assume callable HTTP API endpoints for these records; mis-classification risk in an execution context.",
+      "limitations": "Spot-check across categories; full classification of all 88 requires per-entry triage.",
+      "recommended_next_action": "Add a record-type discriminator (callable vs documentation vs portal) in the next data-normalization mission.",
+      "verification_status": "structural (VERIFIED count) + spot-check (STRONGLY_SUPPORTED classification)"
+    },
+    {
+      "id": "F-006",
+      "title": "27 duplicate-named entries with no uniqueness gate",
+      "description": "27 API names appear exactly twice in the inventory: IPstack, Marketstack, Weatherstack, Numverify, Fixer, Filestack, Screenshotlayer, Cat Facts, Dog Facts, URLhaus, Helium, Non-Working Days, AnswerLine, JSONPlaceholder, QR code, Cloudmersive Validate, JokeAPI, TasteDive, Open-Meteo, Steam, Mapbox, Open Government Mexico, Covid-19, SpaceX, Transport for Switzerland, Transport for The Netherlands, SWAPI. format.py and links.py both pass these silently.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/api-catalog/verification-status.json",
+        "README.md"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/api-catalog/api-inventory.json",
+          "detail": "unique_names 2786 vs total_entries 2813 => 27 duplicate names"
+        }
+      ],
+      "method": "Structural parse of duplicate_names in the inventory.",
+      "impact": "The same API appears in two category sections (e.g., IPstack/Marketstack/Weatherstack/Fixer/Filestack are also in the APILayer section; Cat Facts, Dog Facts, etc. re-listed under multiple categories); a runtime consumer cannot deduplicate safely without cross-referencing URLs.",
+      "limitations": "Name match is by raw string; case/punctuation variants are not normalized.",
+      "recommended_next_action": "Add a uniqueness check to the audit tooling and surface the duplicates in the runtime bundle documentation.",
+      "verification_status": "VERIFIED (structural)"
+    },
+    {
+      "id": "F-007",
+      "title": "Exact-URL duplicate groups (8), including a shared APILayer suite link",
+      "description": "8 exact URL groups have duplicates: apilayer.com/developers/suite x5; isitdownstatus.com x2; lukePeavey/quotable x2; tastedive.com/read/api x2; open-meteo.com x2; ipstack.com x2; marketstack.com x2; weatherstack.com x2. The 5 shared APILayer suite links are standard-category rows (Calendar, Documents & Productivity, Finance, Open Data, Open Source Projects) that all point to the same landing page.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "README.md",
+        "research/api-catalog/api-inventory.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/api-catalog/api-inventory.json",
+          "detail": "8 URL groups; the apilayer.com/developers/suite group appears 5x (lines 564, 1237, 1416, 1519, 2567)"
+        }
+      ],
+      "method": "Structural parse of the inventory URL column + grep of README.md.",
+      "impact": "5 rows pointing to the same landing page indicate copy-paste/documentation drift rather than distinct APIs.",
+      "limitations": "None; local verification.",
+      "recommended_next_action": "Resolve the apilayer.com/developers/suite rows in a corrective mission.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-008",
+      "title": "APILayer featured rows have null auth/https/cors (different section format)",
+      "description": "The 11 APILayer APIs section rows use the 3-column format (API | Description | Call this API, with a Postman button cell). They carry no auth, HTTPS or CORS fields. Treating them as API rows is therefore impossible without invention; the bundle stores them as auth_class=unknown, supports_https=null and execution_readiness=unknown_hold, which is the correct conservative treatment.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "README.md",
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "11 records with auth_class=unknown and supports_https=null"
+        }
+      ],
+      "method": "Structural parse + bundle inspection.",
+      "impact": "Arena.ai must not treat these 11 records as credentials-bearing or executable.",
+      "limitations": "None.",
+      "recommended_next_action": "Keep as unknown-hold; escalate to the APILayer section for curated data in a corrective mission.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-009",
+      "title": "No execution capability is present in the source catalog",
+      "description": "Every API record is link_only/catalog-only: endpoint_spec_availability=link_only (2813/2813), endpoint_definition=null, api_url=null, homepage_url=null, rate_limit=null, license=null, pricing_note=null everywhere; execution_readiness: 2802 catalog_only, 11 unknown_hold, 0 executable. No record carries an endpoint definition, tool list or credential placement document.",
+      "severity": "critical",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/arena-integration/public-apis-runtime-bundle.json",
+        "research/api-catalog/api-inventory.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "statistics.api.endpoint_spec_availability.link_only = 2813; execution_readiness has no executable / api_key_executable / oauth_executable / anonymous_executable counts"
+        }
+      ],
+      "method": "Bundle inspection + recomputed stats.",
+      "impact": "The catalog cannot be used to build or execute call graphs; Arena.ai must treat all records as discovery/reference metadata.",
+      "limitations": "None; structural read of the source data.",
+      "recommended_next_action": "Keep all records in catalog-only readiness; add a verified-execution pipeline only after endpoint definitions and credentials are available from a trusted source.",
+      "verification_status": "VERIFIED (structural)"
+    },
+    {
+      "id": "F-010",
+      "title": "MCP transports are claims only — no verified transports",
+      "description": "Raw transport strings in the MCP table are 'HTTP' (69), 'stdio' (11) and 'stdio, HTTP' (26). Mapped claims are [stdio]=37 and [unknown]=95 (69 HTTP-only + the HTTP part of 26 dual-transport rows), with verified_transports=[] and no Streamable HTTP claim for any of the 106 entries. Transports are never verified by this research process; no tool was launched.",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/mcp-catalog/mcp-inventory.json",
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/mcp-catalog/mcp-inventory.json",
+          "detail": "raw transport strings: HTTP 69, stdio 11, stdio, HTTP 26"
+        },
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "claimed_transports: stdio=37, unknown=95; verified_transports=[] everywhere"
+        }
+      ],
+      "method": "Structural parse + bundle inspection.",
+      "impact": "Any Arena.ai reader must display transport as 'claimed-source', not 'verified'; do not treat 'HTTP' as Streamable HTTP.",
+      "limitations": "Transport claims cannot be verified without launching the MCP servers, which is out of scope and is explicitly not performed.",
+      "recommended_next_action": "In a corrective mission, verify transports only against documented server implementations; otherwise continue to ship claims as unverified.",
+      "verification_status": "VERIFIED (structural; non-executable)"
+    },
+    {
+      "id": "F-011",
+      "title": "MCP install metadata trust is untrusted by design and unverified",
+      "description": "All 106 install entries carry trust_level=untrusted-source-metadata. Install links (Cursor/Glama/MCP Registry/npm/GitHub/Claude etc.) are source-listed, never validated; 14 entries carry no install link at all; 12 install links are npm or Glama or registry-only curators the bundle has not reviewed.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/mcp-catalog/mcp-inventory.json",
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "trust_level=untrusted-source-metadata for all 106 entries; install_urls per entry: 0x14, 1x33, 2x50, 3x8, 4x1"
+        }
+      ],
+      "method": "Bundle inspection + MCP inventory parse.",
+      "impact": "Install metadata must be displayed with an explicit trust label, not treated as authoritative.",
+      "limitations": "None.",
+      "recommended_next_action": "Add a per-install URL review step in any MCP enablement pipeline; treat the 14 link-free entries as install-blocker.",
+      "verification_status": "VERIFIED (structural)"
+    },
+    {
+      "id": "F-012",
+      "title": "No tool list, protocol version or OAuth profile is documented anywhere",
+      "description": "tools_known is empty for all 106 MCP records and all API records. MCP entries do not document protocol version, capabilities, OAuth profile, or tool annotations. The upstream README makes no claim about any of these; the bundle keeps them null/empty rather than fabricating.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/mcp-catalog/mcp-inventory.json",
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "tools_known=[] for all 106 entries; auth_template=null everywhere; no protocol_version / oauth_profile fields"
+        }
+      ],
+      "method": "Bundle inspection.",
+      "impact": "No Arena.ai consumer can call MCP tools today without reading the upstream source or querying the MCP registry.",
+      "limitations": "None.",
+      "recommended_next_action": "Surface as an open item in the MCP integration plan; never infer tools or capabilities.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-013",
+      "title": "Squashed single-commit history hiding every upstream layer",
+      "description": "Master in this checkout is a single squashed commit (48c3fcf, 2026-12-21, Merge pull request #10011 from skalaliya/add-gurbani-soul-hukamnama) with 1 commit total and no ancestors. No tags, no releases, no branches other than master and the session branch. The upstream long history (PR trail, review history, contributors) is not available from this checkout.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        ".git (repository-wide)"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "git log --all --oneline",
+          "detail": "18 commits total (1 master + 17 research); master history = 1 commit; 0 tags (git tag)"
+        }
+      ],
+      "method": "git log + git rev-list",
+      "impact": "Archaeology cannot attribute root causes of historical changes (e.g., the 2026-12-25 backtick fix or the research-phase corrections) beyond the commit list; do not claim upstream review provenance.",
+      "limitations": "Local checkout only; upstream repository history not directly inspectable from this sandbox.",
+      "recommended_next_action": "If upstream history is needed, clone upstream via the sanctioned GitHub host; otherwise accept archaeology limitations.",
+      "verification_status": "VERIFIED (local)"
+    },
+    {
+      "id": "F-014",
+      "title": "Research commits carry identical 2026-12-25 timestamps",
+      "description": "All 17 commits on arena/d62caac2-public-apis were authored on 2026-12-25. No per-phase or per-hunk timeline is recoverable; provenance cannot be distinguished between commits beyond the message text.",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "git history"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "git log --format='%H %ad %s' --date=short master..HEAD",
+          "detail": "all 17 dates = 2026-12-25"
+        }
+      ],
+      "method": "git log",
+      "impact": "Timeline analysis limited to a single day before the mission; no phasing verifiable.",
+      "limitations": "None.",
+      "recommended_next_action": "None; record as a limitation in the final report.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-015",
+      "title": "CI runs only on master — research branch and research artifacts are unvalidated",
+      "description": ".github/workflows/test_of_push_and_pull.yml and test_of_validate_package.yml trigger on push/PR to master only; validate_links.yml runs daily on cron. No workflow runs format.py, links.py duplicate check, the runtime validator, or any research-script check for the arena/d62caac2-public-apis branch or the research/ directory.",
+      "severity": "high",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        ".github/workflows/"
+      ],
+      "evidence": [
+        {
+          "type": "code",
+          "location": ".github/workflows/*.yml",
+          "detail": "on.push.branches=[master] for the two gate workflows; validate_links.yml = workflow_dispatch + cron 0 0 * * *"
+        }
+      ],
+      "method": "Code inspection of the three workflow files.",
+      "impact": "research/ is protected by nothing in CI; regressions can ship silently.",
+      "limitations": "None.",
+      "recommended_next_action": "Add a research-branch CI workflow that runs the validator, tests, and audit scripts; do not change upstream workflows silently.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-016",
+      "title": "Link validator makes sequential, unthrottled outbound requests to all live third-party services",
+      "description": "links.py start_links_working_checker() -> check_if_list_of_links_are_working() -> check_if_link_is_working() makes a plain GET per link with a 25s timeout, a random fake User-Agent, no concurrency, no retry, no backoff, no rate limit, no caching. The daily cron workflow therefore probes every live URL in the README (≈2,800+ URLs). This is the upstream maintenance model; it is by design, but it is fragile and the green result is not proof of availability.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/validate/links.py",
+        ".github/workflows/validate_links.yml"
+      ],
+      "evidence": [
+        {
+          "type": "code",
+          "location": "scripts/validate/links.py",
+          "detail": "requests.get(link, timeout=25, headers={'User-Agent': fake_user_agent(), 'host': host})"
+        }
+      ],
+      "method": "Code inspection.",
+      "impact": "False positives/negatives on third-party services; daily cron load; not a security boundary.",
+      "limitations": "None; local inspection.",
+      "recommended_next_action": "In a corrective mission, add concurrency, retries, and caching; do not operate this by default.",
+      "verification_status": "VERIFIED (static)"
+    },
+    {
+      "id": "F-017",
+      "title": "PR diff validation downloads an attacker-influenced diff and runs outbound link validation",
+      "description": "scripts/github_pull_request.sh curls the PR diff from patch-diff.githubusercontent.com and runs scripts/validate/links.py on the lines containing '+'. In the pull_request context this is the intended behavior, but: (a) the added lines are attacker-controlled content; (b) every URL the regex finds in the diff is checked with an outbound request; (c) the script does not restrict which URLs are checked; (d) it does not redact the token. The default pull_request token is read-only, which mitigates but does not eliminate exposure of credentials into the validation context.",
+      "severity": "medium",
+      "confidence": "STRONGLY_SUPPORTED",
+      "affected_components": [
+        "scripts/github_pull_request.sh",
+        ".github/workflows/test_of_push_and_pull.yml"
+      ],
+      "evidence": [
+        {
+          "type": "code",
+          "location": "scripts/github_pull_request.sh",
+          "detail": "curl -L https://patch-diff.githubusercontent.com/raw/$GITHUB_REPOSITORY/pull/$GITHUB_PULL_REQUEST.diff"
+        }
+      ],
+      "method": "Code inspection + workflow inspection.",
+      "impact": "Pull-request-controlled content is used to drive outbound requests from CI; no isolation beyond the read-only token.",
+      "limitations": "Not actually exercised against a malicious PR in this audit.",
+      "recommended_next_action": "Restrict outbound checks to known domains; in a corrective mission, add token scoping and URL allowlists.",
+      "verification_status": "static inspection STRONGLY_SUPPORTED (no adversarial test)"
+    },
+    {
+      "id": "F-018",
+      "title": "No secrets found in the repository",
+      "description": "Grep sweep for apiKey/secret/token/password/private-key patterns returned no matching values (only the MCP auth column's literal 'apiKey' tokens and docs). Workflows do not reference any credentials beyond the read-only pull_request token; required credentials are never present in committed files.",
+      "severity": "informational",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "repository-wide"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "grep -rniE '(api[_-]?key|secret|token|password|bearer|private[_-]?key|AKIA[0-9A-Z])'",
+          "detail": "matches only README/CONTRIBUTING prose; no credential values found"
+        },
+        {
+          "type": "code",
+          "location": ".github/workflows",
+          "detail": "no 'secrets.' references in any workflow file"
+        }
+      ],
+      "method": "Pattern grep + workflow inspection",
+      "impact": "No committed secrets; trust model does not hinge on credential handling.",
+      "limitations": "Not a formal secret scanner; no git-history sweep of removed files.",
+      "recommended_next_action": "Keep the secret scan as part of each audit; add a formal scanner in a corrective mission.",
+      "verification_status": "VERIFIED (local grep)"
+    },
+    {
+      "id": "F-019",
+      "title": "Runtime bundle regenerated and verified byte-identical to the committed artifact",
+      "description": "generate_runtime_bundle.py --output /tmp/.../bundle.json (independent regeneration) reproduces the committed bundle's checksum and payload (CHECK PASS). Examples file: 16 examples, all referenced records resolve; schema validates under real jsonschema 4.26.0 (53/53 checks).",
+      "severity": "informational",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/arena-integration/public-apis-runtime-bundle.json",
+        "research/arena-integration/public-apis-runtime-bundle.schema.json",
+        "research/arena-integration/runtime-bundle-examples.json"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "research/scripts/generate_runtime_bundle.py --check",
+          "detail": "CHECK PASS (checksums identical; payloads identical)"
+        },
+        {
+          "type": "command",
+          "location": "research/scripts/validate_runtime_bundle.py",
+          "detail": "53 passed, 0 failed"
+        }
+      ],
+      "method": "Independent regeneration + 53-check validation + examples resolution.",
+      "impact": "Bundle is reproducible from the current source snapshot; Arena.ai can consume the bundle without re-verification of the generation logic.",
+      "limitations": "None.",
+      "recommended_next_action": "Keep --check in the audit pipeline.",
+      "verification_status": "VERIFIED (local)"
+    },
+    {
+      "id": "F-020",
+      "title": "audit_research_data.py warns on top-level JSON Schema validity when jsonschema is absent",
+      "description": "audit_research_data.py reports PASS=52 WARN=4 FAIL=0 (4 WARN in a bare environment) / PASS=52 WARN=3 FAIL=0 with /tmp/qa-testvenv. The 4th WARN is 'jsonschema unavailable — structural check only, not full validation' on the top-level JSON schema. Duplicate-name and duplicate-URL WARNs are by design and documented.",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/scripts/audit_research_data.py"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "research/scripts/audit_research_data.py",
+          "detail": "Tally: PASS=52 WARN=3 FAIL=0 (venv); WARN=4 without jsonschema"
+        }
+      ],
+      "method": "Ran audit in bare environment and with jsonschema venv.",
+      "impact": "A bare environment understates validation coverage; the bundle validator (which requires jsonschema) is the authoritative gate.",
+      "limitations": "None.",
+      "recommended_next_action": "Keep jsonschema in the audit venv; document the bare-environment WARN.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-021",
+      "title": "Unit and schema tests pass but provide no coverage of research/",
+      "description": "scripts/tests/: 31 unit tests PASS. research/scripts/test_schema_validation.py: 7 tests PASS. No research scripts are exercised by tests; audit_research_data.py and the runtime bundle generator are executed only as commands, not as tests.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/tests/",
+        "research/scripts/test_schema_validation.py"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "python3 -m unittest discover tests/",
+          "detail": "Ran 31 tests, OK; 7/7 schema validation tests PASS"
+        }
+      ],
+      "method": "Ran unittest + schema validation test runners.",
+      "impact": "research/ is not covered by the test suite; regressions could ship silently.",
+      "limitations": "None.",
+      "recommended_next_action": "Add unit tests for the research scripts in a corrective mission.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-022",
+      "title": "requirements.txt carries stale pins",
+      "description": "scripts/requirements.txt pins certifi==2021.10.8, charset-normalizer==2.0.10, idna==3.3, urllib3==1.26.8 and requests>=2.32.4. urllib3 and certifi from late-2021 predate known advisories; without the upstream CI history, the actual package versions used by upstream cannot be verified. The research scripts are stdlib-only and unaffected.",
+      "severity": "medium",
+      "confidence": "INFERRED",
+      "affected_components": [
+        "scripts/requirements.txt"
+      ],
+      "evidence": [
+        {
+          "type": "code",
+          "location": "scripts/requirements.txt",
+          "detail": "certifi==2021.10.8, charset-normalizer==2.0.10, idna==3.3, urllib3==1.26.8"
+        }
+      ],
+      "method": "Code inspection + knowledge.",
+      "impact": "Stale transitive dependencies in the upstream CI; risk of known-issue CVEs; not exercised in this sandbox.",
+      "limitations": "No upstream usage is visible from this checkout; CVE mapping is unverified.",
+      "recommended_next_action": "Bump the pins in a corrective mission; verify against the upstream CI configuration and the research venv.",
+      "verification_status": "INFERRED (unverified CVE mapping)"
+    },
+    {
+      "id": "F-023",
+      "title": "README.md category-index drift is not caught by CI",
+      "description": "The standard API category list (51 entries) matches the Index anchor list (51), but the runtime bundle's category list has 52 entries (the APILayer APIs group) because the bundle includes the APILayer featured section as a distinct category. An index/categories drift is therefore currently structural, not a CI gate.",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "README.md",
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "categories count = 52 (51 index categories + cat-apilayer-apis); categories_used statistic = 52"
+        }
+      ],
+      "method": "Bundle inspection.",
+      "impact": "Arena.ai enumerators should note the bundle's extra category; do not conflate index categories and bundle categories.",
+      "limitations": "None.",
+      "recommended_next_action": "None; documented in the architecture map.",
+      "verification_status": "VERIFIED (structural)"
+    },
+    {
+      "id": "F-024",
+      "title": "No SLSA provenance, signing or release artifacts are present",
+      "description": "No tags, no releases, no SLSA/provenance metadata, no signed artifacts are present in the repository or on the session branch. The runtime bundle and examples are not linked to any release signature.",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "repository-wide"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "git tag; gh release list",
+          "detail": "no tags; gh release list returns nothing"
+        }
+      ],
+      "method": "git + gh inspection",
+      "impact": "Consumers cannot rely on release-signing or provenance for the bundle.",
+      "limitations": "None.",
+      "recommended_next_action": "Do not claim provenance; document as a trust gap.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-025",
+      "title": "Runtime bundle lacks a verified provider / owner dimension",
+      "description": "provider_id and provider_name are null for all 2,813 API records and all 106 MCP records. provider attribution is not modeled in the catalog; no per-record owner is verifiable.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "provider_id set count = 0; provider_name set count = 0"
+        }
+      ],
+      "method": "Bundle inspection.",
+      "impact": "Arena.ai cannot route by provider or detect the sponsorship/ownership structure from the bundle.",
+      "limitations": "None.",
+      "recommended_next_action": "Add a provider field in a corrective mission if provider attribution is needed.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-026",
+      "title": "No per-category or per-record health signal exists",
+      "description": "No record carries latency, availability, uptime, last-verified date, or a rate-limit note. The upstream publicapis.lol link advertises live status tracking, but that is an external service, not this repository; this repository's data is documentation-only.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "research/arena-integration/public-apis-runtime-bundle.json"
+      ],
+      "evidence": [
+        {
+          "type": "data",
+          "location": "research/arena-integration/public-apis-runtime-bundle.json",
+          "detail": "rate_limit, license, pricing_note, supports_https (bool|null), cors_note, verification_status = source-listed-unverified for all records"
+        }
+      ],
+      "method": "Bundle inspection.",
+      "impact": "Arena.ai cannot make availability/latency decisions from this data.",
+      "limitations": "None.",
+      "recommended_next_action": "Document all records as health-unverified.",
+      "verification_status": "VERIFIED (structural)"
+    },
+    {
+      "id": "F-027",
+      "title": "Session-branch provenance differs from session status (initial reset mismatch)",
+      "description": "At the start of this mission, the working tree was in an untracked-but-identical state to 912c46d while the branch showed as master; the research/ directory was untracked despite being committed in the prior mission. Initial session-state handling in this mission: byte-identical by git-hash comparison, then reset hard to 912c46d on arena/d62caac2-public-apis. After the reset, HEAD = 912c46d (= origin tip) and the tree is clean. No content was lost.",
+      "severity": "low",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "git state"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "location": "git status && git hash-object",
+          "detail": "124/124 untracked research/ files were byte-identical to 912c46d; after reset, git status = clean, HEAD = 912c46d"
+        }
+      ],
+      "method": "Git hash-object comparison + git status.",
+      "impact": "Restoration to the known-good state was verified before any audit work began.",
+      "limitations": "Determination that research/ was untracked initially was inferred from git status output; no upstream explanation is available.",
+      "recommended_next_action": "None; archive this finding for the manifest.",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "F-028",
+      "title": "The MCP section format drift has no validator gate",
+      "description": "Unlike the API section, the MCP section (5 columns) has no dedicated validation in format.py or in any research script. A drifted MCP row (wrong column count, non-listed transport, missing install) passes silently through the current gates.",
+      "severity": "medium",
+      "confidence": "VERIFIED",
+      "affected_components": [
+        "scripts/validate/format.py",
+        "scripts/validate/links.py",
+        "research/scripts/extract_catalog.py"
+      ],
+      "evidence": [
+        {
+          "type": "code",
+          "location": "scripts/validate/format.py",
+          "detail": "no section-aware logic; always expects 5 API columns"
+        }
+      ],
+      "method": "Code inspection.",
+      "impact": "MCP format drift can ship silently; the 106 records can be stated as 'source-listed' only.",
+      "limitations": "None.",
+      "recommended_next_action": "Add an MCP format check in a corrective mission.",
+      "verification_status": "VERIFIED (static)"
+    }
+  ],
+  "summary": {
+    "total_findings": 28,
+    "by_severity": {
+      "critical": 2,
+      "high": 5,
+      "medium": 14,
+      "low": 5,
+      "informational": 2
+    },
+    "by_confidence": {
+      "VERIFIED": 25,
+      "STRONGLY_SUPPORTED": 2,
+      "INFERRED": 1
+    }
+  }
+}

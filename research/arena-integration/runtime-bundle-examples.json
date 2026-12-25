@@ -1,0 +1,621 @@
+{
+  "bundle_version": "2.0.0",
+  "catalog_version": "1.0.0",
+  "description": "Representative examples for every important classification. Every example record is a verbatim copy of an actual bundle record (catalog_id preserved). Classifications with no real record are documented explicitly as absent — never fabricated.",
+  "bundle_checksum_sha256": "a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29",
+  "examples": [
+    {
+      "label": "explicitly anonymous API (auth == \"No\")",
+      "classification": "explicitly_anonymous",
+      "kind": "api",
+      "note": "auth=No; source claim; not live-verified.",
+      "record": {
+        "catalog_id": "api-0012-axolotl",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "Axolotl",
+        "description": "Collection of axolotl pictures and facts",
+        "category_id": "cat-animals",
+        "docs_url": "https://theaxolotlapi.netlify.app/",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "explicitly_anonymous",
+        "auth_mechanism": "No",
+        "auth_template": null,
+        "execution_readiness": "catalog_only",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": true,
+        "cors_note": "No",
+        "provenance": {
+          "source_id": "api-0012-axolotl",
+          "source_line": 249,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "Animals",
+          "section_kind": "standard",
+          "raw": {
+            "auth_raw": "No",
+            "https_raw": "Yes",
+            "cors_raw": "No",
+            "call_this_api_url": null
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "API-key required API",
+      "classification": "required",
+      "kind": "api",
+      "note": "auth=apiKey; authentication is required per source; credential placement not documented.",
+      "record": {
+        "catalog_id": "api-0016-cats",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "Cats",
+        "description": "Pictures of cats from Tumblr",
+        "category_id": "cat-animals",
+        "docs_url": "https://docs.thecatapi.com/",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "required",
+        "auth_mechanism": "apiKey",
+        "auth_template": null,
+        "execution_readiness": "catalog_only",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": true,
+        "cors_note": "No",
+        "provenance": {
+          "source_id": "api-0016-cats",
+          "source_line": 253,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "Animals",
+          "section_kind": "standard",
+          "raw": {
+            "auth_raw": "`apiKey`",
+            "https_raw": "Yes",
+            "cors_raw": "No",
+            "call_this_api_url": null
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "OAuth required API",
+      "classification": "required",
+      "kind": "api",
+      "note": "auth=OAuth; source claim; no OAuth flow definition exists in the source.",
+      "record": {
+        "catalog_id": "api-0038-aniapi",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "AniAPI",
+        "description": "Anime discovery, streaming & syncing with trackers",
+        "category_id": "cat-anime",
+        "docs_url": "https://aniapi.com/docs/",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "required",
+        "auth_mechanism": "OAuth",
+        "auth_template": null,
+        "execution_readiness": "catalog_only",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": true,
+        "cors_note": "Yes",
+        "provenance": {
+          "source_id": "api-0038-aniapi",
+          "source_line": 283,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "Anime",
+          "section_kind": "standard",
+          "raw": {
+            "auth_raw": "`OAuth`",
+            "https_raw": "Yes",
+            "cors_raw": "Yes",
+            "call_this_api_url": null
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "X-Mashape-Key required API",
+      "classification": "required",
+      "kind": "api",
+      "note": "auth=X-Mashape-Key; source claim.",
+      "record": {
+        "catalog_id": "api-0679-openapihub",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "OpenAPIHub",
+        "description": "The All-in-one API Platform",
+        "category_id": "cat-development",
+        "docs_url": "https://hub.openapihub.com/",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "required",
+        "auth_mechanism": "X-Mashape-Key",
+        "auth_template": null,
+        "execution_readiness": "catalog_only",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": true,
+        "cors_note": "Unknown",
+        "provenance": {
+          "source_id": "api-0679-openapihub",
+          "source_line": 1016,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "Development",
+          "section_kind": "standard",
+          "raw": {
+            "auth_raw": "`X-Mashape-Key`",
+            "https_raw": "Yes",
+            "cors_raw": "Unknown",
+            "call_this_api_url": null
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "User-Agent required API",
+      "classification": "required",
+      "kind": "api",
+      "note": "auth=User-Agent; source claim.",
+      "record": {
+        "catalog_id": "api-0998-sensor-community",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "sensor.community",
+        "description": "Community air quality sensor network data worldwide",
+        "category_id": "cat-environment",
+        "docs_url": "https://github.com/opendata-stuttgart/meta/wiki/EN-APIs",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "required",
+        "auth_mechanism": "User-Agent",
+        "auth_template": null,
+        "execution_readiness": "catalog_only",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": true,
+        "cors_note": "Yes",
+        "provenance": {
+          "source_id": "api-0998-sensor-community",
+          "source_line": 1372,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "Environment",
+          "section_kind": "standard",
+          "raw": {
+            "auth_raw": "`User-Agent`",
+            "https_raw": "Yes",
+            "cors_raw": "Yes",
+            "call_this_api_url": null
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "unknown-auth API (null auth — APILayer featured row)",
+      "classification": "unknown",
+      "kind": "api",
+      "note": "auth=null; null is NEVER treated as anonymous.",
+      "record": {
+        "catalog_id": "api-0001-ipstack",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "IPstack",
+        "description": "Locate and Identify Website Visitors by IP Address",
+        "category_id": "cat-apilayer-apis",
+        "docs_url": "https://ipstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "unknown",
+        "auth_mechanism": null,
+        "auth_template": null,
+        "execution_readiness": "unknown_hold",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": null,
+        "cors_note": null,
+        "provenance": {
+          "source_id": "api-0001-ipstack",
+          "source_line": 4,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "APILayer APIs",
+          "section_kind": "apilayer",
+          "raw": {
+            "auth_raw": null,
+            "https_raw": null,
+            "cors_raw": null,
+            "call_this_api_url": "[<img src=\"https://run.pstmn.io/button.svg\" alt=\"Run In Postman\" style=\"width: 128px; height: 32px;\">](https://god.gw.postman.com/run-collection/10131015-55145132-244c-448c-8e6f-8780866e4862?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D10131015-55145132-244c-448c-8e6f-8780866e4862%26entityType%3Dcollection%26workspaceId%3D2b7498b6-6d91-4fa8-817f-608441fe42a8)"
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "catalog_only API (browseable, no verified endpoint)",
+      "classification": "catalog_only",
+      "kind": "api",
+      "note": "listed in the source; browseable; unverified.",
+      "record": {
+        "catalog_id": "api-0012-axolotl",
+        "provider_id": null,
+        "provider_name": null,
+        "name": "Axolotl",
+        "description": "Collection of axolotl pictures and facts",
+        "category_id": "cat-animals",
+        "docs_url": "https://theaxolotlapi.netlify.app/",
+        "api_url": null,
+        "homepage_url": null,
+        "auth_class": "explicitly_anonymous",
+        "auth_mechanism": "No",
+        "auth_template": null,
+        "execution_readiness": "catalog_only",
+        "endpoint_spec_availability": "link_only",
+        "endpoint_definition": null,
+        "rate_limit": null,
+        "license": null,
+        "pricing_note": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "supports_https": true,
+        "cors_note": "No",
+        "provenance": {
+          "source_id": "api-0012-axolotl",
+          "source_line": 249,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "source_section": "Animals",
+          "section_kind": "standard",
+          "raw": {
+            "auth_raw": "No",
+            "https_raw": "Yes",
+            "cors_raw": "No",
+            "call_this_api_url": null
+          }
+        },
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": []
+      }
+    },
+    {
+      "label": "verified executable API (verified endpoint definition)",
+      "classification": "anonymous_executable",
+      "kind": "api",
+      "note": "NO REAL EXAMPLE EXISTS in this bundle — do not fabricate one. NO real record in this bundle meets the verified-endpoint criteria; execution readiness without a verified definition is intentionally not claimed.",
+      "record": null
+    },
+    {
+      "label": "MCP stdio server",
+      "classification": "stdio",
+      "kind": "mcp",
+      "note": "source transport label: stdio; claimed only, never verified.",
+      "record": {
+        "catalog_id": "mcp-0002-filestack-mcp",
+        "provider_id": null,
+        "name": "Filestack MCP",
+        "description": "Upload, transform, OCR, convert and sign files for agents; 19 tools",
+        "category_id": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "homepage_url": "https://github.com/filestack/filestack-claude-plugin",
+        "mcp_compatible": true,
+        "claimed_transports": [
+          "stdio"
+        ],
+        "verified_transports": [],
+        "install_metadata": {
+          "install_urls": [
+            "https://go.filestack.com/docs/plugins/filestack-claude-plugin/"
+          ],
+          "install_hint": "[Claude Code / Cursor](https://go.filestack.com/docs/plugins/filestack-claude-plugin/)",
+          "trust_level": "untrusted-source-metadata"
+        },
+        "auth_class": "required",
+        "auth_mechanism": "apiKey",
+        "auth_template": null,
+        "tools_known": [],
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": [],
+        "provenance": {
+          "source_id": "mcp-0002-filestack-mcp",
+          "source_line": 8,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "transport_raw": "stdio",
+          "transport_class_map": "'stdio' -> ['stdio']"
+        }
+      }
+    },
+    {
+      "label": "MCP stdio + HTTP server (HTTP part unverified)",
+      "classification": "stdio+unknown",
+      "kind": "mcp",
+      "note": "source transport label \"stdio, HTTP\"; HTTP part never relabelled as Streamable HTTP.",
+      "record": {
+        "catalog_id": "mcp-0001-ipstack-mcp",
+        "provider_id": null,
+        "name": "IPstack MCP",
+        "description": "IP geolocation, threat and timezone lookups for agents",
+        "category_id": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "homepage_url": "https://ipstack.com/mcp",
+        "mcp_compatible": true,
+        "claimed_transports": [
+          "stdio",
+          "unknown"
+        ],
+        "verified_transports": [],
+        "install_metadata": {
+          "install_urls": [
+            "https://cursor.directory/plugins/apilayer-mcp-adapter",
+            "https://glama.ai/mcp/connectors/com.apilayer.mcp/apilayer-mcp-adapter"
+          ],
+          "install_hint": "[Cursor](https://cursor.directory/plugins/apilayer-mcp-adapter) · [Glama](https://glama.ai/mcp/connectors/com.apilayer.mcp/apilayer-mcp-adapter)",
+          "trust_level": "untrusted-source-metadata"
+        },
+        "auth_class": "required",
+        "auth_mechanism": "apiKey",
+        "auth_template": null,
+        "tools_known": [],
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": [],
+        "provenance": {
+          "source_id": "mcp-0001-ipstack-mcp",
+          "source_line": 7,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "transport_raw": "stdio, HTTP",
+          "transport_class_map": "'stdio, HTTP' -> ['stdio', 'unknown'] (HTTP part never relabelled as Streamable HTTP)"
+        }
+      }
+    },
+    {
+      "label": "MCP HTTP-label server (not classified as Streamable HTTP)",
+      "classification": "unknown",
+      "kind": "mcp",
+      "note": "source transport label \"HTTP\"; unclassified and never equated to REST or Streamable HTTP.",
+      "record": {
+        "catalog_id": "mcp-0004-aamio",
+        "provider_id": null,
+        "name": "aamio",
+        "description": "Ephemeral rendezvous for agents: expiring threads, receipts and an open board",
+        "category_id": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "homepage_url": "https://aamio.at/",
+        "mcp_compatible": true,
+        "claimed_transports": [
+          "unknown"
+        ],
+        "verified_transports": [],
+        "install_metadata": {
+          "install_urls": [
+            "https://glama.ai/mcp/connectors/at.aamio/aamio"
+          ],
+          "install_hint": "[Glama](https://glama.ai/mcp/connectors/at.aamio/aamio)",
+          "trust_level": "untrusted-source-metadata"
+        },
+        "auth_class": "explicitly_anonymous",
+        "auth_mechanism": "No",
+        "auth_template": null,
+        "tools_known": [],
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": [],
+        "provenance": {
+          "source_id": "mcp-0004-aamio",
+          "source_line": 10,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "transport_raw": "HTTP",
+          "transport_class_map": "'HTTP' -> ['unknown'] (never relabelled; not REST/Streamable-HTTP verified)"
+        }
+      }
+    },
+    {
+      "label": "MCP apiKey server",
+      "classification": "required",
+      "kind": "mcp",
+      "note": "source lists MCP server with apiKey auth.",
+      "record": {
+        "catalog_id": "mcp-0001-ipstack-mcp",
+        "provider_id": null,
+        "name": "IPstack MCP",
+        "description": "IP geolocation, threat and timezone lookups for agents",
+        "category_id": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "homepage_url": "https://ipstack.com/mcp",
+        "mcp_compatible": true,
+        "claimed_transports": [
+          "stdio",
+          "unknown"
+        ],
+        "verified_transports": [],
+        "install_metadata": {
+          "install_urls": [
+            "https://cursor.directory/plugins/apilayer-mcp-adapter",
+            "https://glama.ai/mcp/connectors/com.apilayer.mcp/apilayer-mcp-adapter"
+          ],
+          "install_hint": "[Cursor](https://cursor.directory/plugins/apilayer-mcp-adapter) · [Glama](https://glama.ai/mcp/connectors/com.apilayer.mcp/apilayer-mcp-adapter)",
+          "trust_level": "untrusted-source-metadata"
+        },
+        "auth_class": "required",
+        "auth_mechanism": "apiKey",
+        "auth_template": null,
+        "tools_known": [],
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": [],
+        "provenance": {
+          "source_id": "mcp-0001-ipstack-mcp",
+          "source_line": 7,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "transport_raw": "stdio, HTTP",
+          "transport_class_map": "'stdio, HTTP' -> ['stdio', 'unknown'] (HTTP part never relabelled as Streamable HTTP)"
+        }
+      }
+    },
+    {
+      "label": "MCP OAuth server",
+      "classification": "required",
+      "kind": "mcp",
+      "note": "source lists MCP server with OAuth auth.",
+      "record": {
+        "catalog_id": "mcp-0006-atwork",
+        "provider_id": null,
+        "name": "Atwork",
+        "description": "Connect Claude, ChatGPT or any MCP client to your Atwork sheets, tasks, pages and dashboards",
+        "category_id": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "homepage_url": "https://atwork.so/mcp",
+        "mcp_compatible": true,
+        "claimed_transports": [
+          "unknown"
+        ],
+        "verified_transports": [],
+        "install_metadata": {
+          "install_urls": [
+            "https://glama.ai/mcp/connectors/so.atwork/workspace",
+            "https://registry.modelcontextprotocol.io/v0/servers?search=so.atwork"
+          ],
+          "install_hint": "[Glama](https://glama.ai/mcp/connectors/so.atwork/workspace) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=so.atwork)",
+          "trust_level": "untrusted-source-metadata"
+        },
+        "auth_class": "required",
+        "auth_mechanism": "OAuth",
+        "auth_template": null,
+        "tools_known": [],
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": [],
+        "provenance": {
+          "source_id": "mcp-0006-atwork",
+          "source_line": 12,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "transport_raw": "HTTP",
+          "transport_class_map": "'HTTP' -> ['unknown'] (never relabelled; not REST/Streamable-HTTP verified)"
+        }
+      }
+    },
+    {
+      "label": "MCP explicitly anonymous server",
+      "classification": "explicitly_anonymous",
+      "kind": "mcp",
+      "note": "auth=No; source claim.",
+      "record": {
+        "catalog_id": "mcp-0004-aamio",
+        "provider_id": null,
+        "name": "aamio",
+        "description": "Ephemeral rendezvous for agents: expiring threads, receipts and an open board",
+        "category_id": null,
+        "source_url": "https://github.com/public-apis/public-apis",
+        "homepage_url": "https://aamio.at/",
+        "mcp_compatible": true,
+        "claimed_transports": [
+          "unknown"
+        ],
+        "verified_transports": [],
+        "install_metadata": {
+          "install_urls": [
+            "https://glama.ai/mcp/connectors/at.aamio/aamio"
+          ],
+          "install_hint": "[Glama](https://glama.ai/mcp/connectors/at.aamio/aamio)",
+          "trust_level": "untrusted-source-metadata"
+        },
+        "auth_class": "explicitly_anonymous",
+        "auth_mechanism": "No",
+        "auth_template": null,
+        "tools_known": [],
+        "verification_status": "source-listed-unverified",
+        "verified_at": null,
+        "confidence": "high",
+        "deprecated": null,
+        "tags": [],
+        "provenance": {
+          "source_id": "mcp-0004-aamio",
+          "source_line": 10,
+          "source_url": "https://github.com/public-apis/public-apis",
+          "transport_raw": "HTTP",
+          "transport_class_map": "'HTTP' -> ['unknown'] (never relabelled; not REST/Streamable-HTTP verified)"
+        }
+      }
+    },
+    {
+      "label": "MCP streamable_http server (spec-verified Streamable HTTP)",
+      "classification": "streamable_http",
+      "kind": "mcp",
+      "note": "NO REAL EXAMPLE EXISTS in this bundle — do not fabricate one. NO real record in this bundle claims Streamable HTTP; do not assume an MCP HTTP label is Streamable HTTP.",
+      "record": null
+    },
+    {
+      "label": "MCP SSE legacy server",
+      "classification": "sse_legacy",
+      "kind": "mcp",
+      "note": "NO REAL EXAMPLE EXISTS in this bundle — do not fabricate one. NO real record in this bundle claims SSE; source never evidences it.",
+      "record": null
+    }
+  ]
+}
