@@ -1210,6 +1210,7 @@ API | Description | Auth | HTTPS | CORS |
 | [FormatJet](https://formatjet.com/docs) | Convert images, PDFs, Office files, audio and video, and documents to Markdown, with a free tier | `apiKey` | Yes | Yes |
 | [Formfeed](https://docs.formfeed.dev/api/overview) | Render PDFs and images from HTML (Jinja2, Liquid, Handlebars) or Word templates, with a free tier | `apiKey` | Yes | No |
 | [FynePDF](https://fynepdf.com/developers/docs) | Compress, convert, OCR, redact, merge, split and generate PDFs, and read them with AI | `apiKey` | Yes | No |
+| [Google Lens OCR](https://apify.com/getascraper/google-lens-ocr/api) | OCR for images, screenshots and scanned PDFs with language detection and optional translation | `apiKey` | Yes | Yes |
 | [Html2PDF](https://html2pdf.app/) | HTML/URL to PDF | `apiKey` | Yes | Unknown |
 | [iLovePDF](https://developer.ilovepdf.com/) | Convert, merge, split, extract text and add page numbers for PDFs. Free for 250 documents/month | `apiKey` | Yes | Yes |
 | [JIRA](https://developer.atlassian.com/server/jira/platform/rest-apis/) | JIRA is a proprietary issue tracking product that allows bug tracking and agile project management | `OAuth` | Yes | Unknown |
