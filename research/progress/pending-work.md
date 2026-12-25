@@ -15,5 +15,5 @@
 | Re-import cadence | DEFERRED | Dependent on Arena.ai architecture |
 | SOC 2 / ISO 27001 audit | DEFERRED | Out of sandbox scope |
 | Per-provider licensing review | DEFERRED | Catalog has no per-API license info |
-| Push of QA reconciliation commits to origin | PENDING | Session constraint — push to session branch pending (see §11 of quality-audit-report.md) |
+| Push of QA reconciliation commits to origin | COMPLETE | Both QA commits pushed (524428d) and verified via git ls-remote |
 | Per-server MCP verification (liveness, security) | DEFERRED | No sandbox; no credentials |

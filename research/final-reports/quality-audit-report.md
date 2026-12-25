@@ -209,9 +209,12 @@ Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 du
 | Commit | Message | Contents |
 |---|---|---|
 | `42da63c` | research: fix data-integrity defects — normalize backticked https/cors fields | extractor fix + regenerated data + audit tool |
-| (this mission) | research: documentation reconciliation + quality audit report | docs corrections, MCP reconciliation, Arena.ai claim reframing, progress reconciliation, quality-audit-report.md |
+| `524428d` | research: documentation reconciliation + quality audit report (QA reconciliation) | docs corrections, MCP reconciliation, Arena.ai claim reframing, progress reconciliation, quality-audit-report.md |
 
-**Push status:** local branch `arena/d62caac2-public-apis` at `42da63c` (+ this report); upstream `origin/arena/d62caac2-public-apis` at `44b76d3`. Both before/after this mission's commits will be reported against the actual remote thereafter; nothing was pushed by this report's creation. See §11.
+**Push status (verified by `git ls-remote` after push):**
+`origin/arena/d62caac2-public-apis` now at `524428d` — the session branch was
+pushed after the two QA commits; local and remote are in sync
+(`git rev-list --left-right --count` → `0 0`).
 
 ---
 
