@@ -130,6 +130,24 @@ def _is_separator_row(line_content: str) -> bool:
     return bool(separator_row_re.match(line_content))
 
 
+def _meaningful_segments(segments: List[str], min_keep: int = 1) -> List[str]:
+    """Drop trailing whitespace-only segments before column-count checking.
+
+    A row like ``| A | B | ... | Unknown | |`` (with a stray empty trailing
+    cell) must keep its current interpretation — trailing empty cells are a
+    formatting variation that does not change the actual column count.
+    ``min_keep`` is the layout's minimum column count; a trailing empty
+    cell is only dropped while the row would still retain that many cells,
+    so a row with an empty final cell (e.g. a missing MCP install cell) is
+    NOT reinterpreted as a short row. Leading or middle empty segments are
+    NOT normalized away.
+    """
+    segs = list(segments)
+    while len(segs) > min_keep and not segs[-1].strip():
+        segs.pop()
+    return segs
+
+
 def _parse_sections(lines: List[str]) -> List[Dict]:
     """Split the README into typed sections.
 
@@ -412,27 +430,56 @@ def check_mcp_entry(line_num: int, segments: List[str]) -> List[str]:
 # Section-aware validation
 # ---------------------------------------------------------------------------
 
+def _section_titles(lines: List[str], start: int, end: int) -> List[str]:
+    """Collect upper-cased titles from the rows of a single section.
+
+    Separator rows, table header rows, and lines without a Markdown title
+    link are ignored — the same row interpretation the other section
+    validators use.
+    """
+    titles = []
+    for line_idx in range(start, end):
+        line_content = lines[line_idx]
+        stripped = line_content.strip()
+        if not stripped.startswith('|'):
+            continue
+        if _is_separator_row(line_content):
+            continue
+        if stripped.lower().startswith('| api'):
+            continue  # table header row
+        segments = _meaningful_segments(line_content.split('|')[1:-1])
+        if not segments:
+            continue
+        raw_title = segments[0].strip()
+        title_match = link_re.match(raw_title)
+        if title_match:
+            titles.append(title_match.group(1).upper())
+    return titles
+
+
 def check_alphabetical_order(lines: List[str]) -> List[str]:
     """Check standard API categories for alphabetical order.
 
-    The featured APILayer section is not a category and is skipped.
-    MCP rows are not subject to the alphabetical rule.
+    Featured APILayer and MCP sections are not categories and are skipped.
+    Every category section is checked independently: two sections with the
+    same heading name each get their own alphabetical-order evaluation,
+    so a duplicate heading can no longer suppress the check for the
+    earlier section.
     """
     err_msgs = []
 
-    categories, category_line_num = get_categories_content(lines)
-
     sections = _parse_sections(lines)
-    non_category_headers = {s['header_line'] for s in sections if s['kind'] != 'category'}
 
-    for name, line_idx in category_line_num.items():
-        if line_idx in non_category_headers:
+    for section in sections:
+        if section['kind'] != 'category':
             continue
-        api_list = categories[name]
+        if section['header_line'] is None:
+            continue
+        api_list = _section_titles(lines, section['start'], section['end'])
         if sorted(api_list) != api_list:
             err_msg = error_message(
-                line_idx,
-                f'{name} category is not alphabetical order'
+                section['header_line'],
+                f'{section["name"]} category is not alphabetical order'
             )
             err_msgs.append(err_msg)
 
@@ -455,12 +502,18 @@ def _validate_standard_rows(lines: List[str], start: int, end: int,
         if stripped.lower().startswith('| api'):
             continue  # table header row
 
-        segments = line_content.split('|')[1:-1]
-        if len(segments) < num_segments:
-            err_msg = error_message(
-                line_idx,
-                f'entry does not have all the required columns (have {len(segments)}, need {num_segments})'
-            )
+        segments = _meaningful_segments(line_content.split('|')[1:-1], num_segments)
+        if len(segments) != num_segments:
+            if len(segments) < num_segments:
+                err_msg = error_message(
+                    line_idx,
+                    f'entry does not have all the required columns (have {len(segments)}, need {num_segments})'
+                )
+            else:
+                err_msg = error_message(
+                    line_idx,
+                    f'entry has too many columns (have {len(segments)}, need {num_segments})'
+                )
             err_msgs.append(err_msg)
             continue
 
@@ -496,12 +549,18 @@ def _validate_mcp_rows(lines: List[str], start: int, end: int,
         if stripped.lower().startswith('| name'):
             continue  # table header row
 
-        segments = line_content.split('|')[1:-1]
-        if len(segments) < 5:
-            err_msg = error_message(
-                line_idx,
-                f'entry does not have all the required columns (have {len(segments)}, need 5)'
-            )
+        segments = _meaningful_segments(line_content.split('|')[1:-1], 5)
+        if len(segments) != 5:
+            if len(segments) < 5:
+                err_msg = error_message(
+                    line_idx,
+                    f'entry does not have all the required columns (have {len(segments)}, need 5)'
+                )
+            else:
+                err_msg = error_message(
+                    line_idx,
+                    f'entry has too many columns (have {len(segments)}, need 5)'
+                )
             err_msgs.append(err_msg)
             continue
 
@@ -537,12 +596,18 @@ def _validate_featured_rows(lines: List[str], start: int, end: int,
         if stripped.lower().startswith('| api'):
             continue  # table header row
 
-        segments = line_content.split('|')[1:-1]
-        if len(segments) < 3:
-            err_msg = error_message(
-                line_idx,
-                f'entry does not have all the required columns (have {len(segments)}, need 3)'
-            )
+        segments = _meaningful_segments(line_content.split('|')[1:-1], 3)
+        if len(segments) != 3:
+            if len(segments) < 3:
+                err_msg = error_message(
+                    line_idx,
+                    f'entry does not have all the required columns (have {len(segments)}, need 3)'
+                )
+            else:
+                err_msg = error_message(
+                    line_idx,
+                    f'entry has too many columns (have {len(segments)}, need 3)'
+                )
             err_msgs.append(err_msg)
             continue
 

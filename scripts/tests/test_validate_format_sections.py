@@ -340,5 +340,210 @@ class StandardCategoriesKeepCorrectBehaviour(unittest.TestCase):
         self.assertEqual(err_msgs, [])
 
 
+class ExtraColumnEnforcement(unittest.TestCase):
+    """F-L05: rows with more columns than the documented layout are flagged."""
+
+    def test_standard_row_with_one_extra_column_is_flagged(self):
+        lines = [
+            '## Index',
+            '* [Cat](#cat)',
+            '',
+            '### Cat',
+            '| API | Description | Auth | HTTPS | CORS | Extra |',
+            '|:---|:---|:---|:---|:---|:---|',
+            '| [A](https://a.example.com) | Desc | `No` | Yes | Yes | IGNORED |',
+            '| [B](https://b.example.com) | Desc | `No` | Yes | Yes | |',
+            '| [C](https://c.example.com) | Desc | `No` | Yes | Yes | |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertTrue(any('too many columns' in m for m in err_msgs))
+
+    def test_standard_row_with_multiple_extra_columns_is_flagged(self):
+        lines = [
+            '## Index',
+            '* [Cat](#cat)',
+            '',
+            '### Cat',
+            '| API | Description | Auth | HTTPS | CORS | X | Y |',
+            '|:---|:---|:---|:---|:---|:---|:---|',
+            '| [A](https://a.example.com) | Desc | `No` | Yes | Yes | X | Y |',
+            '| [B](https://b.example.com) | Desc | `No` | Yes | Yes | |',
+            '| [C](https://c.example.com) | Desc | `No` | Yes | Yes | |',
+        ]
+        err_msgs = check_file_format(lines)
+        msgs = [m for m in err_msgs if 'too many columns' in m]
+        self.assertTrue(any('have 7' in m for m in msgs), f'messages: {err_msgs}')
+
+    def test_standard_row_with_too_few_columns_is_flagged(self):
+        lines = [
+            '## Index',
+            '* [Cat](#cat)',
+            '',
+            '### Cat',
+            '| API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [A](https://a.example.com) | Desc | `No` | Yes |',
+            '| [B](https://b.example.com) | Desc | `No` | Yes | Yes |',
+            '| [C](https://c.example.com) | Desc | `No` | Yes | Yes |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertTrue(any('does not have all the required columns' in m for m in err_msgs))
+
+    def test_standard_row_with_trailing_empty_cell_passes(self):
+        lines = [
+            '## Index',
+            '* [Cat](#cat)',
+            '',
+            '### Cat',
+            '| API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [A](https://a.example.com) | Desc | `No` | Yes | Yes |',
+            '| [B](https://b.example.com) | Desc | `No` | Yes | Yes | |',
+            '| [C](https://c.example.com) | Desc | `No` | Yes | Yes |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertEqual(err_msgs, [])
+
+    def test_standard_row_correctly_formatted_passes(self):
+        lines = [
+            '## Index',
+            '* [Cat](#cat)',
+            '',
+            '### Cat',
+            '| API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [A](https://a.example.com) | Desc | `No` | Yes | Yes |',
+            '| [B](https://b.example.com) | Desc | `No` | Yes | Yes |',
+            '| [C](https://c.example.com) | Desc | `No` | Yes | Yes |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertEqual(err_msgs, [])
+
+    def test_mcp_row_with_one_extra_column_is_flagged(self):
+        lines = [
+            '## MCP Servers',
+            '| Name | Description | Auth | Transport | Install | Extra |',
+            '|:---|:---|:---|:---|:---|:---|',
+            '| [S](https://s.example.com) | Desc | `No` | `stdio` | [x](https://x.example.com) | Extra |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertTrue(any('too many columns' in m for m in err_msgs))
+
+    def test_mcp_row_with_trailing_empty_cell_reaches_install_check(self):
+        lines = [
+            '## MCP Servers',
+            '| Name | Description | Auth | Transport | Install |',
+            '|:---|:---|:---|:---|:---|',
+            '| [S](https://s.example.com) | Desc | `No` | `stdio` | |',
+        ]
+        err_msgs = check_file_format(lines)
+        # An empty trailing cell is NOT reinterpreted as a short row: the
+        # row is still 5 columns, and the missing install cell is reported
+        # by the install check itself.
+        self.assertFalse(any('too many columns' in m for m in err_msgs))
+        self.assertTrue(any('install cell is required' in m for m in err_msgs))
+
+    def test_mcp_row_correctly_formatted_passes(self):
+        lines = [
+            '## MCP Servers',
+            '| Name | Description | Auth | Transport | Install |',
+            '|:---|:---|:---|:---|:---|',
+            '| [S](https://s.example.com) | Desc | `No` | `stdio` | [x](https://x.example.com) |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertEqual(err_msgs, [])
+
+    def test_apilayer_row_with_one_extra_column_is_flagged(self):
+        lines = [
+            '### APILayer APIs',
+            '| API | Description | Call this API | Extra |',
+            '|:---|:---|:---|:---|',
+            '| [F](https://f.example.com) | Desc | [x](https://x.example.com) | Extra |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertTrue(any('too many columns' in m for m in err_msgs))
+
+    def test_apilayer_row_with_trailing_empty_cell_passes(self):
+        lines = [
+            '### APILayer APIs',
+            '| API | Description | Call this API |',
+            '|:---|:---|:---|',
+            '| [F](https://f.example.com) | Desc | [x](https://x.example.com) |',
+            '| [G](https://g.example.com) | Desc | [x](https://x.example.com) | |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertEqual(err_msgs, [])
+
+    def test_apilayer_row_correctly_formatted_passes(self):
+        lines = [
+            '### APILayer APIs',
+            '| API | Description | Call this API |',
+            '|:---|:---|:---|',
+            '| [F](https://f.example.com) | Desc | [x](https://x.example.com) |',
+        ]
+        err_msgs = check_file_format(lines)
+        self.assertEqual(err_msgs, [])
+
+
+class DuplicateHeadingAlphabeticalCheck(unittest.TestCase):
+    """F-L06: duplicate category headings must not suppress a section."""
+
+    def _duplicate_headings(self, first_rows, second_rows):
+        lines = [
+            '## Index',
+            '* [Dup](#dup)',
+            '',
+            '### Dup',
+            '| API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+        ]
+        lines.extend(first_rows)
+        lines.append('')
+        lines.append('### Dup')
+        lines.append('| API | Description | Auth | HTTPS | CORS |')
+        lines.append('|:---|:---|:---|:---|:---|')
+        lines.extend(second_rows)
+        return lines
+
+    def test_first_duplicate_section_is_reported_when_unsorted(self):
+        lines = self._duplicate_headings(
+            [
+                '| [B](https://b.example.com) | B desc | `No` | Yes | Yes |',
+                '| [C](https://c.example.com) | C desc | `No` | Yes | Yes |',
+                '| [A](https://a.example.com) | A desc | `No` | Yes | Yes |',
+            ],
+            [
+                '| [A](https://a.example.com) | A desc | `No` | Yes | Yes |',
+                '| [B](https://b.example.com) | B desc | `No` | Yes | Yes |',
+                '| [C](https://c.example.com) | C desc | `No` | Yes | Yes |',
+            ],
+        )
+        err_msgs = check_file_format(lines)
+        alpha = [m for m in err_msgs if 'not alphabetical order' in m]
+        self.assertEqual(len(alpha), 1)
+        self.assertTrue(alpha[0].startswith('(L004)'), f'message: {alpha[0]}')
+        self.assertIn('Dup category is not alphabetical order', alpha[0])
+
+    def test_second_duplicate_section_is_reported_when_unsorted_and_first_sorted(self):
+        lines = self._duplicate_headings(
+            [
+                '| [A](https://a.example.com) | A desc | `No` | Yes | Yes |',
+                '| [B](https://b.example.com) | B desc | `No` | Yes | Yes |',
+                '| [C](https://c.example.com) | C desc | `No` | Yes | Yes |',
+            ],
+            [
+                '| [C](https://c.example.com) | C desc | `No` | Yes | Yes |',
+                '| [B](https://b.example.com) | B desc | `No` | Yes | Yes |',
+                '| [A](https://a.example.com) | A desc | `No` | Yes | Yes |',
+            ],
+        )
+        err_msgs = check_file_format(lines)
+        alpha = [m for m in err_msgs if 'not alphabetical order' in m]
+        self.assertEqual(len(alpha), 1)
+        # The second section's heading line is at index 10 (line 11).
+        self.assertTrue(alpha[0].startswith('(L011)'), f'message: {alpha[0]}')
+        self.assertIn('Dup category is not alphabetical order', alpha[0])
+
+
 if __name__ == '__main__':
     unittest.main()

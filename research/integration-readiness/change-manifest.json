@@ -16,14 +16,14 @@
     {
       "path": "scripts/validate/links.py",
       "kind": "modified",
-      "lines": "538 (was ~190)",
+      "lines": "540 (was 274)",
       "summary": "Adds section-aware offline duplicate-link analyzer: normalize_url (documented rules — case, default ports, trailing slash, fragments, query preserved), parse_readme_title_links (every section), classify_duplicates (same-section → error; landing-page sprawl (3+) → error; dual-listing → warning), report_duplicate_findings (line-numbered), check_if_file_has_duplicate_links, start_offline_duplicate_checker. Legacy entry points preserved unchanged.",
       "rationale": "A-02: upstream duplicate gate was blind to the APILayer section (Index-relative start) and reported raw unclassified duplicate URLs."
     },
     {
       "path": "scripts/requirements.txt",
       "kind": "modified",
-      "lines": "18 (was 5)",
+      "lines": "13 (was 5)",
       "summary": "Pinned to validated versions: requests==2.34.2, certifi==2026.11.20, charset-normalizer==3.5.3, idna==3.22, urllib3==2.8.1. Loose requests>=2.32.4 range removed.",
       "rationale": "B / F: stale pins (certifi 2021.10.8, urllib3 1.26.8) conflict with a modern requests range. No jsonschema here — the validator package does not import it; jsonschema==4.26.0 is pinned in CI for research jobs."
     },

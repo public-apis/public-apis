@@ -7,7 +7,7 @@ Mission BQP-PUBLIC-API-INTEGRATION-READINESS-AND-REPOSITORY-HARDENING-001 — wo
 ### Unit tests (upstream validate package)
 
 ```
-$ cd scripts && /tmp/qa-testvenv/bin/python -m unittest discover tests/
+$ cd scripts && python3 -m unittest discover tests/
 Ran 74 tests in 0.006s
 OK
 
@@ -19,26 +19,26 @@ OK
 ### Validators on current README (real runs, exit-code verified)
 
 ```
-$ /tmp/qa-testvenv/bin/python scripts/validate/format.py README.md
+$ python3 scripts/validate/format.py README.md
 (exit 1 — 67 genuine findings; see integration-readiness-report.md)
 
-$ /tmp/qa-testvenv/bin/python scripts/validate/links.py README.md --only_duplicate_links_checker
+$ python3 scripts/validate/links.py README.md --only_duplicate_links_checker
 (exit 1 — 3 genuine duplicate-link groups; see integration-readiness-report.md)
 ```
 
 ### Research tooling (real runs)
 
 ```
-$ /tmp/qa-testvenv/bin/python research/scripts/generate_runtime_bundle.py --check
+$ python3 research/scripts/generate_runtime_bundle.py --check
 CHECK PASS: committed bundle reproduces from the current source snapshot   # 3/3 runs
 
-$ /tmp/qa-testvenv/bin/python research/scripts/validate_runtime_bundle.py
+$ python3 research/scripts/validate_runtime_bundle.py
 Tally: 53 passed, 0 failed out of 53 checks
 
-$ /tmp/qa-testvenv/bin/python research/scripts/test_schema_validation.py
+$ python3 research/scripts/test_schema_validation.py
 Tally: 7 passed, 0 failed out of 7 tests
 
-$ /tmp/qa-testvenv/bin/python research/scripts/audit_research_data.py
+$ python3 research/scripts/audit_research_data.py
 Tally: PASS=52 WARN=3 FAIL=0
 ```
 
@@ -108,3 +108,23 @@ This suite of checks is re-runnable. Re-run at any time with:
   network checker is out of scope.
 - No bundle re-generation was required. The bundle was verified, not
   rewritten.
+
+## Audit remediation (BQP-PUBLIC-API-MISSION-3-AUDIT-REMEDIATION-001) — 2026-12-25
+
+The test inventory above is the Mission 2 record. After the audit remediation
+(F-M01 / F-L01 through F-L07):
+
+- Unit tests: **87** (74 Mission 2 + 13 regression tests added to
+  `scripts/tests/test_validate_format_sections.py` — extra-column enforcement
+  and duplicate-category-heading alphabetical checks).
+- Format validator on current README: **72 findings** (67 Mission 2 + 5
+  genuine extra-column findings — rows carrying a 6th meaningful column, e.g.
+  a Postman link in a standard category), exit 1. Trailing empty cells (an
+  observed formatting variation) are not re-flagged.
+- Duplicate-link checker: **unchanged** (3 genuine error groups + 19
+  dual-listing warnings), exit 1 — the duplicate-link analysis was not
+  altered.
+- Runtime bundle: byte-identical to Mission 2; checksum unchanged
+  (`a5057437c2b6027b66ef1c0d0f4757fd2a8c4d89c45e4bbe5d4d0b6960128d29`);
+  3/3 determinism runs; 53/53 checks; 7/7 schema tests; PASS=52 WARN=3
+  FAIL=0 audit remain.

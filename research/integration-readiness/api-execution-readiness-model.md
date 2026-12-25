@@ -20,20 +20,27 @@ This mission **does not** invent any of the above.
 |---|---|
 | **Catalog readiness** | Records are structurally valid. 2,813 API records pass the 53-check bundle validator and the 7/7 schema validator. |
 | **Documented readiness** | Every record has a name, URL, description, auth class, HTTPS/CORS note, source line. **0 records have any provider-level provider identity.** |
-| **Endpoint-definition** | **0 / 2,914 records** have an `endpoint_definition` (the `kb` field is `null` everywhere; the bundle schema defines it but the catalog never populates it). |
-| **Provider identity** | **0 / 2,914 records** have a `provider_id`. All are `unverified`. |
+| **Endpoint-definition** | **0 / 2,813 records** have an `endpoint_definition` (the `endpoint_definition` field is `null` everywhere in the bundle; the bundle schema defines it and the catalog never populates it). |
+| **Provider identity** | **0 / 2,813 records** have a `provider_id`. All are `unverified`. |
 | **Structural validation** | **100%** of records validate against `schema.json` (catalog) and the runtime bundle schema (bundle). |
 | **Documented-only** | **100%** of records. |
-| **Verified** | **0 / 2,914 records** — `verified_at: null` everywhere; `verification_status.json` reports `untrusted-source-metadata` for every record. |
-| **Tested** | **0 / 2,914 records** — no cache-warming, no smoke call, no rate-limited verification. |
+| **Verified** | **0 / 2,813 API records** — `verified_at: null` everywhere; every API record carries `verification_status: source-listed-unverified` (the aggregate `verification_status.json` reports totals, not per-record statuses). |
+| **Tested** | **0 / 2,813 records** — no cache-warming, no smoke call, no rate-limited verification. |
 
 The source of truth for execution readiness is:
 
 ```
 research/arena-integration/public-apis-runtime-bundle.json
-  .statistics.apiStatistics.executionReadinessCounts
-  = { "catalog_only": 2,802, "unknown_hold": 11, "executable": 0 }
+  .statistics.api.execution_readiness
+  = { "catalog_only": 2,802,
+      "anonymous_executable": 0,
+      "api_key_executable": 0,
+      "oauth_executable": 0,
+      "unknown_hold": 11 }
 ```
+
+API entries: 2,813 (2,802 standard + 11 APILayer featured). MCP entries: 106.
+Total bundle records: 2,919. The five keys above count API records only.
 
 ## Honest auth semantics (never invented)
 
@@ -58,7 +65,7 @@ class; it does not assert that a credential exists or that calls succeed.
 | Claim | Honest statement |
 |---|---|
 | Catalog is documentation-only | **TRUE** — every record is `catalog_only` or `unknown_hold` |
-| Catalog is executable | **FALSE** — `executable = 0` |
+| Catalog is executable | **FALSE** — no record carries any executable readiness; every API record is `catalog_only` or `unknown_hold` (`anonymous_executable` = `api_key_executable` = `oauth_executable` = 0) |
 | Catalog contains working API keys | **FALSE** — no key values anywhere in this repo |
 | Catalog contains rate limits | **FALSE** — `rate_limit` is a documented source-listed note, not a verified limit |
 | Catalog contains pricing | **FALSE** — no pricing fields are populated |
@@ -76,8 +83,8 @@ class; it does not assert that a credential exists or that calls succeed.
 5. Rate-limit evidence — absent everywhere (source lists no limits).
 
 Until those are present, the bundle remains a **documentation / integration
-contract**, never an execution surface. No field may be flipped to
-`executable` without source evidence.
+contract**, never an execution surface. No readiness field may be set to an
+executable state without source evidence.
 
 ## What this mission actually changed
 
