@@ -19,7 +19,8 @@ Section B is the primary gate for the repository's catalog consistency. It:
   - normalizes links with explicit documented rules,
   - distinguishes genuine duplicate links from legitimate repeated references
     (the same project listed in two categories, the APILayer featured section
-    echoing a standard entry),
+    echoing a standard entry, distinct products sharing a brand/sponsor
+    landing-page URL),
   - reports actionable diagnostics with line numbers and sections.
 
 URL normalization rules (explicit):
@@ -33,10 +34,11 @@ URL normalization rules (explicit):
   6. Case-insensitive name matching is applied only within the same URL.
 
 Duplicate classification (per URL with 2+ occurrences):
-  - SAME-SECTION duplicate (2+ entries in one category)              -> ERROR
-  - URL shared by 3+ different entries across sections (landing-page sprawl) -> ERROR
+  - SAME-SECTION duplicate (2+ entries in one category with the same
+    normalized name — the same product listed more than once)         -> ERROR
   - same name, different sections (dual-listed project / featured echo)       -> WARNING
-  - different name, different sections (re-listing across categories)         -> WARNING
+  - different names across sections (distinct products sharing a
+    landing-page URL, or re-listed across categories)                  -> WARNING
 """
 
 import re
@@ -388,15 +390,34 @@ def parse_readme_title_links(readme: str) -> List[Dict]:
     return entries
 
 
+def _normalize_name(name: str) -> str:
+    """Normalize an entry name for identity comparison.
+
+    Lower-case, keep only alphanumerics. "NASA" -> "nasa"; "NASA InSight" ->
+    "nasainsight"; "IPstack" and "ipstack" -> "ipstack".
+    """
+    return ''.join(c for c in name.lower() if c.isalnum())
+
+
 def classify_duplicates(entries: List[Dict]) -> Dict[str, List[Dict]]:
     """Group duplicate URLs and classify each group.
 
     Classification rules:
-      - SAME-SECTION duplicate (2+ entries in one section/category) -> 'error'
-      - 3+ entries across sections (landing-page sprawl)             -> 'error'
-      - otherwise                                                     -> 'warning'
+      - SAME-SECTION, same product/service (normalized name identical)  -> 'error'
+        This is the only genuine-duplicate case: the same entry listed more
+        than once in one section/category under (different spellings of) the
+        same name. Note: "same section, different names" is NOT an error —
+        distinct products often share a sponsor/brand landing-page URL and
+        this must not be flagged (see BQP-PUBLIC-API-MISSION-5A-REMEDIATION).
+      - everything else                                                 -> 'warning'
+        o same name across sections (featured echo / MCP dual-listing) ->
+          'dual-listed project / different sections'
+        o distinct products spanning sections (landing-page sprawl) ->
+          'distinct products sharing a landing-page URL'
+        o otherwise (different names, different sections) ->
+          're-listed across categories'
 
-    Returns dict: { "url": { "classification": str, "entries": [...] } }
+    Returns dict: { "url": { "classification": str, "reason": str, "entries": [...] } }
     """
     groups: Dict[str, List[Dict]] = {}
     for entry in entries:
@@ -411,13 +432,20 @@ def classify_duplicates(entries: List[Dict]) -> Dict[str, List[Dict]]:
 
         sections = {(e['section'], e['category']) for e in group}
         names = {e['entry_name'].lower() for e in group}
+        normalized = {_normalize_name(e['entry_name']) for e in group}
 
-        if len(sections) == 1:
+        if len(sections) == 1 and len(normalized) == 1:
             classification = 'error'
-            reason = 'same section/category'
+            reason = 'same section/category — same product listed more than once'
+        elif len(normalized) == 1:
+            classification = 'warning'
+            reason = 'dual-listed project / different sections'
+        elif len(sections) == 1:
+            classification = 'warning'
+            reason = 'distinct products sharing a landing-page URL'
         elif len(group) >= 3:
-            classification = 'error'
-            reason = f'{len(group)} entries share the same landing-page URL'
+            classification = 'warning'
+            reason = 'distinct products sharing a landing-page URL'
         else:
             classification = 'warning'
             reason = 'dual-listed project / different sections' if len(names) <= 2 else 're-listed across categories'

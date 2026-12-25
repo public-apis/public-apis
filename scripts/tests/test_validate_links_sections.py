@@ -112,22 +112,48 @@ class TestClassifyDuplicates(unittest.TestCase):
         return {'line': 1, 'section': section, 'category': category,
                 'entry_name': name, 'url': url}
 
-    def test_same_section_is_error(self):
+    # -- genuine duplicates: same identity (normalized name) in the same section
+    def test_same_section_same_name_is_error(self):
         entries = [
-            self._entry('api', 'Dev', 'DownStatus', 'https://isitdownstatus.com'),
-            self._entry('api', 'Dev', 'isitdownstatus', 'https://isitdownstatus.com'),
+            self._entry('api', 'Dev', 'IPstack', 'https://ipstack.com'),
+            self._entry('api', 'Dev', 'IPstack', 'https://ipstack.com'),
         ]
         findings = classify_duplicates(entries)
-        self.assertEqual(findings['https://isitdownstatus.com']['classification'], 'error')
+        self.assertEqual(findings['https://ipstack.com']['classification'], 'error')
 
-    def test_landing_page_sprawl_is_error(self):
+    def test_same_section_name_case_insensitive_is_error(self):
+        entries = [
+            self._entry('api', 'Dev', 'IPstack', 'https://ipstack.com'),
+            self._entry('api', 'Dev', 'ipstack', 'https://ipstack.com'),
+        ]
+        findings = classify_duplicates(entries)
+        self.assertEqual(findings['https://ipstack.com']['classification'], 'error')
+
+    # -- legitimate shared landing-page URLs: same section, different products
+    #    (documented distinct-product landing-page reuse, e.g. NASA / NASA InSight)
+    def test_same_section_distinct_products_is_warning(self):
+        # URLs are pre-normalized (parse_readme_title_links normalizes
+        # trailing slashes), so both entries must use the same key.
+        entries = [
+            self._entry('api', 'Science & Math', 'NASA', 'https://api.nasa.gov'),
+            self._entry('api', 'Science & Math', 'NASA InSight', 'https://api.nasa.gov'),
+        ]
+        findings = classify_duplicates(entries)
+        self.assertEqual(findings['https://api.nasa.gov']['classification'], 'warning')
+        self.assertEqual(findings['https://api.nasa.gov']['reason'], 'distinct products sharing a landing-page URL')
+
+    # -- landing-page sprawl: distinct products, different sections
+    #    (documented informational group from the Mission 4 register:
+    #     Checkiday/Smart Image Enhancement/Bank Data/Tax Data/Image Upload)
+    def test_landing_page_sprawl_is_warning(self):
         entries = [
             self._entry('api', 'Calendar', 'Checkiday', 'https://apilayer.com/developers/suite'),
             self._entry('api', 'Finance', 'Bank Data', 'https://apilayer.com/developers/suite'),
             self._entry('api', 'Open Data', 'Tax Data', 'https://apilayer.com/developers/suite'),
         ]
         findings = classify_duplicates(entries)
-        self.assertEqual(findings['https://apilayer.com/developers/suite']['classification'], 'error')
+        self.assertEqual(findings['https://apilayer.com/developers/suite']['classification'], 'warning')
+        self.assertEqual(findings['https://apilayer.com/developers/suite']['reason'], 'distinct products sharing a landing-page URL')
 
     def test_dual_listed_is_warning(self):
         entries = [
@@ -147,14 +173,28 @@ class TestClassifyDuplicates(unittest.TestCase):
 
     def test_report_lists_lines_and_sections(self):
         entries = [
-            self._entry('api', 'Dev', 'DownStatus', 'https://isitdownstatus.com'),
-            self._entry('api', 'Dev', 'isitdownstatus', 'https://isitdownstatus.com'),
+            self._entry('api', 'Dev', 'IPstack', 'https://ipstack.com'),
+            self._entry('api', 'Dev', 'IPstack', 'https://ipstack.com'),
         ]
         findings = classify_duplicates(entries)
         errors, warnings = report_duplicate_findings(findings)
         self.assertEqual(len(errors), 3)
         self.assertEqual(warnings, [])
         self.assertTrue(any('L1' in e for e in errors))
+
+    def test_same_section_distinct_names_never_reports_error(self):
+        # REGRESSION PIN: the same-section URL-sharing pattern that previously
+        # produced an ERROR for two distinct-product rows (and cannot, by
+        # string comparison alone, distinguish genuine same-service duplicates
+        # from legitimate shared landing-page URLs) must be classified as a
+        # WARNING — only same-identity duplicates may error. The genuine
+        # DownStatus/isitdownstatus duplicate was removed at the README level.
+        entries = [
+            self._entry('api', 'Dev', 'DownStatus', 'https://isitdownstatus.com'),
+            self._entry('api', 'Dev', 'isitdownstatus', 'https://isitdownstatus.com'),
+        ]
+        findings = classify_duplicates(entries)
+        self.assertEqual(findings['https://isitdownstatus.com']['classification'], 'warning')
 
 
 class TestFileCheck(unittest.TestCase):
