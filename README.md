@@ -2822,6 +2822,7 @@ API | Description | Auth | HTTPS | CORS |
 | [UnitPrice](https://unitprice.nuttakul-sv.workers.dev/) | Compare pack prices per kilogram, litre or item, including multipacks and deals | No | Yes | Yes |
 | [VantaSpec](https://vantaspec.com/api-docs) | UK PC hardware prices, price history and specs across UK retailers | No | Yes | Yes |
 | [WooCommerce](https://woocommerce.github.io/woocommerce-rest-api-docs/) | WooCommerce REST APIS to create, read, update, and delete data on wordpress website in JSON format | `apiKey` | Yes | Yes |
+| [ZalTrack](https://www.zaltrack.dev/docs) | Zalando product search and price history by article reference, with stock and coupons | `apiKey` | Yes | No |
 
 **[⬆ Back to Index](#index)**
 <br >
