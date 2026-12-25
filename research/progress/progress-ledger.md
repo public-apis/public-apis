@@ -1,7 +1,7 @@
 # Progress Ledger — ARENA-PUBLIC-API-RESEARCH-001
 
 **Started:** 2026-12-25
-**Last updated:** 2026-12-25 (after Phase A/E reconnaissance — commit 3d04337)
+**Last updated:** 2026-12-25 (after Phase B/C + Phase D — commit ff63565)
 **Research branch:** `arena/d62caac2-public-apis` (session branch; see preflight deviation)
 
 ---
@@ -22,15 +22,16 @@
 - Total listed entries: 2,813 (2,802 standard + 11 APILayer featured)
 - Unique API names: 2,786
 - Categories identified: 51 (+ APILayer featured)
-- Categories investigated: **0 of 51** (pending — Phase B/C)
-- APIs investigated in depth: 0 (pending)
+- Categories investigated: **51 of 51** (structural; 20 hand-written deep dives)
+- APIs investigated in depth: 20 highest-value categories (structural + deep-dive)
 - APIs verified (live): 0 (deliberately — out of scope; see `verification-status.json`)
 - APIs with incomplete information: all (catalog lacks metadata)
 
 ## MCP progress
 
 - Total MCP entries: 106
-- MCP servers investigated: 0 (pending — Phase D)
+- MCP servers investigated: 106 (structural)
+- MCP servers verified (live): 0 (out of scope)
 - MCP servers verified (live): 0 (out of scope)
 - MCP security analysis: pending
 
