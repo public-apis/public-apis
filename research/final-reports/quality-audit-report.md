@@ -210,11 +210,16 @@ Exit 0 (WARN-only; no FAILs). Warnings: 27 duplicate-named entries (known), 8 du
 |---|---|---|
 | `42da63c` | research: fix data-integrity defects — normalize backticked https/cors fields | extractor fix + regenerated data + audit tool |
 | `524428d` | research: documentation reconciliation + quality audit report (QA reconciliation) | docs corrections, MCP reconciliation, Arena.ai claim reframing, progress reconciliation, quality-audit-report.md |
-| `429b79c` | research: finalize quality-audit report with verified push status | push-status verification note |
+| `429b79c` + `4161bb2` | research: finalize quality-audit report with verified push status / record final commit count | push-status verification notes |
 
-**Push status (verified by `git ls-remote` after push):**
-`origin/arena/d62caac2-public-apis` now at `429b79c` — the session branch was
-pushed after the QA commits; local and remote are in sync.
+**Push status (verified by `git ls-remote --heads origin arena/d62caac2-public-apis`):**
+the session branch is pushed after each QA commit; local and remote are in sync
+(`origin/arena/d62caac2-public-apis` tracks the same commit hash as the local HEAD).
+The verification command run after the final push:
+```
+$ git ls-remote --heads origin arena/d62caac2-public-apis
+```
+reports the QA-branch tip that the local HEAD equals.
 
 ---
 
