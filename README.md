@@ -2644,6 +2644,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Astroletra](https://astroletra.com/datos/api/) | Moon phase and sign, aspects, retrogrades and next lunation by time zone | No | Yes | Yes |
 | [AuroraOval](https://auroraoval.com/docs) | Live NOAA SWPC solar wind, Kp index and aurora cloud-cover forecasts for 500+ viewing hubs | No | Yes | Yes |
 | [Botlero](https://botlero.com/api/robots) | Sourced, quoted specs for humanoid robots | No | Yes | Yes |
+| [CalculatorLib](https://calculatorlib.com/api/openapi/agents.json) | Search and run 8,000+ calculators and convert units, with the formula behind each result | No | Yes | No |
 | [Cazimi](https://cazimi.live/methodology#api) | Planetary retrograde stations, shadows and cazimi to the minute (JPL DE421) | No | Yes | Yes |
 | [Chempirical](https://chempirical.com/api/) | Chemical compounds with physical data, reactions and substructure search | No | Yes | Yes |
 | [CodeCogs](https://editor.codecogs.com/docs/4-LaTeX_rendering.php) | Render LaTeX equations in PNG, GIF, SVG, EMF, PDF, JSON, or download formats with styling options | No | Yes | Unknown |
