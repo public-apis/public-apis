@@ -2193,6 +2193,7 @@ API | Description | Auth | HTTPS | CORS |
 | [AI Model Retirement Registry](https://deadlinefix.com/ai-model-retirement#registry-json) | Shutdown dates and replacements for OpenAI, Anthropic, Gemini and Azure model IDs as one JSON file | No | Yes | Yes |
 | [AI Rate Card](https://airatecard.com/docs) | Daily-checked AI model API prices from 120+ providers, price history and cost estimates | No | Yes | Yes |
 | [AI Stupid Level](https://aistupidlevel.info/api-docs) | Benchmark scores, rankings and drift data for major LLM APIs, re-measured on a fixed schedule | `apiKey` | Yes | No |
+| [aicharts](https://aicharts.io/api) | Terminal-Bench scores, cost per task, Epoch AI scores and API prices for Claude, GPT and Gemini | No | Yes | Yes |
 | [AnswerLine](https://answerline.dev/docs) | ChatGPT, Gemini, Copilot, AI Mode and Google Search/News results as structured JSON | `apiKey` | Yes | Unknown |
 | [Audexum](https://audexum.com/docs) | Speech-to-text in 25 languages and text-to-speech with 43 voices in 32 languages | `apiKey` | Yes | Yes |
 | [Autelica Capture QA](https://app.autelica.com/check/docs/api) | Scores multi-camera robot-learning video per second as usable or unusable, with a free tier | `apiKey` | Yes | No |
