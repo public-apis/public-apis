@@ -2869,6 +2869,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Euler Stream](https://www.eulerstream.com/docs) | TikTok LIVE chat, gifts and viewers in real time over WebSocket, plus user, video and comment data | `apiKey` | Yes | Yes |
 | [Facebook](https://developers.facebook.com/) | Facebook Login, Share on FB, Social Plugins, Analytics and more | `OAuth` | Yes | Unknown |
 | [FastSocial Instagram Data](https://fastsocial.co/instagram-api/docs) | Public Instagram data: profiles, posts, reels, stories, comments and a daily top-accounts ranking | `apiKey` | Yes | Yes |
+| [FeedMCP](https://feedmcp.com/docs/) | Public posts, comments, transcripts and ads from YouTube, X, IG, TikTok, LinkedIn, Reddit & more | `apiKey` | Yes | Yes |
 | [Foursquare](https://developer.foursquare.com/) | Interact with Foursquare users and places (geolocation-based checkins, photos, tips, events, etc) | `OAuth` | Yes | Unknown |
 | [Fuck Off as a Service](https://www.foaas.com) | Asks someone to fuck off | No | Yes | Unknown |
 | [Full Contact](https://docs.fullcontact.com/) | Get Social Media profiles and contact Information | `OAuth` | Yes | Unknown |
