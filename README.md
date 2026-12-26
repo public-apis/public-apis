@@ -2719,6 +2719,7 @@ API | Description | Auth | HTTPS | CORS |
 | [BitWarden](https://bitwarden.com/help/api/) | Best open-source password manager | `OAuth` | Yes | Unknown |
 | [Botd](https://github.com/fingerprintjs/botd) | Botd is a browser library for JavaScript bot detection | `apiKey` | Yes | Yes |
 | [BoundaryVault](https://boundaryvault.getingeniousai.com/openapi.json) | Post-hoc agent log forensics & disclosure packets | `apiKey` | Yes | Unknown |
+| [BreachHunter](https://rapidapi.com/IngeniousAI/api/breachhunter-website-breach-exposure-scanner) | Website breach & exposure scanning with scored, structured findings | `apiKey` | Yes | Unknown |
 | [Bugcrowd](https://docs.bugcrowd.com/api/getting-started/) | Bugcrowd API for interacting and tracking the reported issues programmatically | `apiKey` | Yes | Unknown |
 | [Censys](https://search.censys.io/api) | Search engine for Internet connected host and devices | `apiKey` | Yes | No |
 | [CertifiedData](https://certifieddata.io/docs/api) | Verify signed Ed25519 certificates and receipts for datasets and AI artifacts | No | Yes | Yes |
