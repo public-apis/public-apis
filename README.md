@@ -3364,6 +3364,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Transcript Dock](https://www.transcriptdock.com/docs) | Transcripts of YouTube, TikTok and Instagram videos, with timing and SRT or VTT exports | `apiKey` | Yes | No |
 | [TranscriptMagic](https://transcriptmagic.com/api/) | Transcripts of YouTube, Instagram, TikTok, Facebook and X videos and podcast episodes, with timing | `apiKey` | Yes | Yes |
 | [TranscriptYT](https://transcript-yt.com/docs) | YouTube transcripts as JSON, text, SRT or VTT in 150+ languages, with AI fallback | `apiKey` | Yes | Yes |
+| [TubeMetrix](https://tubemetrix.net/api) | YouTube comments, live chat and transcripts | `apiKey` | Yes | Unknown |
 | [TubePull](https://tubepull.com/developers/docs) | Turn YouTube, TikTok, Instagram, X or Reddit video URLs into MP4 or MP3 files on signed links | `apiKey` | Yes | No |
 | [TubeToTranscript](https://www.tubetotranscript.com/youtube-transcript-api) | Extract clean YouTube video transcripts via REST API | `apiKey` | Yes | Yes |
 | [TVDB](https://thetvdb.com/api-information) | Television data | `apiKey` | Yes | Unknown |
