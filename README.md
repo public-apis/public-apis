@@ -1243,6 +1243,7 @@ API | Description | Auth | HTTPS | CORS |
 | [RunConvert](https://www.runconvert.com/docs) | Convert video, audio, image, and document files programmatically | `apiKey` | Yes | No |
 | [Sahifa](https://sahifa.dev/en/docs) | HTML/URL to PDF and screenshots with Arabic and right-to-left support; free tier | `apiKey` | Yes | No |
 | [SameDayDesk](https://agents.samedaydesk.com/md/) | Read one public page as Markdown. Five free reads per IP per day | No | Yes | No |
+| [SendNF](https://sendnf.com/desenvolvedores/) | Issue Brazilian NFS-e, NF-e and NFC-e tax invoices; free test mode without fiscal value | `apiKey` | Yes | No |
 | [Shortcut](https://developer.shortcut.com) | Manage stories, epics, iterations and objectives in a Shortcut workspace | `apiKey` | Yes | No |
 | [SlashForms](https://slashforms.ai/docs/quickstart) | Create forms and landing pages, publish them, and read responses and analytics | `apiKey` | Yes | Yes |
 | [SlipKiln](https://slipkiln.com/docs/) | Render HTML or JSON templates (invoice, receipt, certificate) to PDF | `apiKey` | Yes | Yes | |
