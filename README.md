@@ -2840,6 +2840,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Sparepilot](https://sparepilot.com/developers) | Spare parts catalog, OEM cross-references & price comparison for garden power equipment | `apiKey` | Yes | Unknown |
 | [Swanum Comps](https://swanum.com/comps/docs) | Sold resale prices from Vinted (7 European countries) and eBay US, with median and price range | `apiKey` | Yes | No |
 | [Tokopedia](https://developer.tokopedia.com/openapi/guide/#/) | Tokopedia's Official API for integration of various services from Tokopedia | `OAuth` | Yes | Unknown |
+| [Trailpack Finder](https://trailpackfinder.com/api/) | Search and compare 450 hiking backpacks by maker specs, torso fit, weight and dated prices | No | Yes | Yes |
 | [uglyHD](https://uglyhd.com/api-docs) | Cost per TB of new, used and refurbished drives and per GB of server RAM, from eBay and retailers | No | Yes | Yes |
 | [UnitPrice](https://unitprice.nuttakul-sv.workers.dev/) | Compare pack prices per kilogram, litre or item, including multipacks and deals | No | Yes | Yes |
 | [VantaSpec](https://vantaspec.com/api-docs) | UK PC hardware prices, price history and specs across UK retailers | No | Yes | Yes |
