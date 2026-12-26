@@ -2033,6 +2033,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Probative Legal Marketing Data](https://probativegrowth.com/resources/rules-api/) | US lawyer advertising rules, court filings, fees and legal-market statistics, sourced, with DOIs | No | Yes | Yes |
 | [Radar CNPJ](https://radar-cnpj.com/api/) | Brazilian companies (CNPJ) lookup and search, with a market check by area and monitoring | No | Yes | No |
 | [Registry Pages](https://registrypages.com/developers) | Companies in the official registers of France, the UK and Norway: lookup, name search, VAT check | No | Yes | Yes |
+| [RegistryHound](https://registryhound.com/docs) | US government registries: FMCSA carriers, OFAC, SAM.gov, OIG LEIE, FAA, NPI; free entity lookups | No | Yes | Yes |
 | [Regulations.gov](https://open.gsa.gov/api/regulationsgov/) | US federal rulemaking comments and dockets | `apiKey` | Yes | Unknown |
 | [Rent Limits](https://glazeddata.com/rent-limits/api/) | HUD Fair Market Rents by US ZIP; paid tiers add tax-credit and Section 8 limits | `apiKey` | Yes | Yes |
 | [Represent by Open North](https://represent.opennorth.ca/) | Find Canadian Government Representatives | No | Yes | Unknown |
