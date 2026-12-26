@@ -1060,6 +1060,7 @@ API | Description | Auth | HTTPS | CORS |
 | [QRlanza](https://qrlanza.com/free-qr-code-api) | Static QR codes as SVG or PNG from one GET request, with size, colors and error correction | No | Yes | Yes |
 | [QRX](https://qrx.codes/developers) | Artistic, branded QR codes from a text prompt and a link, checked to scan | `apiKey` | Yes | No |
 | [QuantumRand](https://quantumrand.org/docs) | Random bytes, integers and floats from a quantum random number generator | `apiKey` | Yes | No |
+| [Querit](https://www.querit.ai/en/docs/reference/post) | Search the web with site, language and date filters and extract page contents | `apiKey` | Yes | Unknown |
 | [QuickChart](https://quickchart.io/) | Generate chart and graph images | No | Yes | Yes |
 | [Quotable](https://github.com/lukePeavey/quotable) | Random quotes with authors and tags | No | Yes | Yes |
 | [Random Stuff](https://api-docs.pgamerx.com/) | Can be used to get AI Response, jokes, memes, and much more at lightning-fast speed | `apiKey` | Yes | Yes |
