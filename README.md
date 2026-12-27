@@ -277,6 +277,7 @@ API | Description | Auth | HTTPS | CORS
 | [Dogs](https://dog.ceo/dog-api/) | Based on the Stanford Dogs Dataset | No | Yes | Yes |
 | [eBird](https://documenter.getpostman.com/view/664302/S1ENwy59) | Retrieve recent or notable birding observations within a region | `apiKey` | Yes | No |
 | [FishWatch](https://www.fishwatch.gov/developers) | Information and pictures about individual fish species | No | Yes | Yes |
+| [Horse](hhtps://horse-netlify.netlify.app) | Random horses and their breed, color, height and temperament | No | Yes | Yes |
 | [HTTP Cat](https://http.cat/) | Cat for every HTTP Status | No | Yes | Yes |
 | [HTTP Dog](https://http.dog/) | Dogs for every HTTP response status code | No | Yes | Yes |
 | [Iiinu Dog Breeds](https://github.com/doocts/iiinu-dog-breeds-api/blob/main/docs/api.md) | Data on 1,000+ dog breeds in English and Japanese, via GraphQL | No | Yes | Yes |
