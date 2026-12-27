@@ -1162,6 +1162,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Webclaw](https://webclaw.io/docs/api) | Web content extraction for LLMs with scrape, crawl, search, and summarize | `apiKey` | Yes | Yes |
 | [WebScraping.AI](https://webscraping.ai/) | Web Scraping API with built-in proxies and JS rendering | `apiKey` | Yes | Yes |
 | [WeInc](https://my.we.inc/docs/api) | AI website builder: manage clients, website projects, templates and webhooks | `apiKey` | Yes | No |
+| [What Can I Host](https://whatcanihost.com/developers) | Hardware requirements for self-hosted apps and server sizing for app stacks | No | Yes | Yes | |
 | [What Is My IP by RahaKit](https://rahakit.com/what-is-my-ip/) | Free IP lookup API returning IPv4/IPv6, geolocation, ASN and network details as JSON | No | Yes | Yes |
 | [WhatsDownNow](https://whatsdownnow.com/developers) | Live status for 280 apps, AI APIs and cloud services from official status pages plus HTTP checks | No | Yes | Yes |
 | [Wuqiongzhiwai llms.txt Validator](https://gate.wuqiongzhiwai.com/llms-check) | Validate llms.txt drafts, detect soft-404 and missing files | No | Yes | Unknown |
