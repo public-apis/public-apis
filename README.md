@@ -572,6 +572,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TrendsAGI](https://trendsagi.com/api-docs) | Trending topic volume, velocity and growth with AI insights; free plan of 100 calls/day | `apiKey` | Yes | No |
 | [UGC VZ](https://ugc-vz.de/developers) | Directory of DACH user-generated-content creators with topics, cities, rates and contact requests | No | Yes | No |
 | [Ukraine Builders](https://ukrainebuilders.com/developers) | Open tenders and signed contracts for Ukraine reconstruction as free JSON | No | Yes | Unknown |
+| [VendorCheck](https://vendorcheck.eklekta.net/docs/) | Check supplier VAT and company registration in 23 countries against official registers | `apiKey` | Yes | No |
 | [Verif Entreprise FR](https://api-production-24833.up.railway.app) | French company checks by SIREN: status, insolvency (BODACC), VAT (VIES); free preview | No | Yes | Yes |
 | [Vibe Manufacturing](https://vibe-manufacturing.com/agents) | Manufacturer directory with supplier matching, cost estimates and prototype sourcing plans | No | Yes | Yes |
 | [Village](https://docs.village.ai) | Person and company enrichment plus warm introduction paths through your network | `apiKey` | Yes | Yes |
