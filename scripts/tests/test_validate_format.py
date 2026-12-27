@@ -4,6 +4,7 @@ import unittest
 
 from validate.format import error_message
 from validate.format import get_categories_content
+from validate.format import is_table_separator
 from validate.format import check_alphabetical_order
 from validate.format import check_title
 from validate.format import check_description, max_description_length
@@ -459,6 +460,181 @@ class TestValidadeFormat(unittest.TestCase):
 
         err_msgs = check_file_format(lines=incorrect_format)
         expected_err_msg = f'(L007) each segment must start and end with exactly 1 space'
+
+        self.assertIsInstance(err_msgs, list)
+        self.assertEqual(len(err_msgs), 1)
+        err_msg = err_msgs[0]
+        self.assertEqual(err_msg, expected_err_msg)
+
+    def test_is_table_separator(self):
+        separators = [
+            '|---|---|---|---|---|',
+            '|:---|:---|:---|:---|:---|',
+            '|:---:|---:|:---|---|---|',
+            '| --- | --- | --- | --- | --- |',
+            '---|---|---|---|---'
+        ]
+
+        not_separators = [
+            '| [A](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            'API | Description | Auth | HTTPS | CORS |',
+            '### A',
+            ''
+        ]
+
+        for separator in separators:
+            with self.subTest(separator=separator):
+                self.assertTrue(is_table_separator(separator))
+
+        for not_separator in not_separators:
+            with self.subTest(not_separator=not_separator):
+                self.assertFalse(is_table_separator(not_separator))
+
+    def test_get_categories_content_with_aligned_table_separator(self):
+        raw_content = [
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AB](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        result = get_categories_content(contents=raw_content)
+        expected_result = ({'A': ['AA', 'AB']}, {'A': 0})
+
+        self.assertEqual(result, expected_result)
+
+    def test_get_categories_content_ignores_content_before_index(self):
+        raw_content = [
+            '### Sponsors',
+            '| API | Description | Call this API |',
+            '|:---|:---|:---|',
+            '| [S](https://www.ex.com) | Desc | [Run](https://www.ex.com) |',
+            '',
+            '## Index',
+            '* [A](#a)',
+            '',
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        result = get_categories_content(contents=raw_content)
+        expected_result = ({'A': ['AA']}, {'A': 8})
+
+        self.assertEqual(result, expected_result)
+
+    def test_get_categories_content_with_entry_before_any_category(self):
+        raw_content = [
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '### B',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [BA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        result = get_categories_content(contents=raw_content)
+        expected_result = ({'B': ['BA']}, {'B': 1})
+
+        self.assertEqual(result, expected_result)
+
+    def test_check_description_with_empty_description(self):
+        err_msgs = check_description(0, '')
+
+        self.assertIsInstance(err_msgs, list)
+        self.assertEqual(len(err_msgs), 1)
+
+        err_msg = err_msgs[0]
+        expected_err_msg = '(L001) description should not be empty'
+
+        self.assertIsInstance(err_msg, str)
+        self.assertEqual(err_msg, expected_err_msg)
+
+    def test_check_file_format_with_aligned_table_separator(self):
+        correct_format = [
+            '## Index',
+            '* [A](#a)',
+            '',
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AB](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AC](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        err_msgs = check_file_format(lines=correct_format)
+
+        self.assertIsInstance(err_msgs, list)
+        self.assertEqual(len(err_msgs), 0)
+        self.assertEqual(err_msgs, [])
+
+    def test_check_file_format_ignores_content_before_index(self):
+        correct_format = [
+            '### Sponsors',
+            '| API | Description | Call this API |',
+            '|:---|:---|:---|',
+            '| [S](https://www.ex.com) | Desc | [Run](https://www.ex.com) |',
+            '',
+            '## Extras',
+            '| Name | Description | Auth | Transport | Install |',
+            '|:---|:---|:---|:---|:---|',
+            '| [E](https://www.ex.com) | Desc | No | stdio | `npx e` |',
+            '',
+            '## Index',
+            '* [A](#a)',
+            '',
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|:---|:---|:---|:---|:---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AB](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AC](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        err_msgs = check_file_format(lines=correct_format)
+
+        self.assertIsInstance(err_msgs, list)
+        self.assertEqual(len(err_msgs), 0)
+        self.assertEqual(err_msgs, [])
+
+    def test_check_file_format_with_category_header_without_space(self):
+        incorrect_format = [
+            '## Index',
+            '* [A](#a)',
+            '',
+            '###A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AB](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AC](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        err_msgs = check_file_format(lines=incorrect_format)
+        expected_err_msg = '(L004) category header is not formatted correctly'
+
+        self.assertIsInstance(err_msgs, list)
+        self.assertEqual(len(err_msgs), 1)
+        err_msg = err_msgs[0]
+        self.assertEqual(err_msg, expected_err_msg)
+
+    def test_check_file_format_with_empty_description(self):
+        incorrect_format = [
+            '## Index',
+            '* [A](#a)',
+            '',
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
+            '| [AB](https://www.ex.com) | | `apiKey` | Yes | Yes |',
+            '| [AC](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        err_msgs = check_file_format(lines=incorrect_format)
+        expected_err_msg = '(L008) description should not be empty'
 
         self.assertIsInstance(err_msgs, list)
         self.assertEqual(len(err_msgs), 1)

@@ -24,9 +24,12 @@ num_segments = 5
 min_entries_per_category = 3
 max_description_length = 100
 
-anchor_re = re.compile(anchor + '\s(.+)')
-category_title_in_index_re = re.compile('\*\s\[(.*)\]')
-link_re = re.compile('\[(.+)\]\((http.*)\)')
+anchor_re = re.compile(anchor + r'\s(.+)')
+category_title_in_index_re = re.compile(r'\*\s\[(.*)\]')
+link_re = re.compile(r'\[(.+)\]\((http.*)\)')
+index_heading_re = re.compile(r'##\s+Index\s*$')
+# Table delimiter row, with or without alignment colons: |---|, |:---|, |:---:|
+table_separator_re = re.compile(r'\|?(\s*:?-+:?\s*\|)+\s*(:?-+:?)?\s*$')
 
 # Type aliases
 APIList = List[str]
@@ -39,20 +42,47 @@ def error_message(line_number: int, message: str) -> str:
     return f'(L{line:03d}) {message}'
 
 
+def is_table_separator(line_content: str) -> bool:
+    return bool(table_separator_re.match(line_content))
+
+
+def get_first_line_to_check(lines: List[str]) -> int:
+    """Returns the line number of the Index heading (0 if there is none).
+
+    The API categories are listed after the Index section. Everything above it
+    (sponsors, MCP servers, ...) uses other table layouts and is not validated.
+    """
+
+    for line_num, line_content in enumerate(lines):
+        if index_heading_re.match(line_content):
+            return line_num
+
+    return 0
+
+
 def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesLineNumber]:
 
     categories = {}
     category_line_num = {}
+    category = None
+
+    first_line = get_first_line_to_check(contents)
 
     for line_num, line_content in enumerate(contents):
 
+        if line_num < first_line:
+            continue
+
         if line_content.startswith(anchor):
-            category = line_content.split(anchor)[1].strip()
+            category = line_content[len(anchor):].strip()
             categories[category] = []
             category_line_num[category] = line_num
             continue
 
-        if not line_content.startswith('|') or line_content.startswith('|---'):
+        if category is None:
+            continue
+
+        if not line_content.startswith('|') or is_table_separator(line_content):
             continue
 
         raw_title = [
@@ -107,6 +137,11 @@ def check_title(line_num: int, raw_title: str) -> List[str]:
 def check_description(line_num: int, description: str) -> List[str]:
 
     err_msgs = []
+
+    if not description:
+        err_msg = error_message(line_num, 'description should not be empty')
+        err_msgs.append(err_msg)
+        return err_msgs
 
     first_char = description[0]
     if first_char.upper() != first_char:
@@ -201,7 +236,12 @@ def check_file_format(lines: List[str]) -> List[str]:
     category = ''
     category_line = 0
 
+    first_line = get_first_line_to_check(lines)
+
     for line_num, line_content in enumerate(lines):
+
+        if line_num < first_line:
+            continue
 
         category_title_match = category_title_in_index_re.match(line_content)
         if category_title_match:
@@ -222,13 +262,13 @@ def check_file_format(lines: List[str]) -> List[str]:
                 err_msg = error_message(category_line, f'{category} category does not have the minimum {min_entries_per_category} entries (only has {num_in_category})')
                 err_msgs.append(err_msg)
 
-            category = line_content.split(' ')[1]
+            category = line_content[len(anchor):].strip()
             category_line = line_num
             num_in_category = 0
             continue
 
         # skips lines that we do not care about
-        if not line_content.startswith('|') or line_content.startswith('|---'):
+        if not line_content.startswith('|') or is_table_separator(line_content):
             continue
 
         num_in_category += 1
@@ -253,7 +293,7 @@ def check_file_format(lines: List[str]) -> List[str]:
 
 def main(filename: str) -> None:
 
-    with open(filename, mode='r', encoding='utf-8') as file:
+    with open(filename, mode='r', encoding='utf-8-sig') as file:
         lines = list(line.rstrip() for line in file)
 
     file_format_err_msgs = check_file_format(lines)
