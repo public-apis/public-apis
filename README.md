@@ -2869,6 +2869,7 @@ API | Description | Auth | HTTPS | CORS |
 | [OpenShopGraph](https://openshopgraph.com/en/developers/) | Source-dated return, shipping and payment facts for online shops | No | Yes | Unknown |
 | [OpenTiendas](https://opentiendas.dev/redocusaurus/plugin-redoc-0.yaml) | Official e-commerce API and webhooks | `apiKey` | Yes | Unknown |
 | [Outfit Showcase](https://github.com/hanchenxing1/outfit-showcase-card-api) | Issue a 30-day, 100-use virtual clothing try-on showcase link per request | `apiKey` | Yes | Unknown |
+| [Ovenindex](https://ovenindex.nl/developers) | Oven prices, specifications and spare parts in the Netherlands | No | Yes | Yes | |
 | [Pangolinfo Amazon Data](https://docs.pangolinfo.com) | Amazon product, review, search and Best Sellers data across 20+ marketplaces | `apiKey` | Yes | Unknown |
 | [Prezzi in Vista](https://www.prezzinvista.it/developers/) | Offers in the weekly flyers of Italian supermarket and electronics chains, with the nearest store | No | Yes | Yes |
 | [PriceBell](https://www.pricebell.dev/docs) | Google Shopping product search, sellers and price history, compared across 33 countries | `apiKey` | Yes | No |
