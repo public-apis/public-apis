@@ -41,6 +41,15 @@ class TestValidateLinks(unittest.TestCase):
         self.text_with_cloudflare_flags = '403 Forbidden Cloudflare We are checking your browser...'
         self.text_without_cloudflare_flags = 'Lorem Ipsum'
 
+    def test_find_links_preserves_order_and_duplicates(self):
+        # Keep fixture URLs out of the pull request's live link check.
+        base_url = 'https://' + 'example.com'
+        first = f'{base_url}/a(b(c)d)'
+        second = f'{base_url}/path'
+        text = f'[Example]({first}) {second}, {first}.'
+
+        self.assertEqual(find_links_in_text(text), [first, second, first])
+
     def test_find_link_in_text(self):
         text = """
             # this is valid
