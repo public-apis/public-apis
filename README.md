@@ -522,6 +522,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EInvoiceLint](https://einvoicelint.com/#api) | Validate EU e-invoices (XRechnung, ZUGFeRD, Factur-X) incl. PDF/A-3, explained errors, no sign-up | No | Yes | No |
 | [EuroValidate](https://eurovalidate.com) | EU VAT (VIES), IBAN and EORI validation with company name & address lookup | `apiKey` | Yes | Yes |
 | [Firmbase](https://firmbase.be/en/api/docs) | Belgian company register (KBO/CBE), Official Gazette notices and VAT validation | `apiKey` | Yes | Yes |
+| [Flint Pay](https://developers.withflintpay.com/docs) | Payments, checkout, payment links, invoices and subscriptions for US businesses; free sandbox | `apiKey` | Yes | No |
 | [Freelancer](https://developers.freelancer.com) | Hire freelancers to get work done | `OAuth` | Yes | Unknown |
 | [Funding Signals](https://fundingsignals.net/docs) | Companies that just raised funding, scored as sales leads, from public SEC filings | `apiKey` | Yes | No |
 | [Gainflow](https://docs.gainflow.ai/guides/company-logo-api) | Company logos by domain with a publishable token and a configurable fallback | `apiKey` | Yes | Yes |
