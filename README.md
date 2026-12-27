@@ -1882,6 +1882,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Open Topo Data](https://www.opentopodata.org) | Elevation and ocean depth for a latitude and longitude | No | Yes | No |
 | [OpenCage](https://opencagedata.com) | Forward and reverse geocoding using open data | `apiKey` | Yes | Yes |
 | [OpenGeocoding](https://opengeocoding.com/docs) | Forward and reverse geocoding and address autocomplete on open data | `apiKey` | Yes | Yes |
+| [openipdata](https://openipdata.org/api) | Country, city, ASN and IP risk (Tor, hosting, botnet) of any IPv4/IPv6 address | No | Yes | Yes |
 | [openrouteservice.org](https://openrouteservice.org/) | Directions, POIs, isochrones, geocoding (+reverse), elevation, and more | `apiKey` | Yes | Unknown |
 | [OpenStreetMap](http://wiki.openstreetmap.org/wiki/API) | Navigation, geolocation and geographical data | `OAuth` | No | Unknown |
 | [OpenTopography Catalog](https://portal.opentopography.org/apidocs/) | Find lidar point clouds and raster elevation datasets within a geographic bounding box | No | Yes | Yes |
