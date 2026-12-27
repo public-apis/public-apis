@@ -431,18 +431,15 @@ class TestValidadeFormat(unittest.TestCase):
             '|---|---|---|---|---|',
             '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
             '| [AB](https://www.ex.com) | Desc | `apiKey` |',  # missing https and cors
+            '| [Z](https://example.com)',  # missing closing delimiter
             '| [AC](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |',
         ]
 
-        current_segments_num = 3
-
         err_msgs = check_file_format(lines=incorrect_format)
-        expected_err_msg = f'(L008) entry does not have all the required columns (have {current_segments_num}, need {num_segments})'
-
-        self.assertIsInstance(err_msgs, list)
-        self.assertEqual(len(err_msgs), 1)
-        err_msg = err_msgs[0]
-        self.assertEqual(err_msg, expected_err_msg)
+        self.assertEqual(err_msgs, [
+            f'(L008) entry does not have all the required columns (have 3, need {num_segments})',
+            f'(L009) entry does not have all the required columns (have 0, need {num_segments})',
+        ])
 
     def test_check_file_format_without_1_space_between_the_segments(self):
         incorrect_format = [
