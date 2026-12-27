@@ -2805,6 +2805,7 @@ API | Description | Auth | HTTPS | CORS |
 | [BuyWhere](https://buywhere.ai) | Real-time product catalog API for AI agents across merchants in 7 countries (SG, MY, TH, VN, PH, ID, US) | `apiKey` | Yes | Unknown |
 | [CartScout](https://rapidapi.com/veselinveselinov06/api/cartscout-api) | Price, stock, variants and GTIN from Shopify, WooCommerce, Walmart and eBay product pages | `apiKey` | Yes | Unknown |
 | [CheckedPromo](https://checkedpromo.com/feed/) | Promo codes for hosting, AI tools and eSIMs, each with its last check date and method | No | Yes | Yes |
+| [Compatify](https://compatify.io/docs) | Check if an accessory, part or refill works with a device or appliance, with the source named | `apiKey` | Yes | Unknown |
 | [CompsAPI](https://compsapi.com/docs) | Sold eBay listings with 3 years of price history, plus sold prices from 12 more marketplaces | `apiKey` | Yes | Yes |
 | [DeepScout](https://docs.deepscout.ai) | Scrape product data from any e-shop and match the same products across shops, without EAN | `apiKey` | Yes | No |
 | [Digi-Key](https://www.digikey.com/en/resources/api-solutions) | Retrieve price and inventory of electronic components as well as place orders | `OAuth` | Yes | Unknown |
