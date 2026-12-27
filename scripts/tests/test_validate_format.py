@@ -160,6 +160,15 @@ class TestValidadeFormat(unittest.TestCase):
         self.assertIsInstance(err_msgs, list)
         self.assertEqual(len(err_msgs), 0)
         self.assertEqual(err_msgs, [])
+
+    def test_check_description_with_empty_description(self):
+        desc = ''
+
+        err_msgs = check_description(0, desc)
+
+        expected_err_msg = '(L001) description should not be empty'
+
+        self.assertEqual(err_msgs, [expected_err_msg])
     
     def test_check_description_with_first_char_is_not_capitalized(self):
         desc = 'this is a fake description'
@@ -464,3 +473,23 @@ class TestValidadeFormat(unittest.TestCase):
         self.assertEqual(len(err_msgs), 1)
         err_msg = err_msgs[0]
         self.assertEqual(err_msg, expected_err_msg)
+
+    def test_check_file_format_with_last_category_without_min_entries(self):
+        incorrect_format = [
+            '## Index',
+            '* [A](#a)',
+            '',
+            '### A',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            '| [AA](https://www.ex.com) | Desc | `apiKey` | Yes | Yes |'
+        ]
+
+        err_msgs = check_file_format(lines=incorrect_format)
+
+        expected_err_msg = (
+            f'(L004) A category does not have the minimum '
+            f'{min_entries_per_category} entries (only has 1)'
+        )
+
+        self.assertEqual(err_msgs, [expected_err_msg])
