@@ -2151,6 +2151,7 @@ API | Description | Auth | HTTPS | CORS |
 | [TRTcompare](https://trtcompare.co/data) | US online testosterone (TRT) clinic cash prices, first-year costs and public records | No | Yes | Yes |
 | [Urgences Québec](https://sante.handled.tools/api) | Hourly emergency room occupancy, stretcher counts and wait times for every hospital in Quebec, Canada | No | Yes | Yes |
 | [VerifiedDose](https://verifieddose.com/data/) | US GLP-1 telehealth prices, each with the date we read it on the provider's own page | No | Yes | Yes |
+| [Waiting Times UK](https://api.waitingtimesuk.co.uk/) | NHS England hospital referral-to-treatment waiting times (142 trusts, 23 specialties) | No | Yes | Yes |
 | [WIMSTA Formula Registry](https://wimsta.com/registry/) | Source-verified body-composition and energy formulas (BMI, body fat, BMR) as JSON | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
