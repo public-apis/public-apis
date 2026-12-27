@@ -2398,6 +2398,7 @@ API | Description | Auth | HTTPS | CORS |
 | [AI Token Price](https://aitokenprice.com/data) | AI model API prices, price history and daily price index | No | Yes | Yes |
 | [API Setu](https://www.apisetu.gov.in/) | An Indian Government platform that provides a lot of APIS for KYC, business, education & employment | No | Yes | Yes |
 | [APIllow](https://apillow.co/docs.html) | Zillow property data: 50+ fields per listing by address, URL, ZPID or ZIP, with sold data and comps | `apiKey` | Yes | Yes |
+| [Archive Genocide](https://api.archivegenocide.com/) | Dated, sourced records of 156,000+ documented videos and photos from Gaza and the West Bank | No | Yes | Yes |
 | [Archive.org](https://archive.readme.io/docs) | The Internet Archive | No | Yes | No |
 | [askdatacenter](https://askdatacenter.com/hub/openapi.json) | Public datasets with source and licence: search, CSV and Parquet slices, MCP for agents | No | Yes | Yes |
 | [Auregistre](https://auregistre.fr/api) | French company history from the official gazette (BODACC) since 2008, with insolvency counts | No | Yes | Yes |
