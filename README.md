@@ -3209,6 +3209,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Icelandic APIs](http://docs.apis.is/) | Open APIs that deliver services in or regarding Iceland | No | Yes | Unknown |
 | [Impala Hotel Bookings](https://docs.impala.travel/docs/booking-api/) | Hotel content, rates and room bookings | `apiKey` | Yes | No |
 | [India EV Charging Stations](https://ev-charging-stations-api.vercel.app/docs) | Directory of public EV charging stations across India with connector and power specs | No | Yes | Yes |
+| [Italy Fuel Prices](https://rapidapi.com/bianchiniluka/api/italy-fuel-prices-api) | Daily petrol, diesel, LPG and methane prices per gas station in Italy (MIMIT data) | `apiKey` | Yes | No |
 | [Izi](http://api-docs.izi.travel/) | Audio guide for travellers | `apiKey` | Yes | Unknown |
 | [Ktemia](https://www.ktemia.com/docs/api/) | Flight, hotel and car rental prices from 100+ airlines and booking sites, with booking links | `apiKey` | Yes | No |
 | [Land Transport Authority DataMall, Singapore](https://datamall.lta.gov.sg/content/dam/datamall/datasets/LTA_DataMall_API_User_Guide.pdf) | Singapore transport information | `apiKey` | No | Unknown |
