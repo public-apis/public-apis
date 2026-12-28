@@ -1996,6 +1996,7 @@ API | Description | Auth | HTTPS | CORS |
 | [INEI](http://iinei.inei.gob.pe/microdatos/) | Peruvian Statistical Government Open Data | No | No | Unknown |
 | [Interpol Red Notices](https://interpol.api.bund.dev/) | Access and search Interpol Red Notices | No | Yes | Unknown |
 | [Istanbul (İBB) Open Data](https://data.ibb.gov.tr) | Data sets from the İstanbul Metropolitan Municipality (İBB) | No | Yes | Unknown |
+| [KG SERVICES Data](https://api.kjgservices.co.uk) | UK and EU public tenders, clinical trials, planning, CQC care providers and food hygiene ratings | No | Yes | Yes |
 | [Koubo Radar](https://koubo-radar-ivory.vercel.app/agents/) | Japanese municipal public procurement notices (open sample, no key) | No | Yes | Yes |
 | [Kurtaxe](https://keyset.cloud/kurtaxe/api/) | German tourist tax (Kurtaxe) rates by municipality, each quoted from the municipal statute | No | Yes | Yes |
 | [Label Clerk](https://labelclerk.com/docs/) | 18 public U.S. FDA food ingredient and food-contact inventories with parsed GRAS response letters | No | Yes | No |
