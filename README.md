@@ -1092,6 +1092,7 @@ API | Description | Auth | HTTPS | CORS |
 | [RSS feed to JSON](https://rss-to-json-serverless-api.vercel.app) | Returns RSS feed in JSON format using feed URL | No | Yes | Yes |
 | [RubyGems](https://guides.rubygems.org/rubygems-org-api/) | Ruby gem metadata, versions, dependencies and search | No | Yes | Yes |
 | [SavePage.io](https://www.savepage.io) | A free, RESTful API used to screenshot any desktop, or mobile website | `apiKey` | Yes | Yes |
+| [ScrapeIt](https://docs.scrapeit.io/guide/quickstart) | Fetch web pages as Markdown and Google search results as JSON | `apiKey` | Yes | Unknown | [Run in Postman](https://www.postman.com/scrapeit-io/scrapeit-web-scraping-api/collection/yd0ukxw/scrapeit-google-serp-api-ai-overview-sources) |
 | [ScrapeNinja](https://scrapeninja.net) | Scraping API with Chrome fingerprint and residential proxies | `apiKey` | Yes | Unknown |
 | [ScraperApi](https://www.scraperapi.com) | Easily build scalable web scrapers | `apiKey` | Yes | Unknown |
 | [scraperBox](https://scraperbox.com/) | Undetectable web scraping API | `apiKey` | Yes | Yes |
