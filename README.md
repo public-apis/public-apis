@@ -82,6 +82,7 @@ Join our [Discord server](https://discord.com/invite/hgjA78638n/?utm_source=Gith
 | [DataToll](https://datatoll.app/developers) | Live public commercial data: Google Ads, ATS jobs, Shopify stores, YouTube transcripts and patents | No | `stdio`, `HTTP` | [Glama](https://glama.ai/mcp/connectors/app.datatoll/commercial-intel) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=app.datatoll) |
 | [Disban](https://disban.io/docs#mcp) | Check if a signup email is disposable, free, an alias, testing, parked or unknown | `apiKey` | `stdio`, `HTTP` | [Glama](https://glama.ai/mcp/connectors/io.disban/disban) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.disban) |
 | [Dispola](https://dispola.ca/en) | Same-day appointment openings at Quebec salons and clinics: hair, nails, massage, physio | No | `HTTP` | [Glama](https://glama.ai/mcp/connectors/ca.dispola/places) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ca.dispola) |
+| [domain-mail-mcp](https://github.com/eitan02581/domain-mail-mcp) | SPF, DKIM, DMARC and MX audits, email validation, RDAP/WHOIS, DNS and security headers | `apiKey` | `stdio` | [Glama](https://glama.ai/mcp/servers/eitan02581/domain-mail-mcp) |
 | [ebbr](https://ebbr.dev/en/mcp) | Search published in-stock VPS availability and monthly prices | No | `HTTP` | [Glama](https://glama.ai/mcp/connectors/dev.ebbr/mcp) |
 | [Edgepedia](https://github.com/EdgePlat/edgepedia-mcp) | Search and read Edgepedia, a free and growing encyclopedia with citations | No | `HTTP` | [Glama](https://glama.ai/mcp/connectors/ai.edgechat/edgepedia) |
 | [ETFIQ](https://etfiq.com/mcp/) | US ETF holdings, flows, fees, returns and scorecards, dated and sourced, recomputed nightly | No | `HTTP` | [Glama](https://glama.ai/mcp/connectors/com.etfiq/etfiq) |
@@ -598,6 +599,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Google Calendar](https://developers.google.com/google-apps/calendar/) | Display, create and modify Google calendar events | `OAuth` | Yes | Unknown |
 | [Hàbil](https://habil-api.mute-bush-e248.workers.dev/docs) | Holidays, business days and SLA due dates for 250 countries, plus Spanish legal deadlines | `apiKey` | Yes | Yes |
 | [Hebrew Calendar](https://www.hebcal.com/home/developer-apis) | Convert between Gregorian and Hebrew, fetch Shabbat and Holiday times, etc | No | Yes | Yes |
+| [HolidayCal](https://holidaycal-api.egltd.workers.dev/) | Public holidays and business days for 251 countries, plus business-day and SLA date math | `apiKey` | Yes | Yes |
 | [HolidayExplore](https://holidayexplore.com/api-docs/) | Global public holidays and bank closures | No | Yes | Yes |
 | [Holidays](https://holidayapi.com/) | Historical data regarding holidays | `apiKey` | Yes | Unknown |
 | [India Public Holidays](https://calendar-api-web.vercel.app/docs) | Official Indian public holidays for the Central government and 36 states/UTs | No | Yes | Yes |
@@ -1304,6 +1306,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Disban](https://disban.io/docs) | Classify email domains as disposable, free, alias, testing or parked to block fake signups | `apiKey` | Yes | No |
 | [Disify](https://www.disify.com/) | Validate and detect disposable and temporary email addresses | No | Yes | Yes |
 | [DropMail](https://dropmail.me/api/#live-demo) | GraphQL API for creating and managing ephemeral e-mail inboxes | No | Yes | Unknown |
+| [EmailCheck](https://rapidapi.com/elnekaveapis/api/emailcheck-api1) | Email validation with MX, disposable-domain, role-account and typo checks | `apiKey` | Yes | Yes |
 | [Email Spam Tester](https://email-spam-tester.com/api-docs/) | Send a test message and get a spam score, 41 checks with RFC citations and a fix plan | No | Yes | Yes |
 | [EmailDomainCheck](https://emaildomaincheck.com/email-api) | Disposable email domain check against four open blocklists, domain only | No | Yes | Yes |
 | [EmailJS](https://www.emailjs.com/docs/) | Send emails directly from client-side JavaScript without a backend server | `apiKey` | Yes | Yes |
@@ -1328,6 +1331,7 @@ API | Description | Auth | HTTPS | CORS |
 | [MailMint](https://mailmint.app.mintapis.com/docs) | Parse inbound emails into JSON fields you define, each with a confidence score and evidence | `apiKey` | Yes | No |
 | [MailRambo](https://www.mailrambo.com/developers) | Verify email deliverability with a strict yes/no, disposable and catch-all detection | `apiKey` | Yes | No |
 | [MailSenpai DNS Check](https://en.mailsenpai.com/dns-check-api/) | Check a domain's SPF, DKIM, DMARC and MX records and get what to fix, with the values to publish | No | Yes | Yes |
+| [MailAuth Check](https://rapidapi.com/elnekaveapis/api/mailauth-check-api) | SPF, DKIM, DMARC, MX, MTA-STS, TLS-RPT and BIMI audit with a score and DNS fixes | `apiKey` | Yes | Yes |
 | [MailTester Ninja](https://mailtester.ninja/api/) | Verify email addresses live with the mail server, catch-all and disposable detection, free tier | `apiKey` | Yes | Yes |
 | [Mailtrap](https://mailtrap.io) | Email API and SMTP for sending transactional and bulk emails, with email testing sandbox for safe development | `apiKey` | Yes | Unknown |
 | [MyTempMail](https://mytempmail.cc/developers/) | Disposable receive-only inboxes for testing signup and verification emails | No | Yes | No |
@@ -1508,6 +1512,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Helium](https://heliumtrades.com/mcp-page/) | News with media bias scoring, balanced news synthesis, live market data, AI options pricing | No | Yes | Yes | |
 | [Hotstoks](https://hotstoks.com?utm_source=public-apis) | Stock market data powered by SQL | `apiKey` | Yes | Yes | |
 | [IBAN Analyzer](https://iban-analyzer.com/free-iban-api) | Resolve an IBAN to its bank name, BIC, city and address for 60+ countries | No | Yes | Yes | |
+| [IBAN Check](https://ibancheck-api.egltd.workers.dev/) | Validate, parse and repair IBANs from 102 countries and check BIC/SWIFT format | `apiKey` | Yes | Yes |
 | [IBANforge](https://ibanforge.com/docs) | IBAN checks and sourced bank/BIC references; free format checks and a keyless validation trial | `apiKey` | Yes | No |
 | [IEX Cloud](https://iexcloud.io/docs/api/) | Realtime & Historical Stock and Market Data | `apiKey` | Yes | Yes | |
 | [IG](https://labs.ig.com/gettingstarted) | Spreadbetting and CFD Market Data | `apiKey` | Yes | Unknown | |
