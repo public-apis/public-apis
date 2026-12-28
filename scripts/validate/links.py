@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 
+import ipaddress
 import re
 import sys
 import random
 from typing import List, Tuple
+from urllib.parse import urlparse
 
 import requests
 from requests.models import Response
@@ -93,6 +95,32 @@ def get_host_from_link(link: str) -> str:
     return host
 
 
+def is_host_safe(host: str) -> bool:
+    """Return False when host targets a private or local address (SSRF guard).
+
+    Domain names are allowed: they cannot be reliably classified without a
+    DNS lookup. IP addresses that are loopback, link-local, private,
+    multicast, reserved or unspecified are rejected so the link checker
+    never fetches internal services such as cloud metadata.
+    shortcut: domain names are not resolved, so a DNS-rebind to a private
+    address would still be fetched; upgrade by resolving the host and
+    re-checking the resolved IP before requesting.
+    """
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return True
+
+    return not (
+        ip.is_unspecified
+        or ip.is_private
+        or ip.is_loopback
+        or ip.is_link_local
+        or ip.is_multicast
+        or ip.is_reserved
+    )
+
+
 def has_cloudflare_protection(resp: Response) -> bool:
     """Checks if there is any cloudflare protection in the response.
 
@@ -165,6 +193,14 @@ def check_if_link_is_working(link: str) -> Tuple[bool, str]:
     error_message = ''
 
     try:
+        parsed = urlparse(link)
+        if parsed.scheme not in ('http', 'https'):
+            return (True, f'ERR:SCHEME: unsupported scheme {parsed.scheme!r} : {link}')
+
+        host = parsed.hostname or get_host_from_link(link)
+        if not is_host_safe(host):
+            return (True, f'ERR:HOST: private or local host {host!r} : {link}')
+
         resp = requests.get(link, timeout=25, headers={
             'User-Agent': fake_user_agent(),
             'host': get_host_from_link(link)
