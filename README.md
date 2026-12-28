@@ -1284,6 +1284,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Yople](https://yople.org/agents) | Retrieve workflow steps, responsible roles and approval gates as JSON | No | Yes | Yes |
 | [Zube](https://zube.io/docs/api) | Full stack project management | `OAuth` | Yes | Unknown |
 | [Zero Retention PDF](https://xeropdf.com) | Zero-retention HTML to PDF conversion | `apiKey` | Yes | Unknown |
+| [ZuvoSign](https://zuvosign.com/developers/docs) | Send PDFs for e-signature, embed signing, get webhooks and verify signed PDFs | `apiKey` | Yes | No |
 
 **[⬆ Back to Index](#index)**
 <br >
