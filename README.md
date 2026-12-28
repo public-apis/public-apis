@@ -1438,6 +1438,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Suumer](https://suumer.com/api) | Local US events by town and date (trivia, live music, karaoke), each checked at its source | No | Yes | Yes |
 | [Things To Do](https://thingstodoapi.com/docs/) | Local events in plain words: concerts, pop-ups, markets, classes, gallery nights | No | Yes | Yes |
 | [Ticketmaster](http://developer.ticketmaster.com/products-and-docs/apis/getting-started/) | Search events, attractions, or venues | `apiKey` | Yes | Unknown |
+| [TicketMotion](https://www.ticketmotion.com/llms.txt) | Search live events worldwide and list tickets on sale with final prices | No | Yes | Yes |
 
 **[⬆ Back to Index](#index)**
 <br >
