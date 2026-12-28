@@ -2777,6 +2777,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EmailRep](https://docs.emailrep.io/) | Email address threat and risk prediction | No | Yes | Unknown |
 | [EPSS](https://api.first.org/epss/) | Exploit Prediction Scoring System scores for CVEs, published daily by FIRST | No | Yes | Yes |
 | [Escape](https://github.com/polarspetroll/EscapeAPI) | An API for escaping different kind of queries | No | Yes | No |
+| [ExploitPulse (SentinelLedger)](https://shuteng8787-sudo.github.io/sentinelledger/d2/) | OSV.dev, CISA KEV and FIRST EPSS velocity JSON for 30 AI stack packages | No | Yes | Yes |
 | [Fencer Intel](https://intel.fencer.dev/docs) | Free merged CVE, GHSA and OSV feed, with RSS, JSON, and a lockfile or SBOM check | No | Yes | Yes |
 | [FilterLists](https://filterlists.com) | Lists of filters for adblockers and firewalls | No | Yes | Unknown |
 | [FingerprintJS Pro](https://dev.fingerprintjs.com/docs) | Fraud detection API offering highly accurate browser fingerprinting | `apiKey` | Yes | Yes |
