@@ -1308,6 +1308,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EmailDomainCheck](https://emaildomaincheck.com/email-api) | Disposable email domain check against four open blocklists, domain only | No | Yes | Yes |
 | [EmailJS](https://www.emailjs.com/docs/) | Send emails directly from client-side JavaScript without a backend server | `apiKey` | Yes | Yes |
 | [Email Validation](https://www.abstractapi.com/email-verification-validation-api) | Validate email addresses for deliverability and spam | `apiKey` | Yes | Yes |
+| [Email Validation](https://email-validation.org/docs/) | Validate one address or lists of up to 1M rows, with up to 500 free credits on sign-up | `apiKey` | Yes | Yes |
 | [Email Validator by LifeStep](https://email.lifestep.io) | Validate email syntax and MX, detect disposable/role addresses, suggest typo fixes | No | Yes | Yes |
 | [Email Verifier](https://emailverifier.dev/docs/api) | Verify emails for deliverability, disposable domains, role addresses and typos | `apiKey` | Yes | No |
 | [Emailit](https://emailit.com/docs/api-reference/) | EU-hosted transactional email API, inbound email, webhooks and DMARC (3,000 free/mo) | `apiKey` | Yes | Unknown |
