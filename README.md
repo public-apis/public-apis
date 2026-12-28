@@ -598,6 +598,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Google Calendar](https://developers.google.com/google-apps/calendar/) | Display, create and modify Google calendar events | `OAuth` | Yes | Unknown |
 | [Hàbil](https://habil-api.mute-bush-e248.workers.dev/docs) | Holidays, business days and SLA due dates for 250 countries, plus Spanish legal deadlines | `apiKey` | Yes | Yes |
 | [Hebrew Calendar](https://www.hebcal.com/home/developer-apis) | Convert between Gregorian and Hebrew, fetch Shabbat and Holiday times, etc | No | Yes | Yes |
+| [Holiday-Ray](https://docs.holidayray.dev) | Public holidays and days off for Nordic and European countries | `apiKey` | Yes | No |
 | [HolidayExplore](https://holidayexplore.com/api-docs/) | Global public holidays and bank closures | No | Yes | Yes |
 | [Holidays](https://holidayapi.com/) | Historical data regarding holidays | `apiKey` | Yes | Unknown |
 | [India Public Holidays](https://calendar-api-web.vercel.app/docs) | Official Indian public holidays for the Central government and 36 states/UTs | No | Yes | Yes |
