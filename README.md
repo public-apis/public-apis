@@ -703,6 +703,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Bybit](https://www.bybit.com/docs/v5/introduction) | Cryptocurrency data feed and algorithmic trading | `apiKey` | Yes | Unknown |
 | [CapTicker](https://capticker.com/developers) | Crypto prices from 13 exchanges, why coins moved, whale positions, liquidation levels, ETF flows | No | Yes | Yes |
 | [ChainK9](https://api.chaink9.com) | Honeypot and hidden-tax checks for BSC, Ethereum, Base and Arc tokens; free verdict endpoint, no key | No | Yes | Yes |
+| [Chord](https://getchord.xyz/docs) | DEX swap quotes, unsigned swap transactions and on-chain trade data on Ethereum, Base, Arbitrum, BNB Chain, Monad and more | No | Yes | Yes |
 | [CoinAPI](https://docs.coinapi.io/) | All Currency Exchanges integrate under a single api | `apiKey` | Yes | No |
 | [Coinbase](https://developers.coinbase.com) | Bitcoin, Bitcoin Cash, Litecoin and Ethereum Prices | `apiKey` | Yes | Unknown |
 | [Coinbase Pro](https://docs.pro.coinbase.com/#api) | Cryptocurrency Trading Platform | `apiKey` | Yes | Unknown |
