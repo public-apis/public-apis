@@ -2725,6 +2725,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Paleobiology Database](https://paleobiodb.org/data1.2/) | Search fossil occurrences, collections and taxonomic records by location and geological age | No | Yes | Yes |
 | [Purple Air](https://www2.purpleair.com/) | Real Time Air Quality Monitoring | No | Yes | Unknown |
 | [RCSB PDB](https://data.rcsb.org/) | 3D structures of proteins and nucleic acids | No | Yes | Yes |
+| [RealityNext](https://realitynext.com/openapi.json) | Planet positions and history for published dates; yearly moon phases, eclipses and retrogrades | No | Yes | Yes |
 | [Remote Calc](https://github.com/elizabethadegbaju/remotecalc) | Decodes base64 encoding and parses it to return a solution to the calculation in JSON | No | Yes | Yes |
 | [SatNOGS](https://docs.satnogs.org/projects/satnogs-network/en/stable/api.html) | Satellite observations from open ground stations | No | Yes | Unknown |
 | [Semantic Scholar](https://api.semanticscholar.org/) | Academic search engine for papers, authors, and citations | No | Yes | Unknown |
