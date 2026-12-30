@@ -446,11 +446,8 @@ API | Description | Auth | HTTPS | CORS |
 | [Verifyum](https://verifyum.com/agents) | File timestamp proofs anchored on Solana from a locally computed commitment, no file upload | No | Yes | No |
 | [Walltime](https://walltime.info/api.html) | To retrieve Walltime's market info | No | Yes | Unknown |
 | [Watchdata](https://docs.watchdata.io) | Provide simple and reliable API access to Ethereum blockchain | `apiKey` | Yes | Unknown |
-<<<<<<< HEAD
 | [WealthVille](https://wealthville.net/developers) | DeFi liquidity pool scores and Enter/Hold/Exit signals across Solana and EVM chains | No | Yes | Yes |
-=======
 | [ZecBlock](https://zecblock.com/docs) | Zcash blocks, transactions, addresses, mempool and shielded pool balances | No | Yes | Yes |
->>>>>>> up/master
 
 **[⬆ Back to Index](#index)**
 <br >
