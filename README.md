@@ -1874,6 +1874,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Mapricot](https://mapricot.com/docs/) | Geocoding, places, routing, and IP geolocation, with 250,000 free requests every 30 days | `apiKey` | Yes | Yes |
 | [Mexico](https://github.com/IcaliaLabs/sepomex) | Mexico RESTful zip codes API | No | Yes | Unknown |
 | [Moradas](https://moradas.dev/docs) | Portuguese address autocomplete and 7-digit postal codes (CP7) | No | Yes | Yes |
+| [My IP Help](https://www.myiphelp.com/api-docs/) | IP geolocation, ASN and a 0-100 risk score with its main reason, free key | `apiKey` | Yes | Yes |
 | [MyPincode](https://mypincode.live) | Indian PIN code and postal office lookup | No | Yes | Unknown |
 | [Network Data Labs](https://www.networkdatalabs.com/docs) | IP geolocation with accuracy radius, ASN, and flags for Tor exits, known VPN networks and hosting | `apiKey` | Yes | No |
 | [Nominatim](https://nominatim.org/release-docs/latest/api/Overview/) | Provides worldwide forward / reverse geocoding | No | Yes | Yes |
