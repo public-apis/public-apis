@@ -1872,6 +1872,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Mapmira](https://mapmira.com/docs/) | Geocoding, reverse geocoding, routing and map matching with speed limits; free monthly tier | `apiKey` | Yes | Yes |
 | [MapQuest](https://developer.mapquest.com/) | To access tools and resources to map the world | `apiKey` | Yes | No | Yes
 | [Mapricot](https://mapricot.com/docs/) | Geocoding, places, routing, and IP geolocation, with 250,000 free requests every 30 days | `apiKey` | Yes | Yes |
+| [MetaAPI Zipcodes](https://metaapi.io/docs/zipcodes) | US zipcodes and Canadian postal areas by radius or census data, with GeoJSON boundaries | `apiKey` | Yes | No |
 | [Mexico](https://github.com/IcaliaLabs/sepomex) | Mexico RESTful zip codes API | No | Yes | Unknown |
 | [Moradas](https://moradas.dev/docs) | Portuguese address autocomplete and 7-digit postal codes (CP7) | No | Yes | Yes |
 | [MyPincode](https://mypincode.live) | Indian PIN code and postal office lookup | No | Yes | Unknown |
