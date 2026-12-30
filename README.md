@@ -3237,6 +3237,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Tankerkoenig](https://creativecommons.tankerkoenig.de/swagger/) | German realtime gas/diesel prices | `apiKey` | Yes | Yes |
 | [The Dwell](https://the-dwell.com/api) | US port congestion: vessels waiting, container and rail dwell, port volumes and imports | No | Yes | Yes |
 | [TieredTravel](https://tieredtravel.com/api-docs) | Daily travel costs at budget, mid-range and luxury for 100 cities, plus walking routes | No | Yes | No |
+| [track.fly](https://www.track.fly/data) | Live status, delays and ground stops for U.S. domestic flights, airports, routes and airlines | No | Yes | No |
 | [TransCAPI](https://www.transcapi.com/docs) | Live bus and rail departures, vehicles, disruptions and journey planning for Great Britain | `apiKey` | Yes | Yes |
 | [TransitLand](https://www.transit.land/documentation/datastore/api-endpoints.html) | Transit Aggregation | No | Yes | Unknown |
 | [TransitRadar](https://transitradar.co.uk/scalar/) | Live GB train and bus departures, train positions, journey planning and a daily punctuality archive | No | Yes | No |
