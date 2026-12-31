@@ -856,6 +856,7 @@ API | Description | Auth | HTTPS | CORS |
 |---|:---|:---|:---|:---|
 | [VATlayer](https://vatlayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers) | VAT number validation | `apiKey` | Yes | Unknown | |
 | [Attestwire](https://api.attestwire.com/docs) | Validate EN 16931 e-invoices: XRechnung, ZUGFeRD, Factur-X, Peppol BIS | `apiKey` | Yes | Yes |
+| [CheckEUVAT](https://checkeuvat.com/en/api/) | EU VAT, IBAN and Peppol format/checksum validation plus e-invoicing mandates | `apiKey` | Yes | Yes |
 | [CheckVAT](https://checkvatnumber.co.uk/vat-api) | UK and EU VAT number checks: live EU VIES lookups and UK format and check digit validation | No | Yes | Yes |
 | [EU B2B Compliance](https://compliance.bltech.tech/) | Factur-X PDF/A-3, live OpenPeppol, 31 EU VAT & VIES, FR INSEE, SEPA pain.001 XML & EPC QR | No | Yes | Yes |
 | [EU VAT Format Check](https://rapidapi.com/sorobandataworks/eu-vat-number-format-checksum-checker) | EU VAT format and check-digit checker for 11 countries (format only, not a registration check) | `apiKey` | Yes | Yes |
