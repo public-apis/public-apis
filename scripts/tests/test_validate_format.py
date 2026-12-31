@@ -237,7 +237,7 @@ class TestValidadeFormat(unittest.TestCase):
 
     def test_check_auth_with_invalid_auth(self):
         auth_invalid_without_backtick = ['Yes', 'yes', 'no', 'random', 'Unknown']
-        auth_invalid_with_backtick = ['`Yes`', '`yes`', '`no`', '`random`', '`Unknown`']
+        auth_invalid_with_backtick = ['`Yes`', '`yes`', '`no`', '`random`', '`Unknown`', '`api`Key`']
 
         for auth in auth_invalid_without_backtick:
             with self.subTest():

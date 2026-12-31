@@ -135,7 +135,7 @@ def check_auth(line_num: int, auth: str) -> List[str]:
         err_msg = error_message(line_num, 'auth value is not enclosed with `backticks`')
         err_msgs.append(err_msg)
 
-    if auth.replace(backtick, '') not in auth_keys:
+    if auth.strip(backtick) not in auth_keys:
         err_msg = error_message(line_num, f'{auth} is not a valid Auth option')
         err_msgs.append(err_msg)
     
