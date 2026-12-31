@@ -757,8 +757,8 @@ API | Description | Auth | HTTPS | CORS |
 | [IsMarketUp Climate](https://ismarketup.com/climate) | Daily crypto market index from -4 to +4, with full history in JSON and CSV | No | Yes | Yes |
 | [Kraken](https://docs.kraken.com/exchange/guides/rest/introduction) | Cryptocurrencies Exchange | `apiKey` | Yes | Unknown |
 | [KuCoin](https://docs.kucoin.com/) | Cryptocurrency Trading Platform | `apiKey` | Yes | Unknown |
-| [Leverage Ceiling](https://signalcheckerhq.org/leverage-ceiling/) | Daily highest leverage that 99% of real entries survived, 12 coins | No | Yes | Yes |
 | [LanovaCrypto](https://lanovacrypto.com/developers/) | Token safety verdicts, rug-pull checks, and new-coin scan summaries | No | Yes | Yes |
+| [Leverage Ceiling](https://signalcheckerhq.org/leverage-ceiling/) | Daily highest leverage that 99% of real entries survived, 12 coins | No | Yes | Yes |
 | [Localbitcoins](https://localbitcoins.com/api-docs/) | P2P platform to buy and sell Bitcoins | No | Yes | Unknown |
 | [Lucyd](https://lucyd.trade/api-docs) | Bitcoin Up/Down prediction markets on testnet: markets, trades, positions, order books | No | Yes | Yes |
 | [MadeOnSol](https://madeonsol.com/developer) | Real-time Solana & Robinhood Chain KOL trades, deployer reputation, and DEX activity | `apiKey` | Yes | Yes |
