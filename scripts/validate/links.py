@@ -260,13 +260,13 @@ if __name__ == '__main__':
     if num_args < 2:
         print('No .md file passed')
         sys.exit(1)
-    elif num_args == 3:
+    elif num_args >= 3:
         third_arg = sys.argv[2].lower()
 
-        if third_arg == '-odlc' or third_arg == '--only_duplicate_links_checker':
+        if num_args == 3 and third_arg in ('-odlc', '--only_duplicate_links_checker'):
             only_duplicate_links_checker = True
         else:
-            print(f'Third invalid argument. Usage: python {__file__} [-odlc | --only_duplicate_links_checker]')
+            print(f'Invalid arguments. Usage: python {__file__} <file.md> [-odlc | --only_duplicate_links_checker]')
             sys.exit(1)
 
     filename = sys.argv[1]

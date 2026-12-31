@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from validate.links import find_links_in_text
 from validate.links import check_duplicate_links
@@ -14,6 +18,22 @@ class FakeResponse():
         self.status_code = code
         self.headers = headers
         self.text = text
+
+
+class TestLinkCheckerCLI(unittest.TestCase):
+
+    def test_rejects_extra_arguments_after_duplicate_only_flag(self):
+        script = Path(__file__).resolve().parents[1] / 'validate' / 'links.py'
+        with tempfile.TemporaryDirectory() as directory:
+            filename = Path(directory) / 'README.md'
+            filename.write_text('No links here.', encoding='utf-8')
+            result = subprocess.run(
+                [sys.executable, str(script), str(filename), '-odlc', 'extra'],
+                capture_output=True, text=True,
+            )
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Usage:', result.stdout)
 
 
 class TestValidateLinks(unittest.TestCase):
