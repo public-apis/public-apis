@@ -882,6 +882,7 @@ API | Description | Auth | HTTPS | CORS |
 ### Development
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
+| [LegacyStore Turnstile](https://legacystore.store/turnstile) | Cloudflare Turnstile solver returning a token for a sitekey and page URL | `apiKey` | Yes | No |
 | [The Networkery](https://thenetworkery.com/api) | DNS, email authentication, TLS, BGP/RPKI, WHOIS and subnet checks with plain-English findings | No | Yes | Yes |
 | [Userstack](https://userstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers) | Secure User-Agent String Lookup JSON API | `OAuth` | Yes | Unknown |
 | [12happy](https://be.12hpy.com/docs/api) | Create uptime monitors and read incidents, uptime and response times; the free plan includes a key | `apiKey` | Yes | Yes |
