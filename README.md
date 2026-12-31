@@ -2945,6 +2945,7 @@ API | Description | Auth | HTTPS | CORS |
 | [ShortsIntel](https://www.shortsintel.com/docs) | TikTok, Instagram Reels, YouTube Shorts and Meta ad data, plus AI video analysis | `apiKey` | Yes | No |
 | [ShortSync](https://www.shortsync.app/docs/api) | Publish and schedule videos, images and posts to TikTok, YouTube, Instagram, Snapchat and more | `apiKey` | Yes | Unknown |
 | [Slack](https://api.slack.com/) | Team Instant Messaging | `OAuth` | Yes | Unknown |
+| [Social Scraper](https://socialscraper.ai/docs/api) | Public posts, comments, profiles, search and video transcripts from 17 social networks in one schema | `apiKey` | Yes | No |
 | [SocialAPI](https://socialapi.sh/docs) | Public profiles, posts, comments and trends from TikTok, Instagram, YouTube, X, Reddit and more | `apiKey` | Yes | No |
 | [SocialCrawl](https://www.socialcrawl.dev/docs) | Social and commerce data from 50+ platforms in one JSON schema | `apiKey` | Yes | Yes |
 | [SocialSwarm](https://social-swarm-main-aa77a19.zuplo.site) | Turn articles into ready-to-post X thread drafts with different hooks | `apiKey` | Yes | No |
