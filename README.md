@@ -348,6 +348,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Scanify](https://scanify.to/developers) | Checks links for phishing: redirects, domain age, look-alike brands, then allow, review or block | `apiKey` | Yes | Yes |
 | [Scanii](https://docs.scanii.com/) | Simple REST API that can scan submitted documents/files for the presence of threats | `apiKey` | Yes | Yes |
 | [ScanMalware](https://scanmalware.com) | Scan URLs in a sandboxed browser and search past scans by domain, IP, ASN, JARM or favicon hash | No | Yes | Yes |
+| [SniffCat](https://sniffcat.com/documentation/api) | IP abuse lookup, reporting and threat intelligence | `apiKey` | Yes | Yes |
 | [URLhaus](https://urlhaus-api.abuse.ch/) | Bulk queries and Download Malware Samples | No | Yes | Yes |
 | [URLScan.io](https://urlscan.io/about-api/) | Scan and Analyse URLs | `apiKey` | Yes | Unknown |
 | [VirusTotal](https://docs.virustotal.com/reference/overview) | VirusTotal File/URL Analysis | `apiKey` | Yes | Unknown |
