@@ -3,10 +3,10 @@
 import re
 import sys
 import random
-from typing import List, Tuple
+from typing import TYPE_CHECKING, List, Tuple
 
-import requests
-from requests.models import Response
+if TYPE_CHECKING:
+    from requests.models import Response
 
 
 def find_links_in_text(text: str) -> List[str]:
@@ -93,7 +93,7 @@ def get_host_from_link(link: str) -> str:
     return host
 
 
-def has_cloudflare_protection(resp: Response) -> bool:
+def has_cloudflare_protection(resp: 'Response') -> bool:
     """Checks if there is any cloudflare protection in the response.
 
     Cloudflare implements multiple network protections on a given link,
@@ -160,6 +160,8 @@ def check_if_link_is_working(link: str) -> Tuple[bool, str]:
     If no errors are identified, the return will be a tuple with the
     first value False and the second an empty string.
     """
+
+    import requests
 
     has_error = False
     error_message = ''
