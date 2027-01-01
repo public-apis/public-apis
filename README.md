@@ -1554,6 +1554,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Sheru Wealth](https://www.sheruwealth.com/api-docs) | Fundamentals, ratios, shareholding and filings for 2,650 NSE (India) companies as free JSON | No | Yes | Yes | |
 | [SLDX](https://api.sldx.com.br/docs/) | Brazilian B3 stock quotes, dividends, fundamentals, FIIs, investment funds and exchange rates | `apiKey` | Yes | Yes |
 | [SmartAPI](https://smartapi.angelbroking.com/) | Gain access to set of <SmartAPI> and create end-to-end broking services | `apiKey` | Yes | Unknown | |
+| [SmarterDividends](https://smarterdividends.com/dividend-api) | Dividend history, yields, ex-dividend dates, raises and cuts for U.S. stocks and ETFs | No | Yes | Yes | |
 | [Stanza VAT Validator](https://stanzaapi.com/tools/vat-validator) | Validate EU and UK VAT numbers with country formats, checksums, and VIES status | `apiKey` | Yes | No | |
 | [StockData](https://www.StockData.org) | Real-Time, Intraday & Historical Market Data, News and Sentiment API | `apiKey` | Yes | Yes | |
 | [StockFit](https://api.stockfit.io/docs) | SEC filings, financial statements, earnings, ETF holdings and ownership data | `apiKey` | Yes | Yes | |
