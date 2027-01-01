@@ -77,6 +77,23 @@ class TestValidateLinks(unittest.TestCase):
             find_links_in_text(1)
             find_links_in_text(True)
 
+    def test_duplicate_links_ignore_scheme_and_host_case(self):
+        link = 'https://example.com/Docs'
+        links = [link, 'HTTPS://EXAMPLE.com/Docs/', 'https://Example.com/Docs']
+        self.assertEqual(check_duplicate_links(links), (True, [link]))
+        self.assertEqual(find_links_in_text(' '.join(links)), links)
+
+    def test_duplicate_links_preserve_distinct_resources(self):
+        links = [
+            'http://example.com/Docs',
+            'https://example.com/Docs',
+            'https://example.com/docs',
+            'https://example.com:8443/Docs',
+            'https://example.com/Docs?q=A',
+            'https://example.com/Docs?q=a',
+        ]
+        self.assertEqual(check_duplicate_links(links), (False, []))
+
     def test_if_check_duplicate_links_has_the_correct_return(self):
         result_1 = check_duplicate_links(self.duplicate_links)
         result_2 = check_duplicate_links(self.no_duplicate_links)
