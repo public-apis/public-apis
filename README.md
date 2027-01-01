@@ -1410,6 +1410,7 @@ API | Description | Auth | HTTPS | CORS |
 | [GridHub](https://grid-hub.app/developers) | Live wholesale electricity prices and demand across 25 grid zones | `apiKey` | Yes | Yes |
 | [GridVigil](https://gridvigil.com/developers) | Pressure scores, demand, generation mix and alerts for the 10 major U.S. power grids | No | Yes | Yes |
 | [GrünstromIndex](https://gruenstromindex.de/) | Green Power Index for Germany (Grünstromindex/GSI) | No | No | Yes |
+| [Güneş Üretimi](https://gunes.sbsolar.com.tr/api) | Solar PV yield for all 81 provinces of Turkey: yearly/monthly kWh per kWp, optimal tilt | No | Yes | Yes |
 | [IQAir](https://www.iqair.com/air-pollution-data-api) | Air quality and weather data | `apiKey` | Yes | Unknown |
 | [kanari](https://kanari.io/en/api) | Real-time worldwide wildfire detections, water bomber tracking and open fire archive | No | Yes | Yes |
 | [Landfill Near Me](https://landfill-near-me.com/data/api/) | US landfills, transfer stations and drop-off sites by coordinates or ZIP | `apiKey` | Yes | Yes |
