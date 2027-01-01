@@ -1026,6 +1026,7 @@ API | Description | Auth | HTTPS | CORS |
 | [latest@](https://latestat.com/api) | Latest versions and end-of-life dates for 500+ software products | No | Yes | Yes |
 | [License-API](https://github.com/cmccandless/license-api/blob/master/README.md) | Unofficial REST API for choosealicense.com | No | Yes | No |
 | [LinkBunny Placement Checker](https://getlinkbunny.com/docs/placement-checker.md) | Check if a public page links to a given URL and report anchor text, rel and nofollow | No | Yes | No |
+| [Lisirui Tools](https://lisirui.pages.dev/api/) | Free utility APIs: time, uuid, hash, base64, password, dice, quotes and blog data | No | Yes | Yes |
 | [Litport Free Proxy](https://litport.net/docs/free-proxy-api) | Live-tested HTTP, SOCKS4, and SOCKS5 proxies with latency, uptime, and geolocation | No | Yes | No |
 | [LiveOrDown](https://liveordown.com/developers) | Live up/down status of 240+ online services, checked every minute from 3 regions | No | Yes | Yes |
 | [Logs.to](https://logs.to/) | Generate logs | `apiKey` | Yes | Unknown |
