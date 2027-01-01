@@ -1152,6 +1152,7 @@ API | Description | Auth | HTTPS | CORS |
 | [uaid](https://ua.tn3w.dev/docs) | Browser, system, device or crawler from a user agent, and whether a crawler is genuine | No | Yes | Yes |
 | [unfurlr](https://unfurlr.onrender.com/docs) | Link-preview metadata for any URL: title, Open Graph, Twitter tags, favicon, oEmbed | `apiKey` | Yes | Yes |
 | [Unique.domains](https://unique.domains/api) | Analyse any domain name in depth and search 34 million one-word names for the right one to buy | No | Yes | Yes |
+| [Upwatchly](https://public-api.upwatchly.com/v1/docs) | Create uptime checks, read incidents and schedule maintenance windows | `apiKey` | Yes | Yes |
 | [UrlChart](https://urlchart.com) | Chart images from a URL, compatible with Google Image Charts; free tier without a key | No | Yes | No |
 | [URLpipe](https://urlpipe.dev/docs) | Turn a URL into Markdown, screenshots, metadata or Lighthouse audits, rendered in real Chrome | `apiKey` | Yes | No |
 | [Utilorax](https://utilorax.com/api) | 203 JSON endpoints: hashing, encoding, unit conversion, text, dates and file conversion | `apiKey` | Yes | Yes |
