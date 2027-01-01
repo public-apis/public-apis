@@ -1543,6 +1543,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Polycool Polymarket](https://polycoolapp.com/polymarket-api) | Polymarket top traders, trader profiles, smart money, whale trades, leaderboard and market odds | No | Yes | Yes | |
 | [Polygon](https://polygon.io/) | Historical stock market data | `apiKey` | Yes | Unknown | |
 | [PolyKal Fees](https://polymarket-kalshi.com/fee-schedule/) | Kalshi & Polymarket trading fee rates and formulas as verified JSON | No | Yes | Yes |
+| [POPS4 Filing Boards](https://www.pops4.com/boards/for-ai) | SEC 8-K events and company cards from US filings as JSON and CSV, with an MCP endpoint | No | Yes | Yes |
 | [Portfolio Optimizer](https://portfoliooptimizer.io/) | Portfolio analysis and optimization | No | Yes | Yes | |
 | [PSX Lens](https://api.psxlens.com/docs) | Pakistan Stock Exchange quotes, dividends, financials and company announcements | No | Yes | Yes |
 | [QuiVad](https://www.quivad.com/api) | Net short positions disclosed to 23 market regulators, fund by fund, since 2010 | No | Yes | Yes |
