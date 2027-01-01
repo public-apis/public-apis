@@ -1555,6 +1555,7 @@ API | Description | Auth | HTTPS | CORS |
 | [PipAtlas](https://pipatlas.com/api-docs) | Forex economic calendar JSON from the ForexFactory feed: time, currency, impact, forecast, previous | No | Yes | Yes |
 | [PIT Financial State](https://agent-economy-pit-evaluation.onrender.com/docs) | Point-in-time quarterly revenue for 20 U.S. issuers | `apiKey` | Yes | Unknown | |
 | [Plaid](https://www.plaid.com/docs) | Connect with user's bank accounts and access transaction data | `apiKey` | Yes | Unknown |
+| [PlainTariffs](https://plaintariffs.com/developers/) | US import duty by HTS number and country, layer by layer, from the official USITC tariff schedule | No | Yes | Yes |
 | [Polycool Polymarket](https://polycoolapp.com/polymarket-api) | Polymarket top traders, trader profiles, smart money, whale trades, leaderboard and market odds | No | Yes | Yes | |
 | [Polygon](https://polygon.io/) | Historical stock market data | `apiKey` | Yes | Unknown | |
 | [PolyKal Fees](https://polymarket-kalshi.com/fee-schedule/) | Kalshi & Polymarket trading fee rates and formulas as verified JSON | No | Yes | Yes |
