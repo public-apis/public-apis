@@ -1597,6 +1597,7 @@ API | Description | Auth | HTTPS | CORS |
 API | Description | Auth | HTTPS | CORS |
 |:---|:---|:---|:---|:---|
 | [BaconMockup](https://baconmockup.com/) | Resizable bacon placeholder images | No | Yes | Yes |
+| [BayanLab](https://bayanlab.com/docs) | Halal restaurants, grocers and mosques in the US and Canada; free 30-day sandbox key | `apiKey` | Yes | Yes |
 | [CalorieNinjas](https://calorieninjas.com/api) | Nutrition and calorie data for foods and recipes | `apiKey` | Yes | Yes |
 | [Cannonball](https://cannonballdata.com/docs) | Daily prices and history at 15 Australian and New Zealand supermarket, liquor and hardware chains | `apiKey` | Yes | Yes |
 | [Chomp](https://chompthis.com/api/) | Data about various grocery products and foods | `apiKey` | Yes | Unknown |
