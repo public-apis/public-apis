@@ -1280,6 +1280,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Shortcut](https://developer.shortcut.com) | Manage stories, epics, iterations and objectives in a Shortcut workspace | `apiKey` | Yes | No |
 | [SlashForms](https://slashforms.ai/docs/quickstart) | Create forms and landing pages, publish them, and read responses and analytics | `apiKey` | Yes | Yes |
 | [SlipKiln](https://slipkiln.com/docs/) | Render HTML or JSON templates (invoice, receipt, certificate) to PDF | `apiKey` | Yes | Yes | |
+| [Swanum Render](https://swanum.com/render/docs) | Generate PDFs and images from HTML templates and JSON data, 100 free documents a month | `apiKey` | Yes | No |
 | [Taskade](https://www.taskade.com/docs/rest) | Manage workspaces, projects, tasks, agents and automations with a bearer token or OAuth | `OAuth` | Yes | No |
 | [TeamSort](https://teamsort.world/developers) | Create a ranked-choice poll from a text prompt and get a shareable link | No | Yes | Yes |
 | [TexToolsAI](https://texttoolsai.org) | Convert Markdown to sanitized HTML | `apiKey` | Yes | Unknown |
