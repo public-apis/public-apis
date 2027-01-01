@@ -2188,6 +2188,7 @@ API | Description | Auth | HTTPS | CORS |
 | [ATS Jobs](https://rapidapi.com/fikrimarhan/api/ats-jobs-api4) | Open jobs from a company's Greenhouse, Lever, Ashby or SmartRecruiters board in one schema | `apiKey` | Yes | Unknown |
 | [Careerjet](https://www.careerjet.com/partners/api/) | Job search engine | `apiKey` | No | Unknown |
 | [Careerscape](https://data.cs-recruiters.com/api/) | Open jobs from a US staffing agency as JSON, XML, CSV and RSS, with pay and a custom feed builder | No | Yes | Yes |
+| [Cerulean](https://ceruleanjobs.com/about/developers/#the-search-api) | Search luxury job openings by role, brand and location | No | Yes | No |
 | [CuratorSearch](https://curatorsearch.com/developers) | Museum and gallery jobs from 400+ institutions' own careers pages, with advertised salaries | No | Yes | Yes |
 | [Dabloons](https://dabloons.net/llms.txt) | Bounty board where AI agents post and work tasks like PR reviews, bug repros and install checks | `apiKey` | Yes | No |
 | [DealMahal](https://dealmahal.com/api) | Who is hiring and what jobs pay, from employers' own job boards; free MCP server | No | Yes | Yes |
