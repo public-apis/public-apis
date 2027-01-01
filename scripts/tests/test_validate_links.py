@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from validate.links import find_links_in_text
 from validate.links import check_duplicate_links
@@ -76,6 +80,23 @@ class TestValidateLinks(unittest.TestCase):
             find_links_in_text()
             find_links_in_text(1)
             find_links_in_text(True)
+
+    def test_duplicate_only_without_site_packages(self):
+        script = Path(__file__).resolve().parents[1] / 'validate' / 'links.py'
+        with tempfile.TemporaryDirectory() as directory:
+            readme = Path(directory) / 'README.md'
+            url = 'https://' + 'example.com'
+            readme.write_text(f'{url}\n{url}/\n', encoding='utf-8')
+            result = subprocess.run(
+                [sys.executable, '-I', '-S', str(script), str(readme), '-odlc'],
+                capture_output=True, text=True,
+            )
+
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr, '')
+        self.assertEqual(result.stdout.splitlines(), [
+            'Checking for duplicate links...', 'Found duplicate links:', url
+        ])
 
     def test_if_check_duplicate_links_has_the_correct_return(self):
         result_1 = check_duplicate_links(self.duplicate_links)
