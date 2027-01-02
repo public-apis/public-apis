@@ -1639,6 +1639,7 @@ API | Description | Auth | HTTPS | CORS |
 | [Open Brewery DB](https://www.openbrewerydb.org) | Breweries, Cideries and Craft Beer Bottle Shops | No | Yes | Yes |
 | [Open Food Facts](https://world.openfoodfacts.org/data) | Food Products Database | No | Yes | Unknown |
 | [PrijsProfeet](https://www.prijsprofeet.nl/api) | Supermarket promotions and prices of 20+ Dutch, Belgian and German chains, refreshed nightly | No | Yes | No |
+| [Primat](https://primat.nu/api) | Daily per-store grocery prices in Sweden: ICA, Coop, Willys, Hemköp, Lidl and City Gross | `apiKey` | Yes | No |
 | [PunkAPI](https://punkapi.com/) | Brewdog Beer Recipes | No | Yes | Unknown |
 | [Racion](https://racion.app/developers) | Weekly meal plans with grocery prices and shopping lists, 22 countries | No | Yes | Yes |
 | [RecipeAPI](https://recipeapi.io) | Recipes, ingredients, nutrition data and cooking instructions | `apiKey` | Yes | Yes |
