@@ -7,6 +7,8 @@ from validate.links import check_duplicate_links
 from validate.links import fake_user_agent
 from validate.links import get_host_from_link
 from validate.links import has_cloudflare_protection
+from validate.links import is_host_safe
+from validate.links import check_if_link_is_working
 
 
 class FakeResponse():
@@ -124,6 +126,33 @@ class TestValidateLinks(unittest.TestCase):
 
         with self.assertRaises(TypeError):
             get_host_from_link()
+
+    def test_is_host_safe_blocks_private_and_local_addresses(self):
+        private_hosts = [
+            '127.0.0.1', '127.0.1.1',                    # loopback
+            '169.254.169.254',                            # link-local (cloud metadata)
+            '10.0.0.1', '172.16.0.1', '192.168.1.1',      # RFC1918 private
+            '0.0.0.0',                                    # unspecified
+            '224.0.0.1',                                  # multicast
+            '::1', 'fe80::1',                             # IPv6 loopback / link-local
+        ]
+        for host in private_hosts:
+            with self.subTest(host=host):
+                self.assertFalse(is_host_safe(host), f'{host} should be blocked')
+
+        safe_hosts = ['8.8.8.8', '1.1.1.1', 'example.com']
+        for host in safe_hosts:
+            with self.subTest(host=host):
+                self.assertTrue(is_host_safe(host), f'{host} should be allowed')
+
+    def test_check_if_link_is_working_rejects_private_host_without_network(self):
+        # These hosts are private IPs, so the guard must reject them before
+        # any network request is made.
+        for link in ['http://127.0.0.1/', 'http://169.254.169.254/']:
+            with self.subTest(link=link):
+                has_error, error_message = check_if_link_is_working(link)
+                self.assertTrue(has_error)
+                self.assertIn('ERR:HOST', error_message)
 
     def test_has_cloudflare_protection_with_code_403_and_503_in_response(self):
         resp_with_cloudflare_protection_code_403 = FakeResponse(
