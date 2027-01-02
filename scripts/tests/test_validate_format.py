@@ -344,6 +344,23 @@ class TestValidadeFormat(unittest.TestCase):
                 self.assertIsInstance(err_msg, str)
         self.assertEqual(err_msgs, expected_err_msgs)
 
+    def test_check_file_format_with_escaped_pipes(self):
+        lines = [
+            '* [Files](#files)',
+            '### Files',
+            'API | Description | Auth | HTTPS | CORS |',
+            '|---|---|---|---|---|',
+            r'| [CSV](https://example.org/csv) | Parse comma or \| delimited files | No | Yes | Unknown |',
+            r'| [A\|B](https://example.org/ab) | Compare files | No | Yes | No |',
+            '| [Text](https://example.org/text) | Read files | No | Yes | Yes |',
+        ]
+
+        self.assertEqual(check_file_format(lines), [
+            '(L002) Files category is not alphabetical order'
+        ])
+        lines[4], lines[5] = lines[5], lines[4]
+        self.assertEqual(check_file_format(lines), [])
+
     def test_check_file_format_with_correct_format(self):
         correct_format = [
             '## Index',

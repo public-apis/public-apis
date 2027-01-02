@@ -28,6 +28,9 @@ anchor_re = re.compile(anchor + '\s(.+)')
 category_title_in_index_re = re.compile('\*\s\[(.*)\]')
 link_re = re.compile('\[(.+)\]\((http.*)\)')
 
+# In Markdown tables an escaped pipe belongs to the cell, not the separator.
+column_separator_re = re.compile(r'(?<!\\)\|')
+
 # Type aliases
 APIList = List[str]
 Categories = Dict[str, APIList]
@@ -56,7 +59,7 @@ def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesL
             continue
 
         raw_title = [
-            raw_content.strip() for raw_content in line_content.split('|')[1:-1]
+            raw_content.strip() for raw_content in column_separator_re.split(line_content)[1:-1]
         ][0]
 
         title_match = link_re.match(raw_title)
@@ -232,7 +235,7 @@ def check_file_format(lines: List[str]) -> List[str]:
             continue
 
         num_in_category += 1
-        segments = line_content.split('|')[1:-1]
+        segments = column_separator_re.split(line_content)[1:-1]
         if len(segments) < num_segments:
             err_msg = error_message(line_num, f'entry does not have all the required columns (have {len(segments)}, need {num_segments})')
             err_msgs.append(err_msg)
