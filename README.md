@@ -1877,6 +1877,7 @@ API | Description | Auth | HTTPS | CORS |
 | [iplore](https://ip.tn3w.dev/docs) | IP location, network, VPN, proxy, Tor and risk, plus domains, companies and reverse DNS | No | Yes | Yes |
 | [IPSnapshot](https://ipsnapshot.com/ip-lookup-api) | IP geolocation, ASN and ISP, plus VPN, datacenter and Tor detection for IPv4 and IPv6 | No | Yes | Yes |
 | [ipstack](https://ipstack.com/) | Locate and identify website visitors by IP address | `apiKey` | Yes | Unknown |
+| [IPvsIP](https://ipvsip.com/api-docs/) | Free public IPv4/IPv6, ASN, country lookup and daily cloud VPS benchmarks | No | Yes | No |
 | [ipwhois](https://ipwhois.io/documentation) | IP geolocation with country, city, coordinates, ISP, timezone and flag data | No | Yes | Yes |
 | [Japan Places](https://japan-places.local-connect-design.trade/) | Japan POI datasets and derived signals: municipality census, station catchments, chains, grants | No | Yes | Yes |
 | [Kakao Maps](https://apis.map.kakao.com) | Kakao Maps provide multiple APIs for Korean maps | `apiKey` | Yes | Unknown |
