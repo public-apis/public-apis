@@ -126,6 +126,22 @@ class TestValidadeFormat(unittest.TestCase):
         self.assertEqual(len(err_msgs), 0)
         self.assertEqual(err_msgs, [])
 
+    def test_check_title_requires_a_complete_http_link(self):
+        for title in (
+            '[A](http)',
+            '[A](https:/example.com)',
+            '[A](https://)',
+            '[A](https:///docs)',
+            '[A](https://example.com) extra text',
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(check_title(0, title), [
+                    '(L001) Title syntax should be "[TITLE](LINK)"'
+                ])
+
+        self.assertEqual(check_title(0, '[A](http://example.com/docs_(v2))'), [])
+        self.assertEqual(check_title(0, '[A](https://example.com/ )'), [])
+
     def test_check_title_with_markdown_syntax_incorrect(self):
         raw_title = '[A(https://www.ex.com)'
 
