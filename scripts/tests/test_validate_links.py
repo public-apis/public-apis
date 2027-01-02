@@ -96,6 +96,20 @@ class TestValidateLinks(unittest.TestCase):
         self.assertEqual(len(links), 1)
         self.assertEqual(len(no_links), 0)
 
+    def test_duplicate_links_ignore_trailing_path_slashes_before_suffixes(self):
+        base = self.no_duplicate_links[0] + '/docs'
+        for suffix in ('', '?lang=en', '#intro', '?lang=en#/', '#/view?tab=one/'):
+            with self.subTest(suffix=suffix):
+                links = [base + slash + suffix for slash in ('/', '', '//')]
+                self.assertEqual(check_duplicate_links(links), (True, [base + suffix]))
+
+    def test_duplicate_links_preserve_query_and_fragment_slashes(self):
+        base = self.no_duplicate_links[0] + '/docs'
+        for suffix in ('?path=foo', '#/foo', '?next=' + base, '#/view?tab=one', '#'):
+            with self.subTest(suffix=suffix):
+                link = base + suffix
+                self.assertEqual(check_duplicate_links([link, link + '/']), (False, []))
+
     def test_if_fake_user_agent_has_a_str_as_return(self):
         user_agent = fake_user_agent()
         self.assertIsInstance(user_agent, str)
