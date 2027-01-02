@@ -3250,6 +3250,7 @@ API | Description | Auth | HTTPS | CORS |
 | [OpenVan](https://openvan.camp/docs) | Fuel prices for 121 countries, food cost index & vanlife weather scores for RV travel | No | Yes | Yes |
 | [PlaneTrack](https://planetrack.ai/docs.html) | Live and historical aircraft positions, flight history and US flight status from ADS-B and FAA data | `apiKey` | Yes | No |
 | [Pumperly](https://geiserx.github.io/Pumperly/reference/api/) | Fuel prices and EV chargers near a point, in a map area or along a route, as GeoJSON | No | Yes | No |
+| [QuickLubeData](https://quicklubedata.com/docs) | Vehicle service data: oil, filters, fluids, tires, torque and resets by year/make/model/engine | `apiKey` | Yes | Unknown |
 | [Railway Transport for France](https://www.digital.sncf.com/startup/api) | SNCF public API | `apiKey` | Yes | Unknown |
 | [Railworks](https://railworks.paddez.com/docs) | Irish Rail planned engineering works: affected stations, DART closures, change log and ICS feeds | No | Yes | Yes |
 | [REFUGE Restrooms](https://www.refugerestrooms.org/api/docs/#!/restrooms) | Provides safe restroom access for transgender, intersex and gender nonconforming individuals | No | Yes | Unknown |
