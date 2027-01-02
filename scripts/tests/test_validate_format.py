@@ -117,6 +117,14 @@ class TestValidadeFormat(unittest.TestCase):
             with self.subTest():
                 self.assertEqual(err_msg, ex_err_msg)
     
+    def test_title_requires_a_complete_web_link(self):
+        # A partial scheme or trailing text should trigger the existing syntax error.
+        for title in ('[A](http)', '[A](httpx://example.org)', '[A](https://example.org) extra'):
+            # Identify the invalid title if a case unexpectedly passes.
+            with self.subTest(title=title):
+                # The existing validator returns a list of errors.
+                self.assertTrue(check_title(0, title))
+
     def test_check_title_with_correct_title(self):
         raw_title = '[A](https://www.ex.com)'
 

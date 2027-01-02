@@ -26,7 +26,8 @@ max_description_length = 100
 
 anchor_re = re.compile(anchor + '\s(.+)')
 category_title_in_index_re = re.compile('\*\s\[(.*)\]')
-link_re = re.compile('\[(.+)\]\((http.*)\)')
+# Require a complete HTTP(S) link so partial titles cannot pass validation.
+link_re = re.compile(r'\[(.+)\]\((https?://\S.*)\)$')
 
 # Type aliases
 APIList = List[str]
