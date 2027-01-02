@@ -106,6 +106,9 @@ def check_title(line_num: int, raw_title: str) -> List[str]:
 
 def check_description(line_num: int, description: str) -> List[str]:
 
+    if not description:
+        return [error_message(line_num, 'description is required')]
+
     err_msgs = []
 
     first_char = description[0]
