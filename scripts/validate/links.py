@@ -49,7 +49,10 @@ def check_duplicate_links(links: List[str]) -> Tuple[bool, List]:
     has_duplicate = False
 
     for link in links:
-        link = link.rstrip('/')
+        # A slash in a query value or fragment can be significant.
+        suffix = re.search(r'[?#]', link)
+        end = suffix.start() if suffix else len(link)
+        link = link[:end].rstrip('/') + link[end:]
         if link not in seen:
             seen[link] = 1
         else:
