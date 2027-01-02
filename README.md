@@ -1497,6 +1497,7 @@ API | Description | Auth | HTTPS | CORS |
 | [EOD Historical Data](https://eodhd.com/) | Real-time and historical stock market data with 150+ exchanges | `apiKey` | Yes | Yes |
 | [EstimateTax](https://estimatetax.net/api/) | US federal, state and local income tax calculation for 2026, with the source of every figure | No | Yes | Yes |
 | [EU ETF Check](https://api.ucitsfinder.com/) | EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs | No | Yes | Yes | [Run in Postman](https://www.postman.com/lagt-82-1642194/eu-etf-check/collection/1zkmpm6/eu-etf-check-api) |
+| [ExecScout](https://execscout.org/data) | S&P 500 CEO pay, leadership changes, board memberships and shareholder votes from SEC filings | No | Yes | Yes |
 | [FairBill](https://fairbill.nuttakul-sv.workers.dev/) | Split bills equally, by shares or by item, with tax, tip and currency-aware rounding | No | Yes | Yes |
 | [FarmDash](https://www.farmdash.one/agents) | DeFi intelligence, protocol risk, yield simulation plus 84 MCP agent tools, free Scout tier | `apiKey` | Yes | Yes | |
 | [Fear Gauge by Trifecta Signals](https://github.com/trifectasignals/fear-gauge-feed) | Daily close-based stock market sentiment gauge (0-100) as free JSON | No | Yes | Yes | |
