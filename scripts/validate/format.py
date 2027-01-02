@@ -55,10 +55,11 @@ def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesL
         if not line_content.startswith('|') or line_content.startswith('|---'):
             continue
 
-        raw_title = [
-            raw_content.strip() for raw_content in line_content.split('|')[1:-1]
-        ][0]
+        title_end = line_content.find('|', 1)
+        if title_end == -1:
+            continue
 
+        raw_title = line_content[1:title_end].strip()
         title_match = link_re.match(raw_title)
         if title_match:
                 title = title_match.group(1).upper()
