@@ -3228,6 +3228,7 @@ API | Description | Auth | HTTPS | CORS |
 | [CTS](https://api.cts-strasbourg.eu/) | CTS Realtime API | `apiKey` | Yes | Yes |
 | [FlightByte](https://flightbyte.dev/docs) | Flight status by number and date, with signed webhooks for delays, gates and cancellations | `apiKey` | Yes | Yes |
 | [FlyItalyADSB](https://flyitalyadsb.com/en/data/api/docs/) | Live and historical ADS-B and MLAT aircraft positions worldwide, from a community receiver network | `apiKey` | Yes | Yes |
+| [FuelTaxMath](https://fueltaxmath.com/developers) | Official IFTA fuel tax rates and trucking calculators | No | Yes | Yes |
 | [GADUIN](https://gaduin.com/docs/api) | Flight status, airport and rail station boards, ship traffic at 28 chokepoints, 667 port boards | `apiKey` | Yes | Unknown |
 | [Grab](https://developer.grab.com/docs/) | Track deliveries, ride fares, payments and loyalty points | `OAuth` | Yes | Unknown |
 | [GraphHopper](https://docs.graphhopper.com/) | A-to-B routing with turn-by-turn instructions | `apiKey` | Yes | Unknown |
