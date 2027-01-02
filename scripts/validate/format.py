@@ -26,7 +26,7 @@ max_description_length = 100
 
 anchor_re = re.compile(anchor + '\s(.+)')
 category_title_in_index_re = re.compile('\*\s\[(.*)\]')
-link_re = re.compile('\[(.+)\]\((http.*)\)')
+link_re = re.compile(r'\[(.+)\]\((https?://[^\s/?#)]\S*)\s*\)')
 
 # Type aliases
 APIList = List[str]
@@ -59,7 +59,7 @@ def get_categories_content(contents: List[str]) -> Tuple[Categories, CategoriesL
             raw_content.strip() for raw_content in line_content.split('|')[1:-1]
         ][0]
 
-        title_match = link_re.match(raw_title)
+        title_match = link_re.fullmatch(raw_title)
         if title_match:
                 title = title_match.group(1).upper()
                 categories[category].append(title)
@@ -88,7 +88,7 @@ def check_title(line_num: int, raw_title: str) -> List[str]:
 
     err_msgs = []
 
-    title_match = link_re.match(raw_title)
+    title_match = link_re.fullmatch(raw_title)
 
     # url should be wrapped in "[TITLE](LINK)" Markdown syntax
     if not title_match:
